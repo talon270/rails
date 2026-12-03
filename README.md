@@ -1,0 +1,333 @@
+# Indian Railways, end to end
+
+One offline page that teaches Indian Railways to enthusiast depth: track,
+signalling, stations, rolling stock, operations, the organisation from Railway
+Board down to the division, and a catalogue of 138 signs, boards, hand signals,
+whistle and bell codes. Six interactive pieces sit inside it: a signal simulator,
+a zone and division map, a loco class decoder, a self-check quiz, a table of
+every locomotive class (139 rows) and a table of every railway body (169 rows
+and 216 historic companies). Thirteen drawings show how the parts fit, from one
+train passing one station at the top of the page to the chart of a division.
+Every figure on the page traces to one row of
+`research.md`, a 1,201-row fact ledger read from the General and Subsidiary
+Rules of four zones, the 2024 Permanent Way Manual, the Signal Engineering
+Manual where it opened, PIB releases, CAG audit reports and RDSO publications.
+Where only Wikipedia or an enthusiast site gave it, the row says so and the page
+tags it.
+
+## How to run it
+
+Open `index.html`. It runs from `file://` with the internet off. There is no
+build step and no server, and it makes no network request. A copy is served at
+<https://talon270.github.io/rails/>.
+
+The proof scripts need Playwright once:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/playwright install chromium
+```
+
+Then, from `rails/`:
+
+```sh
+.venv/bin/python -B build/verify_rails.py      /path/to/screenshots   # 447 checks, about 5 min
+.venv/bin/python -B build/verify_reference.py  /path/to/screenshots   # 45 checks, about 3 min
+```
+
+**The browser build must match the Playwright version.** Playwright looks for
+one exact Chromium build, and `pip install` pulls the newest Playwright, so the
+venv's copy can drift from the browser in `~/.cache/ms-playwright`. On
+2026-11-15 the venv had Playwright 1.64.1, which wants
+`chromium_headless_shell-1248`, while only build 1255 was cached, and
+`verify_rails.py` died at `pw.chromium.launch()` before running a check. If you
+see `Executable doesn't exist`, run `.venv/bin/playwright install chromium`
+(about 150 MB), or run the same two commands with system `python3 -B` in place
+of `.venv/bin/python -B` when the system Playwright matches the cached build.
+Run that way on 2026-11-15, both scripts passed: 400 and 32 checks, 0 failed.
+On 2026-11-23, after stations, every loco class and every railway body were
+added, they passed 442 and 32, 0 failed; the venv still lacked its browser build.
+On 2026-12-02, after the restyle, they passed 442 and 37. On 2026-12-03, with all
+eleven drawings in, they passed 442 and 45, 0 failed. Later that day, after
+`PLAN-round2.md`, they passed 447 and 45: the quiz gained its drawing cards and the
+organisation section joined the citation check, which now reads 579 citations in
+789 sentences, up from 484 in 635. After the turnout and cant drawings they passed
+447 and 45 again, with 586 citations in 800 sentences. After the
+correction-slip recheck on 2026-12-04 they passed 447 and 45 again, with 595
+citations. Run them in the foreground: on this 6 GB
+machine a background run was once stopped for low memory. `verify_rails.py` keeps
+only the top 40,000 px of its full-page pictures, because a capture of the whole
+86,000 px page at 1920 px never finished.
+
+Both exit 0 only if every check passed. Screenshots default to
+`/tmp/rails-shots`. Run them one at a time: run side by side, three Chromium
+instances on this machine timed out the 1920 px full-page screenshot.
+
+`build/make_fonts.py` writes `css/fonts.css`: Archivo Black, Inter and JetBrains
+Mono from `fonts/`, inlined as `data:` URIs so the page needs no network for its
+type. Run it again only if a file in `fonts/` changes; each font's OFL licence sits
+beside it.
+
+`build/make_outline.py` rebuilt `data/india-outline.js` once, from Natural Earth.
+It is the only script that touches the network, and it never needs running
+again unless the outline changes.
+
+## What is on the page
+
+| Part | What it does |
+|---|---|
+| The whole system | One train approaching a block station, each part a link to the section that explains it |
+| 1 The network in numbers | Only the network figures some document actually gives, each with the year it describes |
+| 2 Track | Gauge, route groups, rails, sleepers, turnouts, curves and cant, km and gradient posts, fouling marks |
+| 3 Signalling | Block working, overlaps, every fixed-signal type, markers, level crossings, Kavach |
+| Signal simulator | An absolute-block station and a 3- or 4-aspect automatic section; aspects derive from track occupancy at every step. Under 680 px the drawing turns so the track runs down the page |
+| 4 Stations | Classes A to D and Special, the NSG, SG and HG categories and the old A1 to F, what names say, the four standards of interlocking, PI, RRI and EI, a drawn relay panel, track circuits and axle counters, four Delhi stations from `games/cabin`, and New Delhi |
+| 5 Rolling stock | The class-code scheme, loco classes, 25 kV traction, coach and wagon codes, how long a coach is |
+| Loco code decoder | Type `WAG-12B`: gauge, traction, duty, series and variant, specs for 15 classes, and the class's row in the every-class table; a steam code such as `WP` finds its steam row |
+| Every locomotive class | 84 diesel and electric classes from Wikipedia's tables, 52 standard steam classes, 3 named only in prose; chips by table and status, a text filter, a `#loco-…` link per row |
+| 6 Operations | Train numbering, timetables, crew, control, caution orders, SPAD |
+| 7 Organisation | Ministry, Railway Board, IRMS, zones and divisions, divisional officers, CRS, RPF |
+| Zone and division map | 72 dots on an India outline (70 divisions and Konkan Railway's 2 regions), with the same rows listed in full under the map |
+| Every railway body | 19 zonal railways (from `data/zones.js`), 100 bodies under the Ministry in six groups, 50 metro, regional, high-speed, monorail and tram systems, and 216 historic company names |
+| 8 Signs and lights catalogue | 138 entries in 6 categories, filterable, searchable, each a `#deep-link` |
+| Self-check quiz | 160 cards, weighted toward the ones you got wrong: 138 from the catalogue and 22 from the drawings, some lettered so you point at the answer; export, import, reset with undo |
+| 9 Hand signals, whistles, detonators | Southern Railway's whistle and bell tables, detonators, the red flashing hand lamp |
+| 10 Glossary | Every abbreviation on the page resolves here |
+| 11 Sources | Every source id, how it was read, its tag; then what the page is and is not |
+
+**Ctrl K** (⌘ K on a Mac) searches sections, catalogue entries, station classes
+and categories, every loco class, divisions and every railway body.
+The theme button cycles auto, light, dark. On a phone the section list sits behind
+the Sections button, which opens the same menu with every section listed.
+
+**The drawings.** Besides the catalogue's, thirteen sit in the reference sections:
+
+| Drawing | Section | Shows |
+|---|---|---|
+| The whole system | Page top | One train at one block station; each label links to its section |
+| Track cross-section | 2 Track | Rails, clips, sleeper, ballast, formation, gauge and cushion |
+| Cant on a curve | 2 Track | The sleeper tilted about the inner rail, the outer rail raised by the cant |
+| A turnout | 2 Track | Switch, lead and crossing assemblies; stock and tongue rails, nose, wing and check rails |
+| Line Clear and the overlap | 3 Signalling | Two block stations, Line Clear, the adequate distance past the first Stop signal |
+| The signals in order | 3 Signalling | A class B double-line station from Distant to Advanced Starter, block and station sections |
+| Aspects behind a train | 3 Signalling | Automatic block, three- and four-aspect, lit lamps only |
+| Station classes | 4 Stations | What a class A, B and C station needs before it gives Line Clear |
+| Relay panel | 4 Stations | Route white, occupied red, signals at on |
+| A class code | 5 Rolling stock | `WAG-12B` split into gauge, traction, duty, series and subtype |
+| Coupler and coach lengths | 5 Rolling stock | To scale: coupler projections, and an LHB coach against RDSO's limit |
+| Who obeys whom | 6 Operations | Loco Pilot, Assistant, Guard, Station Master, Controller, Traction Power Controller |
+| How a division is run | 7 Organisation | Zone, division, departmental officers; the Board; the CRS under Civil Aviation |
+
+A wide window draws a strip left to right; a frame under 872 px wide draws the
+same strip top to bottom with labels to its right, so no label lands under 11 px
+on a phone.
+
+## The things most explainers get wrong
+
+**A number nobody sourced is left out, not filled in.** Section 1 prints no
+network route-kilometres, station count or gauge split by length, because none
+of the documents read gives one, and it says so in its first sentence. Most
+explainers open with a route-km figure copied from Wikipedia with no year.
+Here every figure carries the year its source describes: 12,18,221 employees on
+1 July 2023, 1,681 locomotives built in 2024–25. Even the metre and narrow
+gauge widths are left unprinted, because no manual read states them in mm (T-03).
+
+**Signal colours mean something, so the page spends them only on aspects.** Red,
+yellow, green and lunar white appear in `js/draw.js` and `js/sim.js` and
+nowhere else. `verify_rails.py` greps every shipped file for the seven aspect
+hex values. Caveats use signage yellow and hazard tags instead, so no colour on
+the page sends a false signal. The relay-panel drawing in the stations section
+uses the same red, because SEM Part II 21.3 lights an occupied track and a
+signal at on in red, and both mean do not enter (ST-201); its route white is
+plain white, not lunar white, which on this page means calling-on.
+
+**Most of what is called "the Indian Railways rule" is one zone's rule.** Of the
+138 catalogue entries, 68 rest on the General Rules or the Permanent Way Manual
+and apply everywhere; 57 are Southern Railway Subsidiary Rules, 6 Western, 4
+Central and 3 South Central. Even a signal name can be zonal: the Intermediate
+Starter appears in Central, Western and South Central rules and forms, while
+GR 3.10 knows only the Starter and the Advanced Starter, and no rulebook read
+defines it.
+Whistle codes, bell codes, "All Ready", "All Right" and the distances boards
+stand at are zone law. Each entry carries its zone, and the page prints SR's
+whistle table as SR's.
+
+**Explainers still describe fusees and "DJ" boards; the rules read do not.** A memo of
+23.02.2010 rewrote GR 3.65 to a red flashing hand lamp or red flag and retitled
+the Part that was called "Flare Signals"; the amended text does not mention
+fusees (C3-193, C3-194). Chapter XVII says "switch off" and "switch on" power,
+and "DJ" appears nowhere in it, so the boards are named power off and power on
+(G-02). A "C/F" whistle board is not in SR 4.50, which knows only "W/L" and "W",
+so it is not drawn (G-05).
+
+**The digit in a class code is a horsepower band only for diesels classed from
+2002.** On a WDM-3A the 3 means 3000–3999 hp and the A adds about 100 hp, so
+roughly 3100 hp (L-05, L-06). On a WAP-7 the 7 is a model number and says
+nothing about power. The decoder explains the digit per class instead of
+applying one rule, and every spec line is tagged secondary because none was
+checked against an RDSO or builder datasheet.
+
+**Zones are made of lines, not territory, so the map draws dots.** A filled zone
+polygon would claim a boundary the railway does not have. The outline is Natural
+Earth's India point-of-view layer, the one that draws the boundary as the Survey
+of India does, simplified to about 4 km. Island rings under 1.5 deg² are
+dropped, because none holds a division headquarters.
+
+**The zone count depends on who is counting.** Press coverage of South Coast
+Railway's start on 1 June 2026 called it the 18th zone: 17 with divisions, plus
+Metro Railway Kolkata. Wikipedia says 19 because it adds Konkan Railway, and
+counts Konkan's two regions as divisions to reach 72; this page counts 70.
+Waltair is gone as a name, Jammu has been a division since 6 January 2025, and
+any page saying 17 zones or 69 divisions predates June 2026. Where sources
+disagree, as on Visakhapatnam's 450 or about 410 route-km, the page prints both
+and does not pick one.
+
+**A station's class, its category and its name answer three different
+questions.** Class A, B, C or D under GR 1.03 says how Line Clear is given;
+NSG-1 to HG-3 says what the station earns and how many people leave from it;
+"Road", "Junction" or "Cantt" is a naming habit that no rule read defines. Even
+"Special class" is worded three ways: Western Railway's covers any station not
+worked as A, B, C or D, South Central's only a block station not worked as A, B
+or C, and Central's adds that its working rules need the CRS's approval (ST-08,
+ST-09, ST-11).
+
+**Standard II interlocking has meant 110 km/h since 2004, not 75.** A correction
+slip of 19.05.2004 set the four standards at 50, 110, 140 and 160 km/h for new
+and existing installations (ST-155, ST-156). The older table, still quoted,
+gives 75 for Standard II and no limit for Standard III (ST-154). The page prints
+the 2004 table and names the old one only to say it is out of date.
+
+**"Every" stops where a named list stops.** The every-class table is every row
+of Wikipedia's "Locomotives of India" tables, 84 classes, plus its 52 standard
+steam classes; the 58 steam classes particular to one old company are left out,
+because no single source enumerates them. The every-body table is what CAG's
+2026 audit report, the 2019–20 annual report and Wikipedia name between them,
+because the Railway Board's own list of attached offices returned HTTP 403 and
+404 (OG-011). Each table's caption says which list it is.
+
+**Research done for another project is relayed, not read.** `games/cabin`
+researched New Delhi station for a signalling game. Its rows came in with
+cabin's tags, and a source was re-opened before any of its rows was promoted.
+The RDSO buffer-stop specification checked out, so its coach limits are primary
+(RS-40, RS-41). The 2023 train-detection chapter that gave cabin its three track
+colours would not open, so the panel drawing rests on SEM Part II 21.3 instead
+(ST-190, ST-201), and New Delhi's 2016 traffic figures stay secondary.
+
+**A simulator checked against its own code proves nothing.** The expected aspect
+sequences in `verify_rails.py` come from `research.md`, and the script first
+asserts that each cited row still says the quoted phrase ("turning red as soon as
+the train has passed it", C9-40), so an edit to either side fails the run. The
+simulator's rule table tags the 10 rules the ledger does not settle, including
+the off aspect of the Starter and Advanced Starter. It also says outright that
+it is not to scale. On SR the Distant stands 2000 m in rear of the Home (C3-36);
+here that distance is three cells.
+
+**Every reference section answers to the same citation check, organisation
+included.** Until 3 Dec 2026 the organisation section cited in plain text, "(Wikipedia)" or
+"(PIB, 2019)", and no check read it. Its 96 citations now name their `research.md`
+rows like every other section's, 55 abbreviations it prints joined the glossary,
+and three of its sentences changed because no row held them as written: the lede
+no longer cites a page for the date it was checked, the Railway Board sentence now
+cites zones and RDSO to their own rows and tags the rest unsourced, and the Member
+(Operations & Business Development) cell no longer prints a 2025–26 figure no
+source gives.
+
+**Nothing on the page scrolls inside a box.** Since 3 Dec 2026 the page is the
+only thing that scrolls, at every width. On a phone the simulator's drawing turns
+a quarter turn instead of scrolling sideways: the geometry, the model and every
+data attribute stay as they were, only a transform is added, heads stand upright
+again on their posts, and labels sit beside the rail they belong to. Its smallest
+label lands at 11.2 px on a 390 px phone. The map's division list grew the page
+instead of scrolling in a 340 px box. `verify_rails.py` fails the run if any
+element has a computed `overflow` of auto or scroll.
+
+**A drill card's right answer is a cited row, and its wrong choices are real.**
+Each of the 22 drawing cards in `data/figures.js` lists the rows its answer rests
+on, and its three wrong choices are other labels on the same drawing or other
+figures the page prints (180 m against 400, 120 and 2000 m), never invented
+ones. A lettered card swaps each label for A, B, C along the track and blanks the
+ranges, whose names would give the answer away; the reveal shows the drawing
+whole.
+
+**A drawing nobody sourced is worse than no drawing.** 78 of the 138 entries are
+drawn; the other 60 say why not, in the card. 40 have nothing of their own to
+draw: a whistle code is a sound, "Home signal" is a position that shows the
+aspects drawn above it, and an IB signal's look is its marker plate, drawn under
+Markers. 20 wait on a source: the Permanent Way Manual says kilometre and gradient
+posts are black on white, but gives no shape or size, so none is invented. Where
+only a figure carries the detail, the figure was read: the disc Shunt signal's
+bar drops for "off" in two-aspect territory and rises in multiple-aspect
+territory, and only GR 3.14's drawings show that (C3-231, C3-232). Drawings are
+built by eight parameterised renderers in `js/draw.js`, so a fix to one corrects
+every entry that uses it. A ninth draws the relay panel in the stations section.
+Six more draw the section drawings above, from parameters in `data/figures.js`,
+and each figure there lists the `research.md` rows it rests on.
+`verify_reference.py` fails the run if a caption does not cite every one of them,
+or if any number drawn in a figure is missing from its caption, so a label cannot
+carry a figure no row gives. Three drawings waited for a row: a turnout, because
+no row named a turnout's parts; cant on a curve, because no row defined cant, only
+its limits (T-20, T-21); and the line from the Railway Board to the zones, until
+row O6-86 gave it on 2026-12-03 (Wikipedia, tagged secondary). That day ICF's copy
+of the 2024 manual returned an error page and every Indian Railways
+codes-and-manuals URL tried returned HTTP 404. IRICEN's own Codes & Manuals page
+still serves the 2024 manual, corrected up to ACS-16 (30 Sep 2026), so the turnout
+and cant rows, T-42 to T-47, quote that copy and are primary. Two third-party
+copies of the 2020 edition, read first, give the same text word for word; they
+stay a cross-check. Every other row citing the manual was then rechecked in the
+ACS-16 copy against its 16 correction slips. Slip 11 (26 Feb 2026) cut the 1 in 12
+thick-web turnout from 50 to 40 km/h and made 40 km/h conditional (T-35, T-48);
+slip 12 (7 May 2026) added the gang-beat rule to para 642 (T-49); the rest held.
+The turnout follows the
+layout of the manual's own figure in para 426 and labels only the parts paras 426
+and 429 name; the cant drawing is tilted far past any permitted cant, and its
+caption says so.
+
+## What is solid and what is assumed
+
+| Solid: read in a primary document | Assumed or secondary: tagged on the page |
+|---|---|
+| Aspects, markers, boards and hand signals, from the G&SR of SR, WR, SCR and CR | The class-code scheme and every loco spec (IRFCA, Wikipedia) |
+| Track figures, from the 2024 Permanent Way Manual | Coach and wagon letter keys (training slides) |
+| Vande Bharat figures, from a PIB backgrounder read in full | Every zone and division, its HQ and its date (Wikipedia; the PIB releases returned HTTP 403 and were seen only in search results) |
+| The simulator's order of aspects, from GR 3.07–3.10 and GR 9.16 | Route-km per division, production totals from PIB summaries, and the simulator's distances and timings |
+| Station classes A to D and Special, from the rulebooks of WR, SCR and CR | Every row of the every-class table (one Wikipedia article) |
+| NSG, SG and HG bands, from a PIB print of a Lok Sabha reply; counts per NSG grade from CAG's 2026 audit | What "Junction", "Road", "Halt" and "Flag station" mean (an enthusiast site, lecture notes) |
+| The interlocking standards, PI, RRI and EI and the relay-panel colours, from IRISET's S-1 and the parts of the Signal Engineering Manual that opened | 37 of the 50 metro and other operator rows, and every opening date and size in them (Wikipedia) |
+| Every railway company in CAG's 2026 annexure, and the owners of 13 metro and rail systems from their own sites | Platform and point counts of four Delhi stations (OpenStreetMap) and New Delhi's 2016 traffic (read for `games/cabin`) |
+| Coach length limits and coupler projections, from an RDSO specification | Anything a correction slip after ACS-16 (30 Sep 2026) may have changed (G-24) |
+
+Of the 694 ledger rows, 528 are primary, 125 secondary, 17 unsourced and 15
+unconfirmed; the other 9 qualify their tag, such as G-10, which is primary
+except for the post shapes. The 496 rows added on 23 Nov 2026 for stations,
+every loco class and every railway body are 188 primary, 259 secondary, 29
+unsourced, 17 unconfirmed and 3 derived, counted by the last cell of each row
+(`PLAN-coverage.md`).
+East Central Railway's rulebook was not available, because its address served
+a placeholder page, so nothing cites it.
+
+## Data and privacy
+
+**The only state is `localStorage` key `rails.v1`**, which holds the theme and
+quiz progress (`SCHEMA_VERSION = 1`). A corrupt or future-version value is kept
+under `rails.v1.corrupt`, an inline notice says so, and the page falls back to
+defaults. Quiz progress exports to `rails-quiz-progress.json`. Ids the catalogue
+no longer has are kept, never dropped.
+
+**No network, ever.** `verify_rails.py` aborts every `http(s)` request and
+asserts that none was made, and a grep confirms no shipped file holds `http`
+beyond the SVG namespace string, `alert(` or `confirm(`. `launch.html` is left
+out of that grep. It is a desk tool for starting build sessions, and its prompt
+text quotes the plan's "no confirm()".
+
+**The three PDFs in this folder are the rulebooks the ledger was read from**
+(about 79 MB). The page never loads them, and the root `.gitignore` excludes
+them with `/rails/*.pdf`. `sources/` holds the Permanent Way Manual and its
+correction slips (86 MB), ignored the same way.
+
+**The public copy carries the page and nothing else.** `build/publish.sh`
+clones `talon270/rails`, mirrors `index.html`, `css/`, `data/`, `fonts/`, `js/`,
+this README and `research.md` into it, and pushes; GitHub Pages serves `main`.
+Plans, launch notes, the proof scripts, PDFs and backups stay on this machine,
+and the commits carry GitHub's no-reply address. Run it after the proof scripts
+pass; it publishes whatever is in this folder.
