@@ -50,10 +50,13 @@
     return row;
   }
 
+  // A card is narrow on every screen, so a strip in it always takes the
+  // narrow layout: track top to bottom, labels to its right.
   function figure(spec) {
     var fig = document.createElement("figure");
     fig.className = "fig";
     try {
+      if (spec.kind === "strip") spec = Object.assign({}, spec, { narrow: true });
       fig.append(Rails.draw.render(spec));
     } catch (e) {
       var err = document.createElement("p");
@@ -121,6 +124,15 @@
       field("Rule", s.rule + " (ledger " + s.ledger.join(", ") + ")"),
       field("Source", sourceLine(s))
     );
+    // A signal explained in section 3's walk-through links to its block there.
+    // A block heading lists every entry it explains in data-signs.
+    var block = document.querySelector('[data-signs~="' + s.id + '"]');
+    if (block) {
+      var a = document.createElement("a");
+      a.href = "#" + block.id;
+      a.textContent = "Explained in section 3: " + block.textContent.trim();
+      dl.append(field("Explained", [a]));
+    }
     if (s.note) dl.append(field("Note", s.note));
     if (s.unconfirmed) dl.append(field("Unconfirmed", [tag("unconfirmed", "hazard"), document.createTextNode(" " + s.unconfirmed)]));
     d.append(dl);
@@ -178,7 +190,7 @@
     // A #deep-link to a card the filter is hiding clears the filter first; core
     // opens the card and scrolls to it afterwards, and a hidden card cannot scroll.
     function reveal() {
-      var id = decodeURIComponent(location.hash.slice(1));
+      var id = Rails.hashId();
       var target = id && document.getElementById(id);
       if (target && target.hidden && cards.indexOf(target) >= 0) apply(ALL);
     }

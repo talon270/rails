@@ -1,0 +1,86 @@
+/* ==========================================================================
+   NETWORK MAP · network.html
+     · gauge colours, both themes
+     · page shell: header, the map frame, the side column
+     · the phone bottom sheet
+     · the skeleton shown until js/network.js replaces it
+   A stylesheet, not CSS injected by the module as map.js does on index.html:
+   injected at about 600 ms (390 px, CPU 4x), it moved the header and the map
+   after first paint, a layout shift of 0.238 (PLAN-network.md, Step 4).
+   ========================================================================== */
+
+/* Gauge colours and the sheet surface. The sheet sits outside .nw (a child of
+   <body>), so it gets the same tokens. --nw-sheet: in dark the popup is lifted
+   to #50565f so it stands 2.5:1 off the scrim (rules/ui.md). */
+.nw,.nw-sheet{--nw-broad:var(--ink);--nw-metre:#7a3fa8;--nw-narrow:#a14a12;--nw-untagged:var(--ink-soft);--nw-halt:var(--ink-soft);--nw-sheet:var(--panel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.nw,.nw-sheet){--nw-metre:#9d74dc;--nw-narrow:#cf7c34;--nw-sheet:#50565f}}
+:root[data-theme="dark"] :is(.nw,.nw-sheet){--nw-metre:#9d74dc;--nw-narrow:#cf7c34;--nw-sheet:#50565f}
+
+/* ---- Page shell: the map fills the window under the header ---- */
+body.nw-page{display:flex;flex-direction:column;min-height:100svh;margin:0;padding:12px 20px 20px;box-sizing:border-box}
+.nw-top{margin-bottom:12px;align-items:center}
+.nw-top h1{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 4px}
+.nw-top .top-sub{margin:0}
+.nw-main{flex:1;display:flex;min-height:0}
+[data-mount="network"]{flex:1;display:flex;min-height:0}
+.nw{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-rows:auto auto auto 1fr;grid-template-areas:"map trust" "map card" "map key" "map credit";gap:12px 20px;min-height:0}
+.nw-map{grid-area:map}.nw-trust{grid-area:trust}.nw>.nw-card{grid-area:card}.nw>.nw-keybox{grid-area:key}.nw>.nw-credit{grid-area:credit;margin:0}
+.nw-map{position:relative;min-height:420px;margin:0;background:var(--panel);border:3px solid var(--line);box-shadow:var(--sh)}
+.nw-map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.nw-map canvas.grabbing{cursor:grabbing}
+.nw-map canvas:focus-visible{outline:3px solid var(--link);outline-offset:-6px}
+.nw-ctl{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:10px}
+.nw-ctl .btn{min-width:44px;min-height:44px;padding:0 10px;justify-content:center}
+
+/* ---- Side column: count line, card, key, credit ---- */
+.nw-box{margin:0;padding:12px 16px;background:var(--panel);border:3px solid var(--line);box-shadow:var(--sh-sm)}
+.nw-box h2{margin:0 0 8px;font-size:1.15rem;text-wrap:balance}
+.nw-box p{margin:0 0 6px;text-wrap:pretty}.nw-box p:last-child{margin:0}
+.nw-trust.stale{border-left-width:12px}
+.nw-num{font-variant-numeric:tabular-nums}
+.nw-card dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.nw-card dt{color:var(--ink-soft)}.nw-card dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.nw-card dd.mono{font-family:var(--f-mono)}
+.nw-key{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.9rem}
+.nw-cov{margin:10px 0 0;font-size:.85rem;color:var(--ink-soft)}
+.nw-sw{display:inline-block;width:28px;height:0;border-top:3px solid;vertical-align:middle;margin-right:8px}
+.nw-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 18px 0 10px;vertical-align:middle}
+.nw-credit{font-size:.85rem;color:var(--ink-soft)}
+.nw-keybox summary{cursor:pointer;list-style:none}.nw-keybox summary::-webkit-details-marker{display:none}
+.nw-keybox summary h2{display:inline;margin:0}.nw-keybox summary::after{content:" +";font-weight:800}.nw-keybox[open] summary::after{content:" \2212"}
+.nw-keybox[open] summary{margin-bottom:8px}
+.nw-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.nw-card-head h2{margin:4px 0 8px}.nw-close{flex:none}
+.nw-ctl .nw-keybtn{display:none}
+
+/* ---- Phone bottom sheet ---- */
+.nw-sheet{margin:auto 0 0;width:100%;max-width:none;max-height:100svh;box-sizing:border-box;padding:16px 16px calc(20px + env(safe-area-inset-bottom));border:0;border-top:3px solid var(--line);background:var(--nw-sheet);color:var(--ink)}
+.nw-sheet::backdrop{background:rgba(0,0,0,.6)}
+.nw-sheet .nw-box{border:0;box-shadow:none;padding:0;background:transparent}.nw-sheet>*+*{margin-top:12px}
+/* The browser caps a modal dialog 38 px short of the screen and scrolls inside it;
+   the cap goes, and the key takes two columns where the width allows. */
+.nw-sheet .nw-key{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.nw-sheet .nw-keybox summary{pointer-events:none}.nw-sheet .nw-keybox summary::after{content:none}
+
+/* Phone: the page does not scroll. Header, count line and map fill the screen;
+   the card, or the key and credit, open in the sheet. */
+@media (max-width:860px){
+  body.nw-page{height:100svh;min-height:0;padding:8px 12px 12px}
+  .nw-top{margin-bottom:8px;gap:8px}.nw-top .top-sub,.nw-top kbd{display:none}.nw-top h1{font-size:1.3rem;margin:0}
+  .nw-top .top-tools{gap:8px}.nw-top .btn{padding:6px 10px}
+  .nw{display:flex;flex-direction:column;gap:8px}.nw-map{flex:1;min-height:min(280px,50svh)}   /* a phone held sideways is 360-390 px tall */
+  .nw-trust{padding:8px 12px;font-size:.85rem;line-height:1.45}
+  .nw>.nw-card,.nw>.nw-keybox,.nw>.nw-credit{display:none}.nw-ctl .nw-keybtn{display:inline-block}
+}
+
+/* ---- Skeleton ----------------------------------------------------------
+   The same grid, frame and count box as the map, so nothing moves when the
+   map lands. The bars appear only after 200 ms, so a fast load never flashes
+   them (rules/ui.md); under reduced motion they appear without the pulse. */
+/* Each bar takes one line of the count box's text, so the box is as tall as the
+   four lines it will hold and the phone's map keeps its height. */
+.nw-skel-bar { height: .8em; margin: calc((1lh - .8em) / 2) 0; background: var(--ink); opacity: 0; animation: nw-skel 1.2s ease-in-out 200ms infinite alternate; }
+.nw-skel-bar:last-child { width: 60%; }
+@keyframes nw-skel { from { opacity: .08; } to { opacity: .2; } }
+@keyframes nw-skel-show { to { opacity: .12; } }
+@media (prefers-reduced-motion: reduce) { .nw-skel-bar { animation: nw-skel-show 0s 200ms forwards; } }
+.nw-skel noscript .todo { margin: 20px; }

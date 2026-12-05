@@ -8,6 +8,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/rails.css">
+<script src="js/vt.js"></script>
 </head>
 <body>
 
@@ -30,6 +31,7 @@
         <p class="stamp"><strong>Facts checked:</strong> 29&ndash;30 Oct 2026, and 23 Nov 2026 for stations, every locomotive class and every railway body, against the documents in <a href="#sources">section 11</a>. Rules change by correction slip, so each citation gives the year its source describes.</p>
       </div>
       <div class="top-tools">
+        <a class="btn" href="network.html">Network map</a>
         <button type="button" class="btn" id="btn-search" aria-keyshortcuts="Control+K Meta+K">Search <kbd>Ctrl K</kbd></button>
         <button type="button" class="btn" id="btn-theme" aria-live="polite">Theme: auto</button>
       </div>
@@ -295,27 +297,7 @@
         Rule 5.16 as amended allows that shunting only at identified stations, behind a Stop or Shunt signal, under supervision, with the rake fully on air brake and at no more than 15&nbsp;km/h (<cite class="s" data-src="GSR-WR" data-row="C8-18">GSR-WR GR 5.16, 2023 &middot; C8-18</cite>).
         The Loco Pilot&rsquo;s authority to shunt into a block section is a shunting arm under the Last Stop signal, a token of prescribed design, or written permission (<cite class="s" data-src="GSR-WR" data-row="C8-34">GSR-WR GR 8.15, 2023 &middot; C8-34</cite>).</p>
 
-      <h3 id="sig-approach">The signals a train meets</h3>
-      <div class="table-wrap">
-        <table class="ref">
-          <thead><tr><th scope="col">Signal</th><th scope="col">What it does</th><th scope="col">Source</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Warner</th><td>Warns of the condition of the block section ahead, or that a Stop signal is approaching. A semaphore Warner has a fish-tailed arm. Never taken &ldquo;off&rdquo; for a train booked to stop.</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-15, C3-16, C3-150">GSR-SR GR 3.06, 3.43, 2023 &middot; C3-15, C3-16, C3-150</cite>)</td></tr>
-            <tr><th scope="row">Distant</th><td>Its aspect tells the driver how he will be received at the station ahead: Caution, Attention or Proceed. The standalone colour-light Distant has no red lamp; one combined with a Stop signal does. On Southern Railway it stands 2000&nbsp;m in rear of the First Stop or Gate Stop signal.</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-27, C3-28, C3-29, C3-32, C3-36">GSR-SR GR 3.07, SR 3.07(i), 2023 &middot; C3-27, C3-28, C3-29, C3-32, C3-36</cite>)</td></tr>
-            <tr><th scope="row">Inner Distant</th><td>Where two Distants are provided, the inner one; the outer Distant may then show only Attention or Proceed.</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-33">GSR-SR GR 3.07(6), 2023 &middot; C3-33</cite>)</td></tr>
-            <tr><th scope="row">Outer</th><td>Where provided, the First Stop signal, an adequate distance outside the point up to which the line may be obstructed after Line Clear is given to the station in rear.</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-57">GSR-SR GR 3.09(2), 2023 &middot; C3-57</cite>)</td></tr>
-            <tr><th scope="row">Home</th><td>The First Stop signal where there is no Outer, the second where there is one. Stands outside all connections on its line.</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-58">GSR-SR GR 3.09(3), 2023 &middot; C3-58</cite>)</td></tr>
-            <tr><th scope="row">Routing</th><td>Shows which of two or more diverging routes is set, where the Home is badly placed to do so.</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-59">GSR-SR GR 3.09(4), 2023 &middot; C3-59</cite>)</td></tr>
-            <tr><th scope="row">Starter</th><td>The Last Stop signal if it is the only starting signal. With an Advanced Starter beyond it, it protects the first facing points or fouling mark of connections to another running line.</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-61, C3-63">GSR-SR GR 3.10(2)&ndash;(5), 2023 &middot; C3-61, C3-63</cite>)</td></tr>
-            <tr><th scope="row">Advanced Starter</th><td>The outermost starting signal, and then the Last Stop signal: the limit no train may pass without the authority to proceed for the system of working.</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-61, C3-62">GSR-SR GR 3.10(3)&ndash;(4), 2023 &middot; C3-61, C3-62</cite>)</td></tr>
-            <tr><th scope="row">IB signal</th><td>The Home signal of an Intermediate Block Post.</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-66">GSR-SR GR 3.11, 2023 &middot; C3-66</cite>)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>On Southern Railway the departure signals clear from the outermost inward, Advanced Starter before Starter, and the Outer goes &ldquo;off&rdquo; only after the Home and back &ldquo;on&rdquo; before it (<cite class="s" data-src="GSR-SR" data-row="C3-64, C3-147">GSR-SR SR 3.10(i), SR 3.41(i), 2023 &middot; C3-64, C3-147</cite>).
-        A manually operated multiple-aspect class B station has at least a Distant, Home and Starter in each direction, and a class C station a Distant and Home (<cite class="s" data-src="GSR-SR" data-row="C3-119">GSR-SR GR 3.27, 2023 &middot; C3-119</cite>).</p>
-
-      <h3 id="sig-forms">Semaphore and colour light</h3>
+      <h3 id="sig-forms" data-signs="fs-stop-sem-lq fs-stop-sem-uq">Semaphore and colour light</h3>
       <p><strong>A semaphore shows its aspect by arm position by day and by lights at night; a colour-light signal shows the same lights day and night</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-11">GSR-SR GR 3.05(2)&ndash;(3), 2023 &middot; C3-11</cite>).
         Two-aspect signalling uses the lower quadrant, where &ldquo;off&rdquo; is the arm 45&deg; to 60&deg; below horizontal; manually operated multiple-aspect signalling uses the upper quadrant, where &ldquo;off&rdquo; is 45&deg; or 90&deg; above (<cite class="s" data-src="GSR-SR" data-row="C3-12, C3-13">GSR-SR GR 3.05(4)&ndash;(5), 2023 &middot; C3-12, C3-13</cite>).
         A Stop signal&rsquo;s arm is square-ended and a Warner&rsquo;s or Distant&rsquo;s is fish-tailed (<cite class="s" data-src="GSR-SR" data-row="C3-43, C3-15, C3-24">GSR-SR GR 3.08(1), 3.06(1), 3.07(1), 2023 &middot; C3-43, C3-15, C3-24</cite>).
@@ -325,7 +307,7 @@
       <p><strong>Every fixed signal fails safe: if any part of its connections fails, it stays at or returns to its most restrictive aspect</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-133">GSR-SR GR 3.36(1), 2023 &middot; C3-133</cite>).
         Fixed signals normally show that most restrictive aspect; automatic signals are the exception and normally show Proceed (<cite class="s" data-src="GSR-SR" data-row="C3-137, C3-138">GSR-SR GR 3.37, 2023 &middot; C3-137, C3-138</cite>).</p>
 
-      <h3 id="sig-aspects">The four colour-light aspects</h3>
+      <h3 id="sig-aspects" data-signs="fs-stop-cl2 fs-stop-cl3 fs-stop-cl4-red fs-stop-cl4-caution fs-stop-cl4-attention fs-stop-cl4-proceed">The four colour-light aspects</h3>
       <div class="table-wrap">
         <table class="ref">
           <thead><tr><th scope="col">Lit</th><th scope="col">Aspect</th><th scope="col">Tells the Loco Pilot</th><th scope="col">Source</th></tr></thead>
@@ -339,11 +321,300 @@
       </div>
       <p>In the four-aspect head as the rules draw it, the lamps run yellow, green, yellow, red from the top; Attention lights the top and third lamps and Caution the third only (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>).
         The Distant&rsquo;s Caution, Attention and Proceed indications date from Correction Memo No. 1/2015 of 29.06.2015 (<cite class="s" data-src="GSR-SR" data-row="C3-30">GSR-SR GR 3.07(3)&ndash;(4), 2023 &middot; C3-30</cite>).</p>
+      <figure class="fig" data-draw='{"sign":["fs-stop-cl2","fs-stop-cl3","fs-stop-cl4-red","fs-stop-cl4-caution","fs-stop-cl4-attention","fs-stop-cl4-proceed"]}'>
+        <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+        <figcaption>The colour-light Stop heads as the rules draw them: two-aspect, green over red, and three-aspect, green, yellow, red from the top (<cite class="s" data-src="GSR-CR" data-row="C3-259">GSR-CR GR 3.08(4), 2020 &middot; C3-259</cite>). The four-aspect head runs yellow, green, yellow, red, and is drawn at each of its four aspects (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>).</figcaption>
+      </figure>
       <p><strong>On Southern Railway the Home&rsquo;s aspect also tells the driver how fast to take the points.</strong>
         Double yellow for the main line: stop at the main Starter or berthing place, at no more than 50&nbsp;km/h over facing points (<cite class="s" data-src="GSR-SR" data-row="C3-52">GSR-SR SR 3.08(i), 2023 &middot; C3-52</cite>).
         Double yellow for the loop: stop at the loop Starter or run through the loop, at 15&nbsp;km/h over facing points or higher under special instructions (<cite class="s" data-src="GSR-SR" data-row="C3-51">GSR-SR SR 3.08(i), 2023 &middot; C3-51</cite>).
         Green with a point indicator: run through on the main line only, at 75&nbsp;km/h (<cite class="s" data-src="GSR-SR" data-row="C3-50">GSR-SR SR 3.08(i), 2023 &middot; C3-50</cite>).
         No combination of signals permits exceeding the Working Time Table maximum or an engineering restriction (<cite class="s" data-src="GSR-SR" data-row="C3-55">GSR-SR SR 3.08(ii), 2023 &middot; C3-55</cite>).</p>
+
+
+      <h3 id="sig-approach">Signals that warn</h3>
+      <p><strong>A warning signal on its own post has no Stop aspect: it tells the driver, before he reaches a Stop signal, what to expect there</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-19">GSR-SR GR 3.06(5)(a), 2023 &middot; C3-19</cite>) (<cite class="s" data-src="GSR-SR" data-row="C3-32">GSR-SR GR 3.07(4), 2023 &middot; C3-32</cite>).</p>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-warner-sem" data-search="Warner signal" data-signs="fs-warner-sem fs-warner-cl">Warner</h4>
+        <figure class="fig" data-draw='{"sign":["fs-warner-sem","fs-warner-cl"]}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The semaphore Warner&rsquo;s fish-tailed arm, at &ldquo;on&rdquo; and &ldquo;off&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-15">GSR-SR GR 3.06(1), 2023 &middot; C3-15</cite>); no row gives its paint, so it is drawn yellow like the Distant&rsquo;s <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-27">G-27</span>. The colour-light Warner as the Central Railway copy draws it, on its own post (<cite class="s" data-src="GSR-CR" data-row="C3-241">GSR-CR GR 3.06(6)(a), 2020 &middot; C3-241</cite>) and below a Stop signal (<cite class="s" data-src="GSR-CR" data-row="C3-242">GSR-CR GR 3.06(6)(b), 2020 &middot; C3-242</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A Warner warns the Loco Pilot of the condition of the block section ahead, or that a Stop signal is approaching (<cite class="s" data-src="GSR-SR" data-row="C3-16">GSR-SR GR 3.06(2), 2023 &middot; C3-16</cite>). Worked with the First Stop signal, its Proceed means the block section ahead is clear (<cite class="s" data-src="GSR-SR" data-row="C3-21">GSR-SR GR 3.06 Note, 2023 &middot; C3-21</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> On its own post, &ldquo;on&rdquo; means proceed with caution and be prepared to stop at the next Stop signal, and &ldquo;off&rdquo; means proceed (<cite class="s" data-src="GSR-SR" data-row="C3-19">GSR-SR GR 3.06(5)(a), 2023 &middot; C3-19</cite>). Below a Stop signal, the pair reads Stop dead, Proceed with caution or Proceed (<cite class="s" data-src="GSR-SR" data-row="C3-20">GSR-SR GR 3.06(5)(b), 2023 &middot; C3-20</cite>). It is never taken &ldquo;off&rdquo; for a train booked to stop, or for one being stopped out of course (<cite class="s" data-src="GSR-SR" data-row="C3-150">GSR-SR GR 3.43, 2023 &middot; C3-150</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands on its own post, with a fixed green light 1.5 to 2&nbsp;m above it at night, or below the First or Last Stop signal on the same post (<cite class="s" data-src="GSR-SR" data-row="C3-17">GSR-SR GR 3.06(3), 2023 &middot; C3-17</cite>). On its own post it sits an adequate distance in rear of the Stop signal it pre-warns (<cite class="s" data-src="GSR-SR" data-row="C3-22">GSR-SR GR 3.06(7), 2023 &middot; C3-22</cite>).</p>
+          <p><strong>What it works with.</strong> Below a Stop signal, the Stop signal&rsquo;s light replaces its fixed green, and it cannot go &ldquo;off&rdquo; while the Stop signal above is &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-18">GSR-SR GR 3.06(4), 2023 &middot; C3-18</cite>). A colour-light Warner on a post by itself carries the P marker (<cite class="s" data-src="GSR-SR" data-row="C3-92">GSR-SR GR 3.17(1), 2023 &middot; C3-92</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-distant-sem-lq" data-search="Distant signal" data-signs="fs-distant-sem-lq fs-distant-sem-uq fs-distant-cl-caution fs-distant-cl-attention fs-distant-cl-proceed">Distant signal</h4>
+        <figure class="fig" data-draw='{"sign":["fs-distant-sem-lq","fs-distant-sem-uq","fs-distant-cl-caution","fs-distant-cl-attention","fs-distant-cl-proceed"]}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Distant&rsquo;s three forms: the lower-quadrant arm of Modified Lower Quadrant signalling (<cite class="s" data-src="GSR-SR" data-row="C3-25">GSR-SR GR 3.07(2) Note, 2023 &middot; C3-25</cite>), the upper-quadrant arm, drawn only at &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-31">GSR-SR GR 3.07(3) Note, 2023 &middot; C3-31</cite>), and the colour-light head, yellow, green, yellow, with the P marker and no red lamp (<cite class="s" data-src="GSR-SR" data-row="C3-32">GSR-SR GR 3.07(4), 2023 &middot; C3-32</cite>). Which yellow lamp shows Caution is not stated, so it is drawn as the lower one <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-27">G-27</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> The Distant&rsquo;s aspect tells the driver how the station ahead will receive the train (<cite class="s" data-src="GSR-SR" data-row="C3-28, C3-29">GSR-SR GR 3.07(4), 2023 &middot; C3-28, C3-29</cite>). The colour-light Distant on its own post has no red lamp, so it cannot show Stop (<cite class="s" data-src="GSR-SR" data-row="C3-32">GSR-SR GR 3.07(4), 2023 &middot; C3-32</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> Caution, single yellow: proceed and be prepared to stop at the next Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-27">GSR-SR GR 3.07(4), 2023 &middot; C3-27</cite>). Attention, double yellow: proceed prepared to pass the next signal at the speed set by special instructions; the train is received on the main line to stop at the Starter, or on a loop to stop at the Starter or run through it (<cite class="s" data-src="GSR-SR" data-row="C3-28">GSR-SR GR 3.07(4), 2023 &middot; C3-28</cite>). Proceed, green: the block section ahead is clear and the train runs through on the main line (<cite class="s" data-src="GSR-SR" data-row="C3-29">GSR-SR GR 3.07(4), 2023 &middot; C3-29</cite>). The upper-quadrant arm has the same three aspects, and at night shows Attention as two yellow lights 1.5&nbsp;m apart (<cite class="s" data-src="GSR-SR" data-row="C3-31">GSR-SR GR 3.07(3) Note, 2023 &middot; C3-31</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> On Southern Railway it is fixed 2000&nbsp;m in rear of the First Stop signal or Gate Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-36">GSR-SR SR 3.07(i), 2023 &middot; C3-36</cite>). A colour-light Distant on a post by itself carries the P marker, black on a white disc (<cite class="s" data-src="GSR-SR" data-row="C3-92">GSR-SR GR 3.17(1), 2023 &middot; C3-92</cite>).</p>
+          <p><strong>What it works with.</strong> These three indications date from Correction Memo No. 1/2015 of 29.06.2015 (<cite class="s" data-src="GSR-SR" data-row="C3-30">GSR-SR GR 3.07(3)(4), 2023 &middot; C3-30</cite>). On Southern Railway that change applies only to single-Distant territory under Absolute Block; double-Distant territory, and Distants before Gate Stop and IB signals, are unchanged (<cite class="s" data-src="GSR-SR" data-row="C3-37">GSR-SR SR 3.07(ii), 2023 &middot; C3-37</cite>). The lower-quadrant arm, with Caution and Proceed only, exists only in Modified Lower Quadrant signalling, which is not in force on Southern Railway (<cite class="s" data-src="GSR-SR" data-row="C3-25, C3-26">GSR-SR GR 3.07(2) Note, SR N.B. to GR 3.07(2), 2023 &middot; C3-25, C3-26</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-distant-double" data-search="Inner Distant signal" data-signs="fs-distant-double">Distant and Inner Distant</h4>
+        <figure class="fig" data-draw='{"sign":"fs-distant-double"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Distant of a Double Distant pair as the Central Railway copy draws it, on a post banded yellow and black, at Attention and at Proceed (<cite class="s" data-src="GSR-CR" data-row="C3-258">GSR-CR SR 3.07-1, 2020 &middot; C3-258</cite>). The Inner Distant is drawn as the standalone Distant&rsquo;s head, at Caution (<cite class="s" data-src="GSR-SR" data-row="C3-32">GSR-SR GR 3.07(4), 2023 &middot; C3-32</cite>); no row draws it apart from the Distant <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-27">G-27</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Where two Distants are provided, the outer one is the Distant and the inner one the Inner Distant (<cite class="s" data-src="GSR-SR" data-row="C3-33">GSR-SR GR 3.07(6), 2023 &middot; C3-33</cite>). Together they warn of the Home ahead, as South Central Railway&rsquo;s table sets out route by route (<cite class="s" data-src="GSR-SCR" data-row="C3-251">GSR-SCR SR 3.07.1(2), 2015 &middot; C3-251</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> The Distant may then show only Attention or Proceed (<cite class="s" data-src="GSR-SR" data-row="C3-33">GSR-SR GR 3.07(6), 2023 &middot; C3-33</cite>). In South Central&rsquo;s table, a train to be stopped at the Home meets double yellow at the Distant and single yellow at the Inner Distant, and a train running through on the main line meets green at both (<cite class="s" data-src="GSR-SCR" data-row="C3-251">GSR-SCR SR 3.07.1(2), 2015 &middot; C3-251</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> On South Central Railway the Distant stands generally 2&nbsp;km from the Stop signal, and double-Distant sections have no warning board (<cite class="s" data-src="GSR-SCR" data-row="C3-251">GSR-SCR SR 3.07.1(2), 2015 &middot; C3-251</cite>). On Central Railway the Distant of the pair has alternate luminous yellow and black bands painted on its post (<cite class="s" data-src="GSR-CR" data-row="C3-258">GSR-CR SR 3.07-1, 2020 &middot; C3-258</cite>).</p>
+          <p><strong>What it works with.</strong> On Southern Railway their signal numbers carry the prefix D or ID (<cite class="s" data-src="GSR-SR" data-row="C3-38">GSR-SR SR 3.07 footer note, 2023 &middot; C3-38</cite>). Central Railway&rsquo;s chart gives the same aspects for each route as South Central&rsquo;s table (<cite class="s" data-src="GSR-CR" data-row="C3-252">GSR-CR SR 3.07-1, 2020 &middot; C3-252</cite>).</p>
+        </div>
+      </div>
+      <p><strong>Read as a sequence, the same signals show what the driver sees, signal by signal, for each way the station can take the train</strong> (<cite class="s" data-src="GSR-SCR" data-row="C3-250">GSR-SCR SR 3.07.1, 2015 &middot; C3-250</cite>). Both drawings come from South Central Railway&rsquo;s tables; Central Railway&rsquo;s chart agrees for the double-Distant routes it lists (<cite class="s" data-src="GSR-CR" data-row="C3-252">GSR-CR SR 3.07-1, 2020 &middot; C3-252</cite>).</p>
+      <figure class="fig" data-draw='{"kind":"strip","fig":"seq-scr-single"}'>
+        <p class="todo">This drawing needs JavaScript. Turn it on and reload, and it replaces this line.</p>
+        <figcaption>What each signal shows for each of five routes in South Central Railway&rsquo;s single-Distant territory, read from its table and not to scale (<cite class="s" data-src="GSR-SCR" data-row="C3-250">GSR-SCR SR 3.07.1, 2015 &middot; C3-250</cite>). Each signal is drawn as its lit lamps; a dark head is one the table leaves blank for that route, and the slanting lights are the Home&rsquo;s route indicator (<cite class="s" data-src="GSR-SCR" data-row="C3-250">GSR-SCR SR 3.07.1, 2015 &middot; C3-250</cite>).</figcaption>
+      </figure>
+      <figure class="fig" data-draw='{"kind":"strip","fig":"seq-scr-double"}'>
+        <p class="todo">This drawing needs JavaScript. Turn it on and reload, and it replaces this line.</p>
+        <figcaption>The same for South Central Railway&rsquo;s Double-Distant territory, with the Inner Distant between the Distant and the Home, not to scale (<cite class="s" data-src="GSR-SCR" data-row="C3-251">GSR-SCR SR 3.07.1(2), 2015 &middot; C3-251</cite>). Central Railway&rsquo;s chart gives the same aspects for the four routes it shows (<cite class="s" data-src="GSR-CR" data-row="C3-252">GSR-CR SR 3.07-1, 2020 &middot; C3-252</cite>).</figcaption>
+      </figure>
+
+
+      <h3 id="sig-station-stops">Stop signals at a station</h3>
+      <p><strong>Stop signals for approaching trains are of three kinds, Outer, Home and Routing, and for departing trains of two, Starter and Advanced Starter</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-56, C3-60">GSR-SR GR 3.09(1), GR 3.10(1), 2023 &middot; C3-56, C3-60</cite>). On Southern Railway the departure signals clear from the outermost inward, Advanced Starter before Starter, and the Outer goes &ldquo;off&rdquo; only after the Home and back &ldquo;on&rdquo; before it (<cite class="s" data-src="GSR-SR" data-row="C3-64, C3-147">GSR-SR SR 3.10(i), SR 3.41(i), 2023 &middot; C3-64, C3-147</cite>). A manually operated multiple-aspect class B station has at least a Distant, Home and Starter in each direction, and a class C station a Distant and Home (<cite class="s" data-src="GSR-SR" data-row="C3-119">GSR-SR GR 3.27, 2023 &middot; C3-119</cite>).</p>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-outer" data-search="Outer signal" data-signs="fs-outer">Outer signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-outer"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Outer at &ldquo;on&rdquo;, drawn as the two-aspect head, green over red, that the Central Railway copy draws (<cite class="s" data-src="GSR-CR" data-row="C3-259">GSR-CR GR 3.08(4), 2020 &middot; C3-259</cite>). The strip is a class B double-line station with two-aspect signals, not to scale: Outer, Home and Starter (<cite class="s" data-src="GSR-SR" data-row="C3-57, C3-121">GSR-SR GR 3.09(2), GR 3.29, 2023 &middot; C3-57, C3-121</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Where provided, the Outer is the station&rsquo;s First Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-57">GSR-SR GR 3.09(2), 2023 &middot; C3-57</cite>). It stands an adequate distance outside the point up to which the line may be obstructed after Line Clear is given to the station in rear (<cite class="s" data-src="GSR-SR" data-row="C3-57">GSR-SR GR 3.09(2), 2023 &middot; C3-57</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> It is not taken &ldquo;off&rdquo; until the train has stopped, unless the line is clear up to the Starter on double line, or an adequate distance beyond the first facing points on single line (<cite class="s" data-src="GSR-SR" data-row="C3-146">GSR-SR GR 3.41(1), 2023 &middot; C3-146</cite>). At &ldquo;on&rdquo; or defective it is passed only on one of the four authorities that apply to the Home, and never above 15&nbsp;km/h (<cite class="s" data-src="GSR-SR" data-row="C3-199, C3-225">GSR-SR GR 3.69(3), GR 3.80, 2023 &middot; C3-199, C3-225</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> Two-aspect signalling at a class B double-line station needs at least an Outer, Home and Starter, and at a class B single-line station an Outer and Home (<cite class="s" data-src="GSR-SR" data-row="C3-121">GSR-SR GR 3.29, 2023 &middot; C3-121</cite>).</p>
+          <p><strong>What it works with.</strong> On Southern Railway a driver who sees the Outer &ldquo;off&rdquo; with the Home &ldquo;on&rdquo; treats both as defective and stops at the Outer (<cite class="s" data-src="GSR-SR" data-row="C3-147">GSR-SR SR 3.41(i), 2023 &middot; C3-147</cite>). It is never taken &ldquo;off&rdquo; for shunting (<cite class="s" data-src="GSR-SR" data-row="C3-153">GSR-SR GR 3.46, 2023 &middot; C3-153</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-home" data-search="Home signal" data-signs="fs-home">Home signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-home"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Home at &ldquo;on&rdquo;, drawn as the rules&rsquo; four-aspect head (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>), and where it stands: outside all connections on its line (<cite class="s" data-src="GSR-SR" data-row="C3-58">GSR-SR GR 3.09(3), 2023 &middot; C3-58</cite>). The strip is the rules&rsquo; class B double-line station with multiple-aspect signals, not to scale (<cite class="s" data-src="GSR-WR" data-row="C8-36">GSR-WR GR 8.16, 2023 &middot; C8-36</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> The Home is the station&rsquo;s First Stop signal where there is no Outer, and the second where there is one (<cite class="s" data-src="GSR-SR" data-row="C3-58">GSR-SR GR 3.09(3), 2023 &middot; C3-58</cite>). A train is first stopped outside it unless the line is clear for an adequate distance beyond the Starter on double line, or beyond the trailing points or stopping place on single line (<cite class="s" data-src="GSR-SR" data-row="C3-142">GSR-SR GR 3.40(1), 2023 &middot; C3-142</cite>). That overlap is never under 180&nbsp;m with two-aspect signals or 120&nbsp;m with multiple-aspect signals, except under approved special instructions (<cite class="s" data-src="GSR-SR" data-row="C3-143">GSR-SR GR 3.40(3), 2023 &middot; C3-143</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> At &ldquo;on&rdquo; or defective it is passed only on one of four authorities: a Proceed hand signal at its foot, a written authority delivered there, the Calling-on signal, or the signal-post telephone under special instructions (<cite class="s" data-src="GSR-SR" data-row="C3-199">GSR-SR GR 3.69(3), 2023 &middot; C3-199</cite>). The train then never runs faster than 15&nbsp;km/h (<cite class="s" data-src="GSR-SR" data-row="C3-225">GSR-SR GR 3.80, 2023 &middot; C3-225</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands outside all connections on its line, so a train held at it stands short of every connection on that line (<cite class="s" data-src="GSR-SR" data-row="C3-58">GSR-SR GR 3.09(3), 2023 &middot; C3-58</cite>). At a class B double-line station the order in the train&rsquo;s direction is Distant, Home, Block Section Limit Board, the points, Starter and Advanced Starter (<cite class="s" data-src="GSR-WR" data-row="C8-36">GSR-WR GR 8.16, 2023 &middot; C8-36</cite>).</p>
+          <p><strong>What it works with.</strong> On Southern Railway its aspect also sets the speed over the points: double yellow for the main line means no more than 50&nbsp;km/h over facing points (<cite class="s" data-src="GSR-SR" data-row="C3-52">GSR-SR SR 3.08(i), 2023 &middot; C3-52</cite>). It is never taken &ldquo;off&rdquo; for shunting (<cite class="s" data-src="GSR-SR" data-row="C3-153">GSR-SR GR 3.46, 2023 &middot; C3-153</cite>). Where there is an Outer, on Southern Railway the Outer goes &ldquo;off&rdquo; only after the Home, and back &ldquo;on&rdquo; before it (<cite class="s" data-src="GSR-SR" data-row="C3-147">GSR-SR SR 3.41(i), 2023 &middot; C3-147</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-routing" data-search="Routing signal" data-signs="fs-routing">Routing signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-routing"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Routing signal at &ldquo;on&rdquo;, drawn as the four-aspect head (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>). The strip puts it between the Home and the diverging points, which its purpose implies; no row gives its place (<cite class="s" data-src="GSR-SR" data-row="C3-59">GSR-SR GR 3.09(4), 2023 &middot; C3-59</cite>) <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-27">G-27</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A Routing signal shows which of two or more diverging routes is set, where the Home is badly placed to show it (<cite class="s" data-src="GSR-SR" data-row="C3-59">GSR-SR GR 3.09(4), 2023 &middot; C3-59</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> At &ldquo;on&rdquo; or defective it is passed only on one of the four authorities that apply to the Outer and Home: a Proceed hand signal or a written authority at its foot, the Calling-on signal, or the signal-post telephone (<cite class="s" data-src="GSR-SR" data-row="C3-199">GSR-SR GR 3.69(3), 2023 &middot; C3-199</cite>). The train then never runs faster than 15&nbsp;km/h (<cite class="s" data-src="GSR-SR" data-row="C3-225">GSR-SR GR 3.80, 2023 &middot; C3-225</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> No row read gives its place; the drawing puts it where its purpose implies, between the Home and the points that divide the routes (<cite class="s" data-src="GSR-SR" data-row="C3-59">GSR-SR GR 3.09(4), 2023 &middot; C3-59</cite>) <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-27">G-27</span>.</p>
+          <p><strong>What it works with.</strong> It is one of the three kinds of Stop signal for approaching trains, with the Outer and the Home (<cite class="s" data-src="GSR-SR" data-row="C3-56">GSR-SR GR 3.09(1), 2023 &middot; C3-56</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-starter" data-search="Starter signal" data-signs="fs-starter">Starter</h4>
+        <figure class="fig" data-draw='{"sign":"fs-starter"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Starter at &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>). The strip, not to scale, shows a station with an Advanced Starter, where the Starter protects the facing points ahead of it (<cite class="s" data-src="GSR-SR" data-row="C3-63">GSR-SR GR 3.10(5), 2023 &middot; C3-63</cite>); with one starting signal the Starter is itself the Last Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-61">GSR-SR GR 3.10(2)(3), 2023 &middot; C3-61</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Where an Advanced Starter exists, the Starter protects the first facing points or fouling mark of connections to another running line (<cite class="s" data-src="GSR-SR" data-row="C3-63">GSR-SR GR 3.10(5), 2023 &middot; C3-63</cite>). Where it is the only starting signal, it is the Last Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-61">GSR-SR GR 3.10(2)(3), 2023 &middot; C3-61</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> At &ldquo;on&rdquo; or defective it is passed only after the train has stopped at the station and been authorised (<cite class="s" data-src="GSR-SR" data-row="C3-227">GSR-SR GR 3.81(1), 2023 &middot; C3-227</cite>). A defective Starter is passed on a written authority handed over at the station, plus hand signals or the Calling-on signal (<cite class="s" data-src="GSR-SR" data-row="C3-202">GSR-SR GR 3.70(1)&ndash;(3), 2023 &middot; C3-202</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands in rear of the facing points or fouling mark it protects (<cite class="s" data-src="GSR-SR" data-row="C3-63">GSR-SR GR 3.10(5), 2023 &middot; C3-63</cite>).</p>
+          <p><strong>What it works with.</strong> On Southern Railway the departure signals go &ldquo;off&rdquo; from the outermost inward, so the Advanced Starter clears before the Starter behind it (<cite class="s" data-src="GSR-SR" data-row="C3-64">GSR-SR SR 3.10(i), 2023 &middot; C3-64</cite>). Where Advanced Starters exist, the Starter may be taken &ldquo;off&rdquo; for shunting (<cite class="s" data-src="GSR-SR" data-row="C3-153">GSR-SR GR 3.46, 2023 &middot; C3-153</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-intermediate-starter" data-search="Intermediate Starter signal" data-signs="fs-intermediate-starter">Intermediate Starter</h4>
+        <figure class="fig" data-draw='{"sign":"fs-intermediate-starter"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Intermediate Starter at &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>), and where the zonal rules that name it place it, between the Starter and the Advanced Starter, not to scale (<cite class="s" data-src="GSR-CR" data-row="C3-238">GSR-CR SR 3.68-3(b), 2020 &middot; C3-238</cite>) (<cite class="s" data-src="GSR-WR" data-row="C3-239">GSR-WR SR 3.61(19), 2023 &middot; C3-239</cite>). The General Rules allow more than one starting signal, the outermost being the Advanced Starter (<cite class="s" data-src="GSR-WR" data-row="C3-236">GSR-WR GR 3.10(1)(3), 2023 &middot; C3-236</cite>); none of the rulebooks read defines the Intermediate Starter <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-26">G-26</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> The General Rules know two kinds of departure Stop signal, the Starter and the Advanced Starter, and allow more than one starting signal (<cite class="s" data-src="GSR-WR" data-row="C3-236">GSR-WR GR 3.10(1)(3), 2023 &middot; C3-236</cite>). Central, Western and South Central Railway&rsquo;s rules name a third, the Intermediate Starter (<cite class="s" data-src="GSR-CR" data-row="C3-237">GSR-CR SR 3.36-4(c), 2020 &middot; C3-237</cite>) (<cite class="s" data-src="GSR-WR" data-row="C3-239">GSR-WR SR 3.61(19), 2023 &middot; C3-239</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> On Central Railway it is grouped with the Starter and Advanced Starter, so one written authority may cover passing all of a defective group (<cite class="s" data-src="GSR-CR" data-row="C3-238">GSR-CR SR 3.68-3(b), 2020 &middot; C3-238</cite>). Western Railway&rsquo;s form for passing defective signals lists it, at no more than 15&nbsp;km/h (<cite class="s" data-src="GSR-WR" data-row="C3-240">GSR-WR Ch III Annexure-D, 2023 &middot; C3-240</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> On Western and South Central Railway, in fog at stations without track circuiting, no train is advanced beyond it up to the Advanced Starter (<cite class="s" data-src="GSR-WR" data-row="C3-239">GSR-WR SR 3.61(19), 2023 &middot; C3-239</cite>). No rulebook read says where it stands; the zonal rules that name it put it between the Starter and the Advanced Starter <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-26">G-26</span>.</p>
+          <p><strong>What it works with.</strong> On Central Railway, for a run-through train, the Station Master takes off the Advanced Starter first, then the Intermediate Starter, then the Home (<cite class="s" data-src="GSR-CR" data-row="C3-237">GSR-CR SR 3.36-4(c), 2020 &middot; C3-237</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-advanced-starter" data-search="Advanced Starter signal" data-signs="fs-advanced-starter">Advanced Starter</h4>
+        <figure class="fig" data-draw='{"sign":"fs-advanced-starter"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Advanced Starter at &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>), at the class B double-line station, not to scale (<cite class="s" data-src="GSR-WR" data-row="C8-36">GSR-WR GR 8.16, 2023 &middot; C8-36</cite>). It is the outermost starting signal and the Last Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-61, C3-62">GSR-SR GR 3.10(2)(3), GR 3.10(4), 2023 &middot; C3-61, C3-62</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Where there is more than one starting signal, the outermost is the Advanced Starter, and it is the Last Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-61">GSR-SR GR 3.10(2)(3), 2023 &middot; C3-61</cite>). That signal marks the limit no train may pass without the authority to proceed for the system of working (<cite class="s" data-src="GSR-SR" data-row="C3-62">GSR-SR GR 3.10(4), 2023 &middot; C3-62</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> It is not taken &ldquo;off&rdquo; without Line Clear from the block station in advance (<cite class="s" data-src="GSR-SR" data-row="C3-148">GSR-SR GR 3.42, 2023 &middot; C3-148</cite>). A defective Advanced Starter is passed on a written authority alone, unless it protects points, and the train must stop at the station to receive it (<cite class="s" data-src="GSR-SR" data-row="C3-202">GSR-SR GR 3.70(1)&ndash;(3), 2023 &middot; C3-202</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands outside all connections unless special instructions allow otherwise (<cite class="s" data-src="GSR-SR" data-row="C3-62">GSR-SR GR 3.10(4), 2023 &middot; C3-62</cite>). At a class B double-line station the block section ends at the Block Section Limit Board, and the station section runs on to the Advanced Starter (<cite class="s" data-src="GSR-WR" data-row="C8-36">GSR-WR GR 8.16, 2023 &middot; C8-36</cite>).</p>
+          <p><strong>What it works with.</strong> On Southern Railway it is taken &ldquo;off&rdquo; before the Starter behind it (<cite class="s" data-src="GSR-SR" data-row="C3-64">GSR-SR SR 3.10(i), 2023 &middot; C3-64</cite>). Like every Last Stop signal, it is never taken &ldquo;off&rdquo; for shunting (<cite class="s" data-src="GSR-SR" data-row="C3-153">GSR-SR GR 3.46, 2023 &middot; C3-153</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-last-stop" data-search="Last Stop signal" data-signs="fs-last-stop">Last Stop signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-last-stop"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Which signal is the Last Stop signal: the Starter where it is the only starting signal, the Advanced Starter where there are more, not to scale (<cite class="s" data-src="GSR-SR" data-row="C3-61">GSR-SR GR 3.10(2)(3), 2023 &middot; C3-61</cite>). It marks the limit no train may pass without the authority to proceed (<cite class="s" data-src="GSR-SR" data-row="C3-62">GSR-SR GR 3.10(4), 2023 &middot; C3-62</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> The Last Stop signal marks the limit no train may pass without the authority to proceed for the system of working (<cite class="s" data-src="GSR-SR" data-row="C3-62">GSR-SR GR 3.10(4), 2023 &middot; C3-62</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> It is not taken &ldquo;off&rdquo; without Line Clear from the block station in advance (<cite class="s" data-src="GSR-SR" data-row="C3-148">GSR-SR GR 3.42, 2023 &middot; C3-148</cite>). At &ldquo;on&rdquo; or defective it is passed only after the train has stopped at the station and been authorised (<cite class="s" data-src="GSR-SR" data-row="C3-227">GSR-SR GR 3.81(1), 2023 &middot; C3-227</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It is the Starter where there is one starting signal, and the Advanced Starter where there are more (<cite class="s" data-src="GSR-SR" data-row="C3-61">GSR-SR GR 3.10(2)(3), 2023 &middot; C3-61</cite>). It stands outside all connections unless special instructions allow otherwise (<cite class="s" data-src="GSR-SR" data-row="C3-62">GSR-SR GR 3.10(4), 2023 &middot; C3-62</cite>).</p>
+          <p><strong>What it works with.</strong> It is never taken &ldquo;off&rdquo; for shunting (<cite class="s" data-src="GSR-SR" data-row="C3-153">GSR-SR GR 3.46, 2023 &middot; C3-153</cite>). A Warner below it on the same post cannot go &ldquo;off&rdquo; while it is &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-17, C3-18">GSR-SR GR 3.06(3), GR 3.06(4), 2023 &middot; C3-17, C3-18</cite>).</p>
+        </div>
+      </div>
+
+
+      <h3 id="sig-line-stops">Stop signals between stations</h3>
+      <p><strong>Between two stations, a block section can be split by an Intermediate Block Post, guarded at a level crossing gate, or divided into automatic sections</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-66, C3-130">GSR-SR GR 3.11, GR 3.34(1), 2023 &middot; C3-66, C3-130</cite>) (<cite class="s" data-src="GSR-SR" data-row="C9-02">GSR-SR GR 9.01(1)(b), 2023 &middot; C9-02</cite>).</p>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-ib" data-search="IB signal" data-signs="fs-ib">Intermediate Block Stop signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-ib"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The IB signal at &ldquo;on&rdquo; with its IB marker, black on a white disc (<cite class="s" data-src="GSR-SR" data-row="C3-94">GSR-SR GR 3.17(1), 2023 &middot; C3-94</cite>). The strip, not to scale, shows the Intermediate Block Post splitting the block section between two stations, its signal the post&rsquo;s Home (<cite class="s" data-src="GSR-SR" data-row="C3-66, C3-148">GSR-SR GR 3.11, GR 3.42, 2023 &middot; C3-66, C3-148</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> An Intermediate Block Stop signal is the Home signal of an Intermediate Block Post (<cite class="s" data-src="GSR-SR" data-row="C3-66">GSR-SR GR 3.11, 2023 &middot; C3-66</cite>). On double line it is not taken &ldquo;off&rdquo; without Line Clear from the block station in advance (<cite class="s" data-src="GSR-SR" data-row="C3-148">GSR-SR GR 3.42, 2023 &middot; C3-148</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> At &ldquo;on&rdquo; the Loco Pilot stops and calls the block station in rear on the signal-post telephone (<cite class="s" data-src="GSR-SR" data-row="C3-212">GSR-SR GR 3.75(1), 2023 &middot; C3-212</cite>). With no working telephone he waits 5&nbsp;minutes, then passes it at &ldquo;on&rdquo; at no more than 15&nbsp;km/h with a good view ahead, otherwise 8&nbsp;km/h, and reports at the block station ahead (<cite class="s" data-src="GSR-SR" data-row="C3-213">GSR-SR GR 3.75(3), 2023 &middot; C3-213</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands at the Intermediate Block Post, between the two block stations (<cite class="s" data-src="GSR-SR" data-row="C3-66">GSR-SR GR 3.11, 2023 &middot; C3-66</cite>). It carries the IB marker, black on a white disc (<cite class="s" data-src="GSR-SR" data-row="C3-94">GSR-SR GR 3.17(1), 2023 &middot; C3-94</cite>).</p>
+          <p><strong>What it works with.</strong> On Southern Railway, after passing it at &ldquo;on&rdquo;, the driver stays cautious up to the foot of the next station&rsquo;s First Stop signal, even if it shows &ldquo;off&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-215">GSR-SR SR 3.75(ii), 2023 &middot; C3-215</cite>). <a href="#sig-ib">Intermediate block signalling</a>, below, gives the Station Master&rsquo;s side.</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-gate-stop" data-search="Gate Stop signal" data-signs="fs-gate-stop">Gate Stop signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-gate-stop"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Gate Stop signal at &ldquo;on&rdquo;, drawn here as the two-aspect head (<cite class="s" data-src="GSR-CR" data-row="C3-259">GSR-CR GR 3.08(4), 2020 &middot; C3-259</cite>), with its G marker, black on a yellow disc (<cite class="s" data-src="GSR-SR" data-row="C3-97">GSR-SR GR 3.17(1), 2023 &middot; C3-97</cite>). The strip, not to scale, shows it an adequate distance from the gate (<cite class="s" data-src="GSR-SR" data-row="C3-130">GSR-SR GR 3.34(1), 2023 &middot; C3-130</cite>); it carries the G marker unless special instructions prohibit it (<cite class="s" data-src="GSR-SR" data-row="C3-131">GSR-SR GR 3.34(2), 2023 &middot; C3-131</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Every level crossing gate that closes across the line has signals at an adequate distance, showing Stop both ways while the gates are open to road traffic, unless interlocked with station signals or exempted (<cite class="s" data-src="GSR-SR" data-row="C3-130">GSR-SR GR 3.34(1), 2023 &middot; C3-130</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> At &ldquo;on&rdquo; the driver sounds the prescribed whistle and stops in rear of it (<cite class="s" data-src="GSR-SR" data-row="C3-205">GSR-SR GR 3.73(1)(2), 2023 &middot; C3-205</cite>). With a G marker he waits 1&nbsp;minute by day or 2 by night, then draws up cautiously and passes the crossing on the gateman&rsquo;s hand signal (<cite class="s" data-src="GSR-SR" data-row="C3-205">GSR-SR GR 3.73(1)(2), 2023 &middot; C3-205</cite>). Without one, he proceeds only under special instructions (<cite class="s" data-src="GSR-SR" data-row="C3-206">GSR-SR GR 3.73(3), 2023 &middot; C3-206</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands an adequate distance from the crossing (<cite class="s" data-src="GSR-SR" data-row="C3-130">GSR-SR GR 3.34(1), 2023 &middot; C3-130</cite>). On Southern Railway the whistle is one long continuous blast, and with no gateman signalling the train stops 30&nbsp;m short of the crossing (<cite class="s" data-src="GSR-SR" data-row="C3-207">GSR-SR SR 3.73(i), 2023 &middot; C3-207</cite>).</p>
+          <p><strong>What it works with.</strong> It goes &ldquo;off&rdquo; only with the crossing free of obstruction and the gates closed and locked against road traffic (<cite class="s" data-src="GSR-SR" data-row="C3-151">GSR-SR GR 3.44, 2023 &middot; C3-151</cite>). In Automatic territory it also carries a white lit A beside the G, lit only when the gates are closed and locked (<cite class="s" data-src="GSR-SR" data-row="C3-98">GSR-SR GR 3.17(1), 2023 &middot; C3-98</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-automatic" data-search="Automatic signal" data-signs="fs-automatic">Automatic Stop signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-automatic"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Automatic signal at its normal aspect, Proceed (<cite class="s" data-src="GSR-SR" data-row="C3-138">GSR-SR GR 3.37(2), 2023 &middot; C3-138</cite>), with its A marker, black on a white disc (<cite class="s" data-src="GSR-SR" data-row="C3-90">GSR-SR GR 3.17(1), 2023 &middot; C3-90</cite>). The strip, not to scale, shows automatic sections between two stations, each from one Stop signal to the next (<cite class="s" data-src="GSR-SR" data-row="C9-02">GSR-SR GR 9.01(1)(b), 2023 &middot; C9-02</cite>); each signal goes &ldquo;on&rdquo; as soon as a train passes it (<cite class="s" data-src="GSR-SR" data-row="C9-03">GSR-SR GR 9.01(1)(c), 2023 &middot; C9-03</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> An Automatic Stop signal is worked by the trains passing into, through and out of its section, not by an operator (<cite class="s" data-src="GSR-SR" data-row="C3-68">GSR-SR GR 3.12(1)(a), 2023 &middot; C3-68</cite>). It shows &ldquo;off&rdquo; only if the line is clear to the next Stop signal and an adequate distance beyond (<cite class="s" data-src="GSR-SR" data-row="C9-03">GSR-SR GR 9.01(1)(c), 2023 &middot; C9-03</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> At &ldquo;on&rdquo; the driver stops, waits 1&nbsp;minute by day or 2 by night, and if it stays &ldquo;on&rdquo; sounds the code whistle, exchanges signals with the Guard, and proceeds with great caution (<cite class="s" data-src="GSR-SR" data-row="C9-09">GSR-SR GR 9.02(1), 2023 &middot; C9-09</cite>). Where anything hides the line ahead the speed never exceeds 10&nbsp;km/h (<cite class="s" data-src="GSR-SR" data-row="C9-11">GSR-SR GR 9.02(3)(4), 2023 &middot; C9-11</cite>), and on Southern Railway it is at most 15&nbsp;km/h even in good visibility (<cite class="s" data-src="GSR-SR" data-row="C9-13">GSR-SR SR 9.02(i)(a), 2023 &middot; C9-13</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> The line between two block stations is divided into automatic sections, each from one Stop signal to the next, and each signal governs entry to its section (<cite class="s" data-src="GSR-SR" data-row="C9-02">GSR-SR GR 9.01(1)(b), 2023 &middot; C9-02</cite>).</p>
+          <p><strong>What it works with.</strong> It normally shows Proceed; where the signal ahead is manual it may normally show Caution or Attention (<cite class="s" data-src="GSR-SR" data-row="C3-138">GSR-SR GR 3.37(2), 2023 &middot; C3-138</cite>). <a href="#sig-auto">Automatic block</a>, below, shows how the aspects step back behind a train.</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-semi-automatic" data-search="Semi-Automatic signal" data-signs="fs-semi-automatic">Semi-Automatic Stop signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-semi-automatic"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Semi-Automatic signal with its A lit, working as automatic: a white lit A on black (<cite class="s" data-src="GSR-SR" data-row="C3-91">GSR-SR GR 3.17(1), 2023 &middot; C3-91</cite>). The strip, not to scale, marks the rear station&rsquo;s Advanced Starter and the next station&rsquo;s Home, whose A markers the rules put out together in fog (<cite class="s" data-src="GSR-SR" data-row="C9-07">GSR-SR GR 9.01(3)(d), 2023 &middot; C9-07</cite>); an A that can be lit or dark marks a Semi-Automatic signal (<cite class="s" data-src="GSR-SR" data-row="C3-69">GSR-SR GR 3.12(1)(b), 2023 &middot; C3-69</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A Semi-Automatic Stop signal works as an Automatic signal while its A marker is lit (<cite class="s" data-src="GSR-SR" data-row="C3-69">GSR-SR GR 3.12(1)(b), 2023 &middot; C3-69</cite>). With the A out it is a Manual Stop signal: it goes &ldquo;on&rdquo; by itself when the section ahead is occupied, and &ldquo;off&rdquo; only when operated with the sections ahead clear (<cite class="s" data-src="GSR-SR" data-row="C3-69">GSR-SR GR 3.12(1)(b), 2023 &middot; C3-69</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> Working as automatic, it is passed at &ldquo;on&rdquo; under the automatic rules; working as manual and defective, only under Chapter III part H (<cite class="s" data-src="GSR-SR" data-row="C9-31">GSR-SR GR 9.14(1)(2), 2023 &middot; C9-31</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands at stations in automatic territory: the rules name the rear station&rsquo;s Advanced Starter and the next station&rsquo;s Home (<cite class="s" data-src="GSR-SR" data-row="C9-07">GSR-SR GR 9.01(3)(d), 2023 &middot; C9-07</cite>). Its marker is a white illuminated A on black, lit when working as automatic and out when manual (<cite class="s" data-src="GSR-SR" data-row="C3-91">GSR-SR GR 3.17(1), 2023 &middot; C3-91</cite>).</p>
+          <p><strong>What it works with.</strong> On Southern Railway a king lever or knob switches it: reversed, it locks the points and runs the signal as automatic with the A lit; normal returns it to manual with the A out (<cite class="s" data-src="GSR-SR" data-row="C9-32">GSR-SR SR 9.14(i)(c), 2023 &middot; C9-32</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-mod-semi-automatic" data-search="Modified Semi-Automatic signal" data-signs="fs-mod-semi-automatic">Modified Semi-Automatic Stop signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-mod-semi-automatic"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Modified Semi-Automatic signal with its A lit (<cite class="s" data-src="GSR-SR" data-row="C3-70">GSR-SR GR 3.12(1)(b)(a), 2023 &middot; C3-70</cite>). The strip, not to scale, shows its place: one mid-section signal per direction between two stations (<cite class="s" data-src="GSR-SR" data-row="C9-06">GSR-SR GR 9.01(3)(a)(b), 2023 &middot; C9-06</cite>); in fog it may be worked with the A out (<cite class="s" data-src="GSR-SR" data-row="C9-07">GSR-SR GR 9.01(3)(d), 2023 &middot; C9-07</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Under special instructions, one Automatic signal per direction between two stations may be made a Modified Semi-Automatic signal (<cite class="s" data-src="GSR-SR" data-row="C9-06">GSR-SR GR 9.01(3)(a)(b), 2023 &middot; C9-06</cite>). The Station Master ahead controls it, and it is interlocked with that station&rsquo;s signals (<cite class="s" data-src="GSR-SR" data-row="C9-06">GSR-SR GR 9.01(3)(a)(b), 2023 &middot; C9-06</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> At &ldquo;on&rdquo; with the A out, the driver stops and contacts the Station Master ahead (<cite class="s" data-src="GSR-SR" data-row="C9-08">GSR-SR GR 9.01(4), 2023 &middot; C9-08</cite>). If he cannot be reached, the driver waits 5&nbsp;minutes, then passes at no more than 10&nbsp;km/h to the next signal, prepared to stop short of any obstruction, and reports it (<cite class="s" data-src="GSR-SR" data-row="C9-08">GSR-SR GR 9.01(4), 2023 &middot; C9-08</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It is a mid-section signal, and with its A out it clears automatically or manually as required (<cite class="s" data-src="GSR-SR" data-row="C3-70">GSR-SR GR 3.12(1)(b)(a), 2023 &middot; C3-70</cite>).</p>
+          <p><strong>What it works with.</strong> In fog or bad visibility it may be worked with its A out, which also puts out the A of the rear station&rsquo;s Advanced Starter and the next station&rsquo;s Home (<cite class="s" data-src="GSR-SR" data-row="C9-07">GSR-SR GR 9.01(3)(d), 2023 &middot; C9-07</cite>).</p>
+        </div>
+      </div>
+
+
+      <h3 id="sig-combined">Combined signals</h3>
+      <p><strong>Under special instructions a colour-light Distant may share a head with the rear station&rsquo;s Last Stop signal, an IB signal or a level crossing&rsquo;s Stop signal, and it then stays at Stop until Line Clear is obtained or the gates are closed and locked</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-34">GSR-SR GR 3.07(7), 2023 &middot; C3-34</cite>). The rule was amended by C.Memo 02/2021 of 10.04.2021 (<cite class="s" data-src="GSR-SR" data-row="C3-35">GSR-SR GR 3.07(7), 2023 &middot; C3-35</cite>). No rulebook copy read draws any of these heads, so every drawing in this part lays out its lamps from its aspects <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="C3-249">C3-249</span>.</p>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-distant-combined" data-search="Combined Distant signal" data-signs="fs-distant-combined">Combined Distant</h4>
+        <figure class="fig" data-draw='{"sign":"fs-distant-combined"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The combined Distant at each of its four aspects, red among them (<cite class="s" data-src="GSR-SR" data-row="C3-32">GSR-SR GR 3.07(4), 2023 &middot; C3-32</cite>). No rulebook copy read draws this head, so its lamps are laid out from its aspects on the four-aspect head&rsquo;s order (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>) <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="C3-249">C3-249</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Combined with a Last Stop, IB or level-crossing Stop signal, the Distant takes on that signal&rsquo;s protection: it stays at Stop until Line Clear is obtained, or the gates are closed and locked (<cite class="s" data-src="GSR-SR" data-row="C3-34">GSR-SR GR 3.07(7), 2023 &middot; C3-34</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> Unlike the Distant on its own post, a combined Distant shows a red lamp (<cite class="s" data-src="GSR-SR" data-row="C3-32">GSR-SR GR 3.07(4), 2023 &middot; C3-32</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands where the signal it is combined with stands: at the rear station&rsquo;s Last Stop signal, at an IB signal, or at a level crossing gate (<cite class="s" data-src="GSR-SR" data-row="C3-34">GSR-SR GR 3.07(7), 2023 &middot; C3-34</cite>). Combined with a Last Stop signal it carries no P marker (<cite class="s" data-src="GSR-SR" data-row="C3-93">GSR-SR GR 3.17 Note, 2023 &middot; C3-93</cite>).</p>
+          <p><strong>What it works with.</strong> Southern Railway prints the aspects of four such signals, each in a block below (<cite class="s" data-src="GSR-SR" data-row="C3-39, C3-40, C3-41, C3-42">GSR-SR SR 3.07(iii)(1), SR 3.07(iii)(2), SR 3.07(iii)(3), SR 3.07(iii)(4), 2023 &middot; C3-39, C3-40, C3-41, C3-42</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-gate-cum-distant" data-search="Gate-cum-Distant signal" data-signs="fs-gate-cum-distant">Gate-cum-Distant</h4>
+        <figure class="fig" data-draw='{"sign":"fs-gate-cum-distant"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Its four aspects as Southern Railway lists them (<cite class="s" data-src="GSR-SR" data-row="C3-39">GSR-SR SR 3.07(iii)(1), 2023 &middot; C3-39</cite>). No rulebook copy read draws this head, so its lamps are laid out from its aspects on the four-aspect head&rsquo;s order (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>) <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="C3-249">C3-249</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> It is a level crossing gate&rsquo;s Stop signal and the Distant of the station ahead in one head (<cite class="s" data-src="GSR-SR" data-row="C3-39">GSR-SR SR 3.07(iii)(1), 2023 &middot; C3-39</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> Red: the gate is open to road traffic (<cite class="s" data-src="GSR-SR" data-row="C3-39">GSR-SR SR 3.07(iii)(1), 2023 &middot; C3-39</cite>). Yellow: the gate is closed; stop at the Home (<cite class="s" data-src="GSR-SR" data-row="C3-39">GSR-SR SR 3.07(iii)(1), 2023 &middot; C3-39</cite>). Double yellow: the gate is closed; stop at the main or loop Starter, or run through the loop (<cite class="s" data-src="GSR-SR" data-row="C3-39">GSR-SR SR 3.07(iii)(1), 2023 &middot; C3-39</cite>). Green: the gate is closed; run through on the main line (<cite class="s" data-src="GSR-SR" data-row="C3-39">GSR-SR SR 3.07(iii)(1), 2023 &middot; C3-39</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It is the gate&rsquo;s Stop signal, so it stands an adequate distance from the crossing (<cite class="s" data-src="GSR-SR" data-row="C3-130">GSR-SR GR 3.34(1), 2023 &middot; C3-130</cite>).</p>
+          <p><strong>What it works with.</strong> It stays at Stop until the gates are closed and locked (<cite class="s" data-src="GSR-SR" data-row="C3-34">GSR-SR GR 3.07(7), 2023 &middot; C3-34</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-ib-cum-distant" data-search="IB-cum-Distant signal" data-signs="fs-ib-cum-distant">IB-cum-Distant</h4>
+        <figure class="fig" data-draw='{"sign":"fs-ib-cum-distant"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Its four aspects as Southern Railway lists them (<cite class="s" data-src="GSR-SR" data-row="C3-40">GSR-SR SR 3.07(iii)(2), 2023 &middot; C3-40</cite>). The IB marker is drawn because the signal is an IB signal (<cite class="s" data-src="GSR-SR" data-row="C3-94">GSR-SR GR 3.17(1), 2023 &middot; C3-94</cite>). No rulebook copy read draws this head, so its lamps are laid out from its aspects on the four-aspect head&rsquo;s order (<cite class="s" data-src="GSR-SR" data-row="C3-47">GSR-SR GR 3.08(4)(c), 2023 &middot; C3-47</cite>) <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="C3-249">C3-249</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> It is an Intermediate Block signal and the Distant of the station ahead in one head (<cite class="s" data-src="GSR-SR" data-row="C3-40">GSR-SR SR 3.07(iii)(2), 2023 &middot; C3-40</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> Red: the block section ahead is not clear (<cite class="s" data-src="GSR-SR" data-row="C3-40">GSR-SR SR 3.07(iii)(2), 2023 &middot; C3-40</cite>). Yellow: stop at the Home of the station ahead (<cite class="s" data-src="GSR-SR" data-row="C3-40">GSR-SR SR 3.07(iii)(2), 2023 &middot; C3-40</cite>). Double yellow: stop at the main or loop Starter, or run through the loop (<cite class="s" data-src="GSR-SR" data-row="C3-40">GSR-SR SR 3.07(iii)(2), 2023 &middot; C3-40</cite>). Green: the section is clear; run through on the main line (<cite class="s" data-src="GSR-SR" data-row="C3-40">GSR-SR SR 3.07(iii)(2), 2023 &middot; C3-40</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It is the Home of an Intermediate Block Post, so it stands at that post (<cite class="s" data-src="GSR-SR" data-row="C3-66">GSR-SR GR 3.11, 2023 &middot; C3-66</cite>).</p>
+          <p><strong>What it works with.</strong> It stays at Stop until Line Clear is obtained (<cite class="s" data-src="GSR-SR" data-row="C3-34">GSR-SR GR 3.07(7), 2023 &middot; C3-34</cite>). At &ldquo;on&rdquo; the IB rules apply: stop and call the block station in rear on the signal-post telephone (<cite class="s" data-src="GSR-SR" data-row="C3-212">GSR-SR GR 3.75(1), 2023 &middot; C3-212</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-laststop-cum-distant-lc" data-search="Last Stop-cum-Distant gate signal" data-signs="fs-laststop-cum-distant-lc">Last Stop-cum-Distant of a level crossing gate</h4>
+        <figure class="fig" data-draw='{"sign":"fs-laststop-cum-distant-lc"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Its three aspects as Southern Railway lists them (<cite class="s" data-src="GSR-SR" data-row="C3-41">GSR-SR SR 3.07(iii)(3), 2023 &middot; C3-41</cite>). No rulebook copy read draws this head, so its lamps are laid out from its aspects on the three-aspect head&rsquo;s order (<cite class="s" data-src="GSR-CR" data-row="C3-259">GSR-CR GR 3.08(4), 2020 &middot; C3-259</cite>) <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="C3-249">C3-249</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> It is the rear station&rsquo;s Last Stop signal and the Distant for a level crossing gate beyond it, in one head (<cite class="s" data-src="GSR-SR" data-row="C3-41">GSR-SR SR 3.07(iii)(3), 2023 &middot; C3-41</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> Red: no Line Clear (<cite class="s" data-src="GSR-SR" data-row="C3-41">GSR-SR SR 3.07(iii)(3), 2023 &middot; C3-41</cite>). Yellow: Line Clear, but the gate is open to road traffic (<cite class="s" data-src="GSR-SR" data-row="C3-41">GSR-SR SR 3.07(iii)(3), 2023 &middot; C3-41</cite>). Green: Line Clear and the gate closed (<cite class="s" data-src="GSR-SR" data-row="C3-41">GSR-SR SR 3.07(iii)(3), 2023 &middot; C3-41</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It is the station&rsquo;s Last Stop signal, so it stands outside all connections unless special instructions allow otherwise (<cite class="s" data-src="GSR-SR" data-row="C3-62">GSR-SR GR 3.10(4), 2023 &middot; C3-62</cite>).</p>
+          <p><strong>What it works with.</strong> It is not taken &ldquo;off&rdquo; without Line Clear from the block station in advance (<cite class="s" data-src="GSR-SR" data-row="C3-148">GSR-SR GR 3.42, 2023 &middot; C3-148</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-laststop-cum-distant-ib" data-search="Last Stop-cum-Distant IB signal" data-signs="fs-laststop-cum-distant-ib">Last Stop-cum-Distant of an IB signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-laststop-cum-distant-ib"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Its three aspects as Southern Railway lists them (<cite class="s" data-src="GSR-SR" data-row="C3-42">GSR-SR SR 3.07(iii)(4), 2023 &middot; C3-42</cite>). No rulebook copy read draws this head, so its lamps are laid out from its aspects on the three-aspect head&rsquo;s order (<cite class="s" data-src="GSR-CR" data-row="C3-259">GSR-CR GR 3.08(4), 2020 &middot; C3-259</cite>) <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="C3-249">C3-249</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> It is the rear station&rsquo;s Last Stop signal and the Distant for an IB signal ahead, in one head (<cite class="s" data-src="GSR-SR" data-row="C3-42">GSR-SR SR 3.07(iii)(4), 2023 &middot; C3-42</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> Red: the section is not clear for an adequate distance beyond the IB signal (<cite class="s" data-src="GSR-SR" data-row="C3-42">GSR-SR SR 3.07(iii)(4), 2023 &middot; C3-42</cite>). Yellow: it is clear that far; stop at the IB signal (<cite class="s" data-src="GSR-SR" data-row="C3-42">GSR-SR SR 3.07(iii)(4), 2023 &middot; C3-42</cite>). Green: run through the IB signal (<cite class="s" data-src="GSR-SR" data-row="C3-42">GSR-SR SR 3.07(iii)(4), 2023 &middot; C3-42</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It is the station&rsquo;s Last Stop signal, so it stands outside all connections unless special instructions allow otherwise (<cite class="s" data-src="GSR-SR" data-row="C3-62">GSR-SR GR 3.10(4), 2023 &middot; C3-62</cite>).</p>
+          <p><strong>What it works with.</strong> It is not taken &ldquo;off&rdquo; without Line Clear from the block station in advance (<cite class="s" data-src="GSR-SR" data-row="C3-148">GSR-SR GR 3.42, 2023 &middot; C3-148</cite>).</p>
+        </div>
+      </div>
 
       <h3 id="sig-auto">Automatic block</h3>
       <p><strong>Automatic signals are worked by the trains themselves, which is why automatic block needs continuous track circuits or axle counters</strong> (<cite class="s" data-src="GSR-SR" data-row="C9-01, C3-68">GSR-SR GR 9.01(1)(a), 3.12(1)(a), 2023 &middot; C9-01, C3-68</cite>).
@@ -374,7 +645,170 @@
         With no working telephone he waits 5 minutes, then passes it at &ldquo;on&rdquo; at no more than 15&nbsp;km/h with a good view ahead, otherwise at no more than 8&nbsp;km/h, and reports at the block station ahead (<cite class="s" data-src="GSR-SR" data-row="C3-213">GSR-SR GR 3.75(3), 2023 &middot; C3-213</cite>).
         A Station Master who knows the IB signal is defective treats the whole section to the next block station as one block section and issues a written authority to pass it (<cite class="s" data-src="GSR-SR" data-row="C3-214">GSR-SR GR 3.75(4), 2023 &middot; C3-214</cite>).</p>
 
-      <h3 id="sig-markers">Markers and subsidiary signals</h3>
+      <h3 id="sig-markers">Subsidiary signals</h3>
+      <p><strong>A Calling-on or Shunt signal lets a train past a Stop signal at &ldquo;on&rdquo;, and for one purpose only</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-74, C3-81">GSR-SR GR 3.13(3), GR 3.14(5)(6), 2023 &middot; C3-74, C3-81</cite>).</p>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-calling-on" data-search="Calling-on signal" data-signs="fs-calling-on">Calling-on signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-calling-on"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The Calling-on as a short arm, which shows no light at &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-75">GSR-SR GR 3.13(4), 2023 &middot; C3-75</cite>), and as a miniature light with its C marker (<cite class="s" data-src="GSR-SR" data-row="C3-72">GSR-SR GR 3.13(1), 2023 &middot; C3-72</cite>). The open-line rule does not name the lamp&rsquo;s colour and its drawing is pale, so it is drawn white (<cite class="s" data-src="GSR-SR" data-row="C3-76">GSR-SR GR 3.13(6), 2023 &middot; C3-76</cite>); the freight-corridor rulebook says &ldquo;a miniature yellow light&rdquo; (<cite class="s" data-src="GR-DFC" data-row="C3-77">GR-DFC GR 28(1), 2018 &middot; C3-77</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Taken &ldquo;off&rdquo;, it calls the Loco Pilot to draw ahead with caution after stopping, though the Stop signal above stays &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-74">GSR-SR GR 3.13(3), 2023 &middot; C3-74</cite>). It goes &ldquo;off&rdquo; only after the train has stopped at the Stop signal above it (<cite class="s" data-src="GSR-SR" data-row="C3-152">GSR-SR GR 3.45, 2023 &middot; C3-152</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> The Loco Pilot is guided by the Stop signal above: he stops at it if it is &ldquo;on&rdquo;, and if the Calling-on is &ldquo;off&rdquo; he then draws ahead with caution (<cite class="s" data-src="GSR-SR" data-row="C3-223">GSR-SR GR 3.79, 2023 &middot; C3-223</cite>). It has no &ldquo;on&rdquo; aspect of its own and shows no light when &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-72, C3-75">GSR-SR GR 3.13(1), GR 3.13(4), 2023 &middot; C3-72, C3-75</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It is fixed below a Stop signal governing approach, and under special instructions below any other Stop signal except the Last Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-73">GSR-SR GR 3.13(2), 2023 &middot; C3-73</cite>).</p>
+          <p><strong>What it works with.</strong> It is one of the four authorities for passing a defective Outer, Home or Routing signal (<cite class="s" data-src="GSR-SR" data-row="C3-199">GSR-SR GR 3.69(3), 2023 &middot; C3-199</cite>). Its arm is white with a red bar on the face toward trains (<cite class="s" data-src="GSR-SR" data-row="C3-10">GSR-SR GR 3.04(3)(c), 2023 &middot; C3-10</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-shunt-disc" data-search="Shunt signal" data-signs="fs-shunt-disc fs-shunt-poslight">Shunt signal</h4>
+        <figure class="fig" data-draw='{"sign":["fs-shunt-disc","fs-shunt-poslight"]}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The disc Shunt signal as the Western Railway copy draws it, at &ldquo;on&rdquo;, and at &ldquo;off&rdquo; in two-aspect and in multiple-aspect territory (<cite class="s" data-src="GSR-WR" data-row="C3-231, C3-232">GSR-WR GR 3.14(8)(a), GR 3.14(8)(b), 2023 &middot; C3-231, C3-232</cite>); then the position-light Shunt signal (<cite class="s" data-src="GSR-SR" data-row="C3-84">GSR-SR GR 3.14(9), 2023 &middot; C3-84</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A Shunt signal at &ldquo;off&rdquo; lets a train draw ahead with caution for shunting, even with the Stop signal above it at &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-81">GSR-SR GR 3.14(5)(6), 2023 &middot; C3-81</cite>). Every type has two aspects: Stop, stop dead; and Proceed slow, proceed with caution for shunting (<cite class="s" data-src="GSR-SR" data-row="C3-83">GSR-SR GR 3.14(8)&ndash;(10), 2023 &middot; C3-83</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> The disc&rsquo;s red bar is horizontal at &ldquo;on&rdquo;, with a red light (<cite class="s" data-src="GSR-WR" data-row="C3-231">GSR-WR GR 3.14(8)(a), 2023 &middot; C3-231</cite>). At &ldquo;off&rdquo; its free end drops, with a green light, in two-aspect territory, and rises, with a yellow light, in multiple-aspect territory (<cite class="s" data-src="GSR-WR" data-row="C3-231, C3-232">GSR-WR GR 3.14(8)(a), GR 3.14(8)(b), 2023 &middot; C3-231, C3-232</cite>). The position-light type shows two white lights, horizontal for &ldquo;on&rdquo; and inclined for &ldquo;off&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-84">GSR-SR GR 3.14(9), 2023 &middot; C3-84</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands on its own post, or below any Stop signal except the First Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-79">GSR-SR GR 3.14(3), 2023 &middot; C3-79</cite>). Below a Stop signal it shows no light when &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-81">GSR-SR GR 3.14(5)(6), 2023 &middot; C3-81</cite>).</p>
+          <p><strong>What it works with.</strong> With several on one post, the top one applies to the extreme left-hand line, the next to the next line, and so on (<cite class="s" data-src="GSR-SR" data-row="C3-80">GSR-SR GR 3.14(4), 2023 &middot; C3-80</cite>). Where there are no Shunt signals, hand signals may be used for shunting (<cite class="s" data-src="GSR-SR" data-row="C3-82">GSR-SR GR 3.14(7), 2023 &middot; C3-82</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-coacting" data-search="Co-acting signal" data-signs="fs-coacting">Co-acting signal</h4>
+        <figure class="fig" data-draw='{"sign":"fs-coacting"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>A main signal with its co-acting signal lower on the same post, both at &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-85">GSR-SR GR 3.15, 2023 &middot; C3-85</cite>). No copy read draws one, so the pair is drawn as two identical colour-light heads <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-27">G-27</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A co-acting signal duplicates a main signal lower on the same post, where the post&rsquo;s height or an overbridge would hide the main arm or light (<cite class="s" data-src="GSR-SR" data-row="C3-85">GSR-SR GR 3.15, 2023 &middot; C3-85</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> It shows what the main signal shows, and one of the two is always visible (<cite class="s" data-src="GSR-SR" data-row="C3-85">GSR-SR GR 3.15, 2023 &middot; C3-85</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands on the main signal&rsquo;s own post, one of the exceptions to the rule of one signal per direction per post (<cite class="s" data-src="GSR-SR" data-row="C3-111">GSR-SR GR 3.22, 2023 &middot; C3-111</cite>).</p>
+          <p><strong>What it works with.</strong> The other exceptions are the Calling-on, Shunt and Warner signals (<cite class="s" data-src="GSR-SR" data-row="C3-111">GSR-SR GR 3.22, 2023 &middot; C3-111</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-repeating" data-search="Repeating signal" data-signs="fs-repeating fs-repeating-cr3">Repeating signal</h4>
+        <figure class="fig" data-draw='{"sign":["fs-repeating","fs-repeating-cr3"]}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The arm and the colour-light Repeating signals as the Central Railway copy draws them (<cite class="s" data-src="GSR-CR" data-row="C3-244">GSR-CR GR 3.16(4), 2020 &middot; C3-244</cite>) (<cite class="s" data-src="GSR-CR" data-row="C3-243">GSR-CR GR 3.16(5), 2020 &middot; C3-243</cite>), then Central Railway&rsquo;s three-lamp Repeating signal (<cite class="s" data-src="GSR-CR" data-row="C3-245">GSR-CR SR 3.16-1 + Note, 2020 &middot; C3-245</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A Repeating signal stands in rear of a fixed signal and repeats its aspect (<cite class="s" data-src="GSR-SR" data-row="C3-86">GSR-SR GR 3.16(1)(2), 2023 &middot; C3-86</cite>). Its aspects are only &ldquo;signal on&rdquo; and &ldquo;signal off&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-87">GSR-SR GR 3.16(3)&ndash;(5), 2023 &middot; C3-87</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> The arm is yellow and square-ended: horizontal with a yellow light when the signal ahead is &ldquo;on&rdquo;, lowered with a green light when it is &ldquo;off&rdquo; (<cite class="s" data-src="GSR-CR" data-row="C3-244">GSR-CR GR 3.16(4), 2020 &middot; C3-244</cite>). The colour-light form, green over yellow, lights the yellow for &ldquo;on&rdquo; and the green for &ldquo;off&rdquo; (<cite class="s" data-src="GSR-CR" data-row="C3-243">GSR-CR GR 3.16(5), 2020 &middot; C3-243</cite>). Central Railway&rsquo;s three-lamp form also shows double yellow when the signal ahead shows a yellow or double yellow (<cite class="s" data-src="GSR-CR" data-row="C3-245">GSR-CR SR 3.16-1 + Note, 2020 &middot; C3-245</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> For an unwarned signal it stands far enough back for the train to stop at the Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-88">GSR-SR GR 3.16 Note, 2023 &middot; C3-88</cite>).</p>
+          <p><strong>What it works with.</strong> It carries an R marker: black on white in semaphore territory, a white illuminated R on black in colour-light territory (<cite class="s" data-src="GSR-SR" data-row="C3-96">GSR-SR GR 3.17(1), 2023 &middot; C3-96</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-banner-repeater" data-search="Banner repeating signal" data-signs="fs-banner-repeater">Banner repeater</h4>
+        <figure class="fig" data-draw='{"sign":"fs-banner-repeater"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The banner repeater as the Western Railway copy draws it, with the signal ahead &ldquo;on&rdquo; and &ldquo;off&rdquo; (<cite class="s" data-src="GSR-WR" data-row="C3-233">GSR-WR GR 3.16(3), 2023 &middot; C3-233</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A banner repeater repeats the signal ahead, and has no stop aspect of its own (<cite class="s" data-src="GSR-SR" data-row="C3-89">GSR-SR SR 3.16(i), 2023 &middot; C3-89</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> On Southern Railway it is a black-fringed yellow banner on an illuminated background: horizontal when the signal ahead is &ldquo;on&rdquo;, at 45&deg; to 60&deg; when it is &ldquo;off&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-89">GSR-SR SR 3.16(i), 2023 &middot; C3-89</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It stands in rear of the signal it repeats, on a post with the R marker below it (<cite class="s" data-src="GSR-WR" data-row="C3-233">GSR-WR GR 3.16(3), 2023 &middot; C3-233</cite>).</p>
+          <p><strong>What it works with.</strong> On Southern Railway it is numbered as its signal, with the suffix R (<cite class="s" data-src="GSR-SR" data-row="C3-89">GSR-SR SR 3.16(i), 2023 &middot; C3-89</cite>).</p>
+        </div>
+      </div>
+
+
+      <h3 id="sig-indicators">Indicators and the rest</h3>
+      <p><strong>Where lines diverge, the driver must know which route is set: signals on a bracket post, or an approved route indicator, tell him</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-103">GSR-SR GR 3.19, 2023 &middot; C3-103</cite>).</p>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-route-directional" data-search="Route indicator" data-signs="fs-route-directional fs-route-stencil fs-route-multilamp fs-route-matrix">Route indicators</h4>
+        <figure class="fig" data-draw='{"sign":["fs-route-directional","fs-route-stencil","fs-route-multilamp","fs-route-matrix"]}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Southern Railway&rsquo;s four types: directional, stencil, multi-lamp, and matrix with a directional row (<cite class="s" data-src="GSR-SR" data-row="C3-105, C3-106, C3-107, C3-108">GSR-SR SR 3.19(i), SR 3.19(ii), SR 3.19(iii), SR 3.19(iv)(v), 2023 &middot; C3-105, C3-106, C3-107, C3-108</cite>). Central Railway gives its junction-type indicator five lights in each arm (<cite class="s" data-src="GSR-CR" data-row="C3-247">GSR-CR SR 3.08-1, 2020 &middot; C3-247</cite>); the rows give no angle and no sample route, so the row is drawn at 45&deg; and the figures 2, 12 and 3 are examples <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-27">G-27</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A route indicator shows which route is set at a junction signal, and an approved one may replace separate signals for diverging lines (<cite class="s" data-src="GSR-SR" data-row="C3-103">GSR-SR GR 3.19, 2023 &middot; C3-103</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> On Southern Railway it shows a route only when the signal is &ldquo;off&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-105">GSR-SR SR 3.19(i), 2023 &middot; C3-105</cite>). The directional type shows a row of white lights to the left or right, and nothing for the straight route (<cite class="s" data-src="GSR-SR" data-row="C3-106">GSR-SR SR 3.19(ii), 2023 &middot; C3-106</cite>). The stencil and multi-lamp types light a letter or number (<cite class="s" data-src="GSR-SR" data-row="C3-107">GSR-SR SR 3.19(iii), 2023 &middot; C3-107</cite>). A route shown with the signal not &ldquo;off&rdquo;, or no route or a wrong route with it &ldquo;off&rdquo;, counts as a failed signal (<cite class="s" data-src="GSR-SR" data-row="C3-106, C3-107">GSR-SR SR 3.19(ii), SR 3.19(iii), 2023 &middot; C3-106, C3-107</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> Matrix indicators with a directional row serve multiple-aspect territory with more than 3 lines on one or both sides of the main line, and show the road number with the turnout&rsquo;s direction (<cite class="s" data-src="GSR-SR" data-row="C3-108">GSR-SR SR 3.19(iv)(v), 2023 &middot; C3-108</cite>).</p>
+          <p><strong>What it works with.</strong> On Central Railway a yellow with at least 3 of the arm&rsquo;s 5 lights lit counts as the signal correctly taken off for the diversion (<cite class="s" data-src="GSR-CR" data-row="C3-247">GSR-CR SR 3.08-1, 2020 &middot; C3-247</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-junction" data-search="Junction signal" data-signs="fs-junction">Junction signals</h4>
+        <figure class="fig" data-draw='{"sign":"fs-junction"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Signals for three diverging lines on a bracket post, each over its line and the main-line signal highest (<cite class="s" data-src="GSR-SR" data-row="C3-110">GSR-SR GR 3.21, 2023 &middot; C3-110</cite>). The rule gives no doll heights, so the heights show only which is highest <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-27">G-27</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Where lines diverge, signals stand on a bracket post, or an approved route indicator replaces separate signals (<cite class="s" data-src="GSR-SR" data-row="C3-103">GSR-SR GR 3.19, 2023 &middot; C3-103</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> On a bracket, bridge or gantry each signal sits as nearly as possible over its line, in the same left-to-right order as the lines (<cite class="s" data-src="GSR-SR" data-row="C3-110">GSR-SR GR 3.21, 2023 &middot; C3-110</cite>). Two Home signals on one post: the top one is for the main line (<cite class="s" data-src="GSR-SR" data-row="C3-111">GSR-SR GR 3.22, 2023 &middot; C3-111</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> The main-line signal is the highest (<cite class="s" data-src="GSR-SR" data-row="C3-110">GSR-SR GR 3.21, 2023 &middot; C3-110</cite>). Where lines converge, signals go on separate posts, or on a bracket, bridge or gantry if there are many (<cite class="s" data-src="GSR-SR" data-row="C3-109">GSR-SR GR 3.20, 2023 &middot; C3-109</cite>).</p>
+          <p><strong>What it works with.</strong> Up to 75&nbsp;km/h with manually operated multiple-aspect signals, a single-arm Home with point indicators on the facing points may serve instead (<cite class="s" data-src="GSR-SR" data-row="C3-104">GSR-SR GR 3.19 proviso, 2023 &middot; C3-104</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-point-indicator" data-search="Point indicator" data-signs="fs-point-indicator">Point indicator</h4>
+        <figure class="fig" data-draw='{"sign":"fs-point-indicator"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Southern Railway&rsquo;s point indicator, set for the straight and for the turnout, by day and by night (<cite class="s" data-src="GSR-SR" data-row="C3-158">GSR-SR SR 3.49(iii)(b)(1), 2023 &middot; C3-158</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A point indicator shows which way a set of points lies (<cite class="s" data-src="GSR-SR" data-row="C3-158">GSR-SR SR 3.49(iii)(b)(1), 2023 &middot; C3-158</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> For the straight it shows a white target by day and a white light by night; for the turnout, the disc&rsquo;s knife edge by day and a green light by night (<cite class="s" data-src="GSR-SR" data-row="C3-158">GSR-SR SR 3.49(iii)(b)(1), 2023 &middot; C3-158</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It shows both ways, so it reads from either direction (<cite class="s" data-src="GSR-SR" data-row="C3-158">GSR-SR SR 3.49(iii)(b)(1), 2023 &middot; C3-158</cite>).</p>
+          <p><strong>What it works with.</strong> Up to 75&nbsp;km/h, point indicators on the facing points let a single-arm Home serve a junction (<cite class="s" data-src="GSR-SR" data-row="C3-104">GSR-SR GR 3.19 proviso, 2023 &middot; C3-104</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-trap-indicator" data-search="Trap indicator" data-signs="fs-trap-indicator">Trap indicator</h4>
+        <figure class="fig" data-draw='{"sign":"fs-trap-indicator"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Southern Railway&rsquo;s trap indicator, set against the line and set for the movement, by day and by night (<cite class="s" data-src="GSR-SR" data-row="C3-157">GSR-SR SR 3.49(iii)(a), 2023 &middot; C3-157</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A trap indicator shows whether a trap is set against the line (<cite class="s" data-src="GSR-SR" data-row="C3-157">GSR-SR SR 3.49(iii)(a), 2023 &middot; C3-157</cite>). Traps, slip sidings and catch sidings are kept set against the line they isolate (<cite class="s" data-src="GSR-SR" data-row="C3-160">GSR-SR GR 3.50, 2023 &middot; C3-160</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> Set against the line: a red target by day and a red light by night (<cite class="s" data-src="GSR-SR" data-row="C3-157">GSR-SR SR 3.49(iii)(a), 2023 &middot; C3-157</cite>). Set for the movement: the disc&rsquo;s knife edge by day and a green light by night (<cite class="s" data-src="GSR-SR" data-row="C3-157">GSR-SR SR 3.49(iii)(a), 2023 &middot; C3-157</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It shows both ways, as the point indicator does (<cite class="s" data-src="GSR-SR" data-row="C3-157">GSR-SR SR 3.49(iii)(a), 2023 &middot; C3-157</cite>).</p>
+          <p><strong>What it works with.</strong> Since a trap is kept set against the line, its indicator normally shows red (<cite class="s" data-src="GSR-SR" data-row="C3-157, C3-160">GSR-SR SR 3.49(iii)(a), GR 3.50, 2023 &middot; C3-157, C3-160</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-shunt-permitted" data-search="Shunting Permitted Indicator" data-signs="fs-shunt-permitted">Shunting Permitted Indicator</h4>
+        <figure class="fig" data-draw='{"sign":"fs-shunt-permitted"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>Southern Railway&rsquo;s Shunting Permitted Indicator, disc and light types (<cite class="s" data-src="GSR-SR" data-row="C3-159">GSR-SR SR 3.49(iv), 2023 &middot; C3-159</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> On Southern Railway it shows when shunting is permitted, and it is not a Stop signal (<cite class="s" data-src="GSR-SR" data-row="C3-159">GSR-SR SR 3.49(iv), 2023 &middot; C3-159</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> The disc type shows a black disc with a yellow cross by day and a yellow cross light at night; the light type shows a yellow cross light day and night (<cite class="s" data-src="GSR-SR" data-row="C3-159">GSR-SR SR 3.49(iv), 2023 &middot; C3-159</cite>). When shunting is not permitted it shows the knife edge or no light (<cite class="s" data-src="GSR-SR" data-row="C3-159">GSR-SR SR 3.49(iv), 2023 &middot; C3-159</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> Southern Railway&rsquo;s rule, the only one read that names it, gives its two types and their aspects but not where it stands (<cite class="s" data-src="GSR-SR" data-row="C3-159">GSR-SR SR 3.49(iv), 2023 &middot; C3-159</cite>).</p>
+          <p><strong>What it works with.</strong> Because it is not a Stop signal, it gives no authority to pass one (<cite class="s" data-src="GSR-SR" data-row="C3-159">GSR-SR SR 3.49(iv), 2023 &middot; C3-159</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-out-of-use" data-search="Signal out of use" data-signs="fs-out-of-use">Signal out of use</h4>
+        <figure class="fig" data-draw='{"sign":"fs-out-of-use"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The two crossed bars, each at least 1&nbsp;m long and 10&nbsp;cm wide (<cite class="s" data-src="GSR-SR" data-row="C3-102">GSR-SR GR 3.18, 2023 &middot; C3-102</cite>). The rule&rsquo;s figure draws them in outline, so their colour is not shown (<cite class="s" data-src="GSR-WR" data-row="C3-235">GSR-WR GR 3.18(1), 2023 &middot; C3-235</cite>).</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> Two crossed bars tell the driver that a signal is out of use (<cite class="s" data-src="GSR-SR" data-row="C3-102">GSR-SR GR 3.18, 2023 &middot; C3-102</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> A semaphore or disc signal out of use is fixed at &ldquo;on&rdquo;, and no signal out of use is lit (<cite class="s" data-src="GSR-SR" data-row="C3-102">GSR-SR GR 3.18, 2023 &middot; C3-102</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> The bars go on the signal itself: the Western Railway copy&rsquo;s figure shows them over a semaphore arm, a colour-light head, a disc signal and a route indicator (<cite class="s" data-src="GSR-WR" data-row="C3-235">GSR-WR GR 3.18(1), 2023 &middot; C3-235</cite>).</p>
+          <p><strong>What it works with.</strong> Each bar is at least 1&nbsp;m long and 10&nbsp;cm wide (<cite class="s" data-src="GSR-SR" data-row="C3-102">GSR-SR GR 3.18, 2023 &middot; C3-102</cite>).</p>
+        </div>
+      </div>
+      <div class="sig-block">
+        <h4 id="sig-t-fs-back-light" data-search="Back-light" data-signs="fs-back-light">Back-light</h4>
+        <figure class="fig" data-draw='{"sign":"fs-back-light"}'>
+          <p class="todo">These drawings need JavaScript. Turn it on and reload, and they replace this line.</p>
+          <figcaption>The back-light lit, as the signal is &ldquo;on&rdquo;, and dark in any other position (<cite class="s" data-src="GSR-CR" data-row="C3-248">GSR-CR GR 3.24(1)-(4), 2020 &middot; C3-248</cite>). No row describes its housing, so it is drawn as a one-lamp housing <span class="tag hazard">unconfirmed</span> <span class="gap" data-row="G-27">G-27</span>.</figcaption>
+        </figure>
+        <div class="sig-text">
+          <p><strong>What it protects.</strong> A semaphore or disc signal whose light cannot be seen from where it is worked has a back-light, to show whether the light is burning (<cite class="s" data-src="GSR-CR" data-row="C3-248">GSR-CR GR 3.24(1)-(4), 2020 &middot; C3-248</cite>).</p>
+          <p><strong>What it shows, and what the driver does.</strong> It shows a small white light when the signal is &ldquo;on&rdquo;, and no light in any other position (<cite class="s" data-src="GSR-SR" data-row="C3-113">GSR-SR GR 3.24(1)(2), 2023 &middot; C3-113</cite>).</p>
+          <p><strong>Where it stands, and why there.</strong> It serves the place the signal is worked from, and any fixed light used with a semaphore signal shows one too (<cite class="s" data-src="GSR-CR" data-row="C3-248">GSR-CR GR 3.24(1)-(4), 2020 &middot; C3-248</cite>).</p>
+          <p><strong>What it works with.</strong> On Southern Railway no Line Clear may be given unless the back-light is clearly visible or defective-signal action has begun (<cite class="s" data-src="GSR-SR" data-row="C3-114">GSR-SR SR 3.24(i), 2023 &middot; C3-114</cite>). A signal whose arm and light cannot be seen from there at all is repeated by an electric repeater (<cite class="s" data-src="GSR-SR" data-row="C3-112">GSR-SR GR 3.23, 2023 &middot; C3-112</cite>).</p>
+        </div>
+      </div>
+
+      <h3 id="sig-marker-plates" data-signs="mk-automatic mk-semi-automatic mk-p mk-ib mk-c mk-r mk-g mk-g-a mk-a-ag mk-arm-ring mk-arm-d">Markers</h3>
       <div class="table-wrap">
         <table class="ref">
           <thead><tr><th scope="col">Marker</th><th scope="col">On</th><th scope="col">Source</th></tr></thead>
@@ -386,14 +820,13 @@
             <tr><th scope="row">&ldquo;C&rdquo;, black on a white disc</th><td>A Calling-on signal</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-95">GSR-SR GR 3.17(1), 2023 &middot; C3-95</cite>)</td></tr>
             <tr><th scope="row">&ldquo;R&rdquo;</th><td>A Repeating signal: black on white in semaphore territory, a white light on black in colour-light territory</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-96">GSR-SR GR 3.17(1), 2023 &middot; C3-96</cite>)</td></tr>
             <tr><th scope="row">&ldquo;G&rdquo;, black on a yellow disc</th><td>A Gate Stop signal</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-97">GSR-SR GR 3.17(1), 2023 &middot; C3-97</cite>)</td></tr>
+            <tr><th scope="row">&ldquo;G&rdquo; with a lit &ldquo;A&rdquo;</th><td>A Gate Stop signal in Automatic territory; the A is lit only when the gates are closed and locked</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-98">GSR-SR GR 3.17(1), 2023 &middot; C3-98</cite>)</td></tr>
+            <tr><th scope="row">&ldquo;A&rdquo; and &ldquo;AG&rdquo;, white lights on black</th><td>On Central and Western Railway, a Semi-Automatic Gate Stop signal that protects points: A lit, gates and points secured; AG lit, points secured but the gates open or failed</td><td>(<cite class="s" data-src="GSR-CR" data-row="C3-246">GSR-CR SR 3.17-1, 2020 &middot; C3-246</cite>)</td></tr>
+            <tr><th scope="row">One black ring on a semaphore arm</th><td>An approach Stop signal for goods running lines only</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-99">GSR-SR GR 3.17(2), 2023 &middot; C3-99</cite>)</td></tr>
+            <tr><th scope="row">&ldquo;D&rdquo; in black on a semaphore arm</th><td>An approach Stop signal for a dock platform</td><td>(<cite class="s" data-src="GSR-SR" data-row="C3-100">GSR-SR GR 3.17(2), 2023 &middot; C3-100</cite>)</td></tr>
           </tbody>
         </table>
       </div>
-      <p><strong>A Calling-on signal lets a train draw ahead past a Stop signal at &ldquo;on&rdquo;, but only after it has stopped there</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-74, C3-152">GSR-SR GR 3.13(3), 3.45, 2023 &middot; C3-74, C3-152</cite>).
-        It has no &ldquo;on&rdquo; aspect of its own and shows no light when &ldquo;on&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-72, C3-75">GSR-SR GR 3.13(1), 3.13(4), 2023 &middot; C3-72, C3-75</cite>).
-        The open-line rule does not name its lamp colour, while the Dedicated Freight Corridor&rsquo;s rulebook calls it &ldquo;a miniature yellow light&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-76">GSR-SR GR 3.13(6), 2023 &middot; C3-76</cite>; <cite class="s" data-src="GR-DFC" data-row="C3-77">GR-DFC GR 28(1), 2018 &middot; C3-77</cite>).
-        A Shunt signal is a white disc with a red bar, or a position-light signal, with two aspects: Stop, and Proceed slow for shunting (<cite class="s" data-src="GSR-SR" data-row="C3-78, C3-83">GSR-SR GR 3.14, 2023 &middot; C3-78, C3-83</cite>).
-        A Repeating signal, in rear of a fixed signal, repeats its aspect, and shows only whether that signal is &ldquo;on&rdquo; or &ldquo;off&rdquo; (<cite class="s" data-src="GSR-SR" data-row="C3-86, C3-87">GSR-SR GR 3.16, 2023 &middot; C3-86, C3-87</cite>).</p>
 
       <h3 id="sig-defective">When a signal is wrong</h3>
       <p><strong>No light, a white light in place of a colour, an imperfect aspect, or more than one aspect: the Loco Pilot treats the signal as at its most restrictive aspect</strong> (<cite class="s" data-src="GSR-SR" data-row="C3-208">GSR-SR GR 3.74(1), 2023 &middot; C3-208</cite>).
@@ -1080,6 +1513,7 @@
 
     <section id="map" data-nav="Zone and division map">
       <h2><span class="num">&#9654;</span> Zone and division map</h2>
+      <p>Every mainline line and station, from OpenStreetMap, is on its own page: <a href="network.html">the network map</a>.</p>
       <div class="mount" data-mount="map"><p class="todo">The zone and division map needs JavaScript. Turn it on and reload, and it replaces this line.</p></div>
     </section>
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The network: every line and station, Indian Railways</title>
+<meta name="description" content="Every mainline station and route line in India as OpenStreetMap had them on a stated date, on one offline map.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/rails.css">
+<link rel="stylesheet" href="css/network.css">
+<!-- With JavaScript off, nothing is loading: hide the skeleton's bars. -->
+<noscript><style>.nw-skel .nw-trust { display: none; }</style></noscript>
+<script src="js/vt.js"></script>
+</head>
+<body class="nw-page">
+
+<a class="skip" href="#nw-map">Skip to the map</a>
+
+<!-- The shell core.js expects (PLAN-network.md A1): search, theme, notices, the #cmd dialog. No section rail. -->
+<header class="top nw-top" id="top">
+  <div class="top-text">
+    <h1>The network</h1>
+    <p class="top-sub">Every mainline station and route line in India, as OpenStreetMap had them on the date below.</p>
+  </div>
+  <div class="top-tools">
+    <a class="btn" href="index.html#map">Rails page</a>
+    <button type="button" class="btn" id="btn-search" aria-keyshortcuts="Control+K Meta+K">Search <kbd>Ctrl K</kbd></button>
+    <button type="button" class="btn" id="btn-theme" aria-live="polite">Theme: auto</button>
+  </div>
+</header>
+
+<div id="notices" class="notices" role="status"></div>
+
+<main class="nw-main" id="main">
+  <div data-mount="network">
+    <!-- The skeleton, until js/network.js replaces it: the map's own grid, frame and count box. -->
+    <div class="nw nw-skel">
+      <div class="nw-map"><noscript><p class="todo">This map needs JavaScript. Turn it on and reload.</p></noscript></div>
+      <div class="nw-box nw-trust" aria-hidden="true"><div class="nw-skel-bar"></div><div class="nw-skel-bar"></div><div class="nw-skel-bar"></div><div class="nw-skel-bar"></div></div>
+    </div>
+  </div>
+</main>
+
+<dialog class="cmd" id="cmd" aria-label="Search">
+  <input type="search" id="cmd-input" placeholder="Search stations by code or name" autocomplete="off" aria-controls="cmd-list">
+  <ul id="cmd-list" class="cmd-list" role="listbox"></ul>
+  <p class="cmd-foot"><kbd>&uarr;</kbd> <kbd>&darr;</kbd> move &middot; <kbd>Enter</kbd> go &middot; <kbd>Esc</kbd> close</p>
+</dialog>
+
+<script src="js/core.js"></script>
+<script src="data/india-outline.js"></script>
+<script src="data/network.js"></script>
+<script src="js/network.js"></script>
+</body>
+</html>

@@ -91,6 +91,22 @@
       ]
     }),
     f({
+      id: "fs-warner-cl", name: "Colour-light Warner", scope: "GR",
+      meaning: "A colour-light Warner warns of the condition of the block section ahead, or that a Stop signal is approaching. On its own post it shows a fixed green light above a head of green over red; below a Stop signal it is the lower of two heads, each green over red.",
+      action: "Own post: green over red, proceed with caution and be prepared to stop at the next Stop signal; green over green, proceed. Below a Stop signal: red over red, stop dead; green over red, proceed with caution; green over green, proceed.",
+      where: "On its own post with a P marker, an adequate distance in rear of the Stop signal it pre-warns, or below the First or Last Stop signal on the same post. Never taken off for a train booked to stop.",
+      rule: "GR 3.06(3)-(6), 3.17(1), 3.43",
+      ledger: ["C3-16", "C3-17", "C3-18", "C3-19", "C3-20", "C3-22", "C3-92", "C3-150", "C3-241", "C3-242"], src: CR, conf: "primary",
+      note: "Drawn from the Central Railway copy's figures (C3-241, C3-242); the Western Railway copy draws the same. The General Rule's text is the same in every zone.",
+      draw: [
+        { kind: "head", stack: [{ lamps: ["G"], lit: [0] }, { lamps: ["G", "R"], lit: [1] }], marker: "P", cap: "Own post, on: Proceed with caution" },
+        { kind: "head", stack: [{ lamps: ["G"], lit: [0] }, { lamps: ["G", "R"], lit: [0] }], marker: "P", cap: "Own post, off: Proceed" },
+        { kind: "head", stack: [{ lamps: ["G", "R"], lit: [1] }, { lamps: ["G", "R"], lit: [1] }], cap: "Below a Stop signal: Stop" },
+        { kind: "head", stack: [{ lamps: ["G", "R"], lit: [0] }, { lamps: ["G", "R"], lit: [1] }], cap: "Below: Proceed with caution" },
+        { kind: "head", stack: [{ lamps: ["G", "R"], lit: [0] }, { lamps: ["G", "R"], lit: [0] }], cap: "Below: Proceed" }
+      ]
+    }),
+    f({
       id: "fs-distant-sem-lq", name: "Semaphore Distant, modified lower quadrant", scope: "GR",
       meaning: "A fish-tailed arm with two aspects, Caution (on) and Proceed (off). It exists only in Modified Lower Quadrant signalling, which needs a special order of the Railway Board; on Southern Railway that system is not in force.",
       action: "On: proceed, be prepared to stop at the next Stop signal. Off: proceed.",
@@ -147,8 +163,14 @@
       action: "Read each by its own aspect, as for a single Distant.",
       where: "In double-Distant territory. On Southern Railway the signal numbers carry the prefix D or ID.",
       rule: "GR 3.07(6), SR 3.07 footer note",
-      ledger: ["C3-33", "C3-37", "C3-38"], src: SR, conf: "primary",
-      nodraw: "No ledger row draws an Inner Distant separately from the Distant."
+      ledger: ["C3-33", "C3-37", "C3-38", "C3-258", "C3-251", "C3-252", "C3-32", "C3-92"], src: SR, conf: "primary",
+      note: "On Central Railway the Distant of a pair stands on a post painted in alternate luminous yellow and black bands (C3-258). Central and South Central Railway print the same sequence of aspects for each route (C3-251, C3-252).",
+      unconfirmed: "The Inner Distant is drawn as the standalone Distant's head (C3-32); no row draws it apart from the Distant. Its P marker follows C3-92, which gives the P to a colour-light Distant on its own post.",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y"], lit: [0, 2], marker: "P", bands: true, cap: "Distant, on: Attention, on its banded post" },
+        { kind: "head", lamps: ["Y", "G", "Y"], lit: [1], marker: "P", bands: true, cap: "Distant, off: Proceed" },
+        { kind: "head", lamps: ["Y", "G", "Y"], lit: [2], marker: "P", cap: "Inner Distant: Caution" }
+      ]
     }),
     f({
       id: "fs-distant-combined", name: "Combined Distant (with a Last Stop, IB or LC Stop signal)", scope: "GR",
@@ -156,8 +178,14 @@
       action: "Obey it as a Stop signal: it stays at Stop until Line Clear is obtained (Last Stop and IB cases) or the gates are closed and locked (LC case).",
       where: "At the rear station's Last Stop signal, at an IB signal, or at an LC gate. The rule was amended by C.Memo 02/2021 of 10.04.2021.",
       rule: "GR 3.07(7), 3.17 Note",
-      ledger: ["C3-32", "C3-34", "C3-35", "C3-93"], src: SR, conf: "primary",
-      nodraw: "The ledger gives no lamp layout for the combined head, only that it shows red."
+      ledger: ["C3-32", "C3-34", "C3-35", "C3-93", "C3-249", "C3-47"], src: SR, conf: "primary",
+      unconfirmed: "Lamp layout inferred from its aspects: no rulebook copy read draws this head (C3-249). Drawn with the lamp order of the four-aspect head (C3-47).",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], cap: "Red: no Line Clear, or gates not closed and locked" },
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [2], cap: "Caution" },
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [0, 2], cap: "Attention" },
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [1], cap: "Proceed" }
+      ]
     }),
     f({
       id: "fs-gate-cum-distant", name: "Gate-cum-Distant", scope: "SR",
@@ -165,8 +193,14 @@
       action: "Obey the aspect as read.",
       where: "A Distant combined with an LC gate signal, on Southern Railway.",
       rule: "SR 3.07(iii)(1)",
-      ledger: ["C3-39"], src: SR, conf: "primary",
-      nodraw: "The ledger draws no head for the combined signals."
+      ledger: ["C3-39", "C3-249", "C3-47"], src: SR, conf: "primary",
+      unconfirmed: "Lamp layout inferred from its aspects: no rulebook copy read draws this head (C3-249). Drawn with the lamp order of the four-aspect head (C3-47).",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], cap: "Red: gate open to road traffic" },
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [2], cap: "Yellow: gate closed, stop at the Home" },
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [0, 2], cap: "Double yellow: stop at a Starter, or run through the loop" },
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [1], cap: "Green: run through on the main line" }
+      ]
     }),
     f({
       id: "fs-ib-cum-distant", name: "IB-cum-Distant", scope: "SR",
@@ -174,8 +208,14 @@
       action: "Obey the aspect as read.",
       where: "A Distant combined with an Intermediate Block signal, on Southern Railway.",
       rule: "SR 3.07(iii)(2)",
-      ledger: ["C3-40"], src: SR, conf: "primary",
-      nodraw: "The ledger draws no head for the combined signals."
+      ledger: ["C3-40", "C3-249", "C3-47", "C3-94"], src: SR, conf: "primary",
+      unconfirmed: "Lamp layout inferred from its aspects: no rulebook copy read draws this head (C3-249). Drawn with the lamp order of the four-aspect head (C3-47). The IB marker is drawn because the signal is an IB signal (C3-94); no row shows it on this head.",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], marker: "IB", cap: "Red: block section ahead not clear" },
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [2], marker: "IB", cap: "Yellow: stop at the Home ahead" },
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [0, 2], marker: "IB", cap: "Double yellow: stop at a Starter, or run through the loop" },
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [1], marker: "IB", cap: "Green: run through on the main line" }
+      ]
     }),
     f({
       id: "fs-laststop-cum-distant-lc", name: "Last Stop-cum-Distant of an LC gate", scope: "SR",
@@ -183,8 +223,13 @@
       action: "Obey the aspect as read.",
       where: "The rear station's Last Stop signal combined with the Distant for an LC gate, on Southern Railway.",
       rule: "SR 3.07(iii)(3)",
-      ledger: ["C3-41"], src: SR, conf: "primary",
-      nodraw: "The ledger draws no head for the combined signals."
+      ledger: ["C3-41", "C3-249", "C3-259"], src: SR, conf: "primary",
+      unconfirmed: "Lamp layout inferred from its aspects: no rulebook copy read draws this head (C3-249). Drawn with the lamp order of the three-aspect head (C3-259).",
+      draw: [
+        { kind: "head", lamps: ["G", "Y", "R"], lit: [2], cap: "Red: no Line Clear" },
+        { kind: "head", lamps: ["G", "Y", "R"], lit: [1], cap: "Yellow: Line Clear, gate open to road" },
+        { kind: "head", lamps: ["G", "Y", "R"], lit: [0], cap: "Green: Line Clear, gate closed" }
+      ]
     }),
     f({
       id: "fs-laststop-cum-distant-ib", name: "Last Stop-cum-Distant of an IB signal", scope: "SR",
@@ -192,8 +237,13 @@
       action: "Obey the aspect as read.",
       where: "The rear station's Last Stop signal combined with the Distant for an IB signal, on Southern Railway.",
       rule: "SR 3.07(iii)(4)",
-      ledger: ["C3-42"], src: SR, conf: "primary",
-      nodraw: "The ledger draws no head for the combined signals."
+      ledger: ["C3-42", "C3-249", "C3-259"], src: SR, conf: "primary",
+      unconfirmed: "Lamp layout inferred from its aspects: no rulebook copy read draws this head (C3-249). Drawn with the lamp order of the three-aspect head (C3-259).",
+      draw: [
+        { kind: "head", lamps: ["G", "Y", "R"], lit: [2], cap: "Red: not clear beyond the IB signal" },
+        { kind: "head", lamps: ["G", "Y", "R"], lit: [1], cap: "Yellow: clear that far, stop at the IB" },
+        { kind: "head", lamps: ["G", "Y", "R"], lit: [0], cap: "Green: run through the IB" }
+      ]
     }),
     f({
       id: "fs-stop-cl4-red", name: "Four-aspect Stop signal, red (Stop)", scope: "GR",
@@ -237,12 +287,11 @@
       action: "Red: stop dead. Yellow: proceed prepared to stop at the next Stop signal. Green: proceed.",
       where: "Colour-light Stop signals in three-aspect territory, including Automatic Block sections.",
       rule: "GR 3.08(3)(4)(b) and Note, 3.12(2)",
-      ledger: ["C3-45", "C3-46", "C3-48", "C3-71"], src: SR, conf: "primary",
-      unconfirmed: "No ledger row draws the three-aspect head, so its lamp order is unknown and each aspect is drawn as one lamp.",
+      ledger: ["C3-45", "C3-46", "C3-48", "C3-71", "C3-259"], src: SR, conf: "primary",
       draw: [
-        { kind: "head", lamps: ["R"], lit: [0], label: "Colour-light signal showing red", cap: "Red" },
-        { kind: "head", lamps: ["Y"], lit: [0], label: "Colour-light signal showing yellow", cap: "Yellow" },
-        { kind: "head", lamps: ["G"], lit: [0], label: "Colour-light signal showing green", cap: "Green" }
+        { kind: "head", lamps: ["G", "Y", "R"], lit: [2], cap: "Red" },
+        { kind: "head", lamps: ["G", "Y", "R"], lit: [1], cap: "Yellow" },
+        { kind: "head", lamps: ["G", "Y", "R"], lit: [0], cap: "Green" }
       ]
     }),
     f({
@@ -251,11 +300,10 @@
       action: "Stop dead, or proceed.",
       where: "Two-aspect colour-light territory.",
       rule: "GR 3.08(2)(4)(a)",
-      ledger: ["C3-44", "C3-48"], src: SR, conf: "primary",
-      unconfirmed: "The ledger names the two aspects but not their colours. Drawn red and green, as the semaphore's night lights are (C3-48).",
+      ledger: ["C3-44", "C3-48", "C3-259"], src: SR, conf: "primary",
       draw: [
-        { kind: "head", lamps: ["R"], lit: [0], label: "Colour-light signal showing red", cap: "Stop" },
-        { kind: "head", lamps: ["G"], lit: [0], label: "Colour-light signal showing green", cap: "Proceed" }
+        { kind: "head", lamps: ["G", "R"], lit: [1], cap: "Stop" },
+        { kind: "head", lamps: ["G", "R"], lit: [0], cap: "Proceed" }
       ]
     }),
     f({
@@ -264,9 +312,12 @@
       action: "Obey the aspect shown. It is not taken off until the train has stopped, unless the line is clear up to the Starter (double line) or an adequate distance beyond the first facing points (single line).",
       where: "Outside the Home. It is never taken off for shunting.",
       rule: "GR 3.09(1)(2), 3.41(1), 3.46",
-      ledger: ["C3-56", "C3-57", "C3-146", "C3-147", "C3-153"], src: SR, conf: "primary",
+      ledger: ["C3-56", "C3-57", "C3-146", "C3-147", "C3-153", "C3-121", "C3-259"], src: SR, conf: "primary",
       note: "On Southern Railway the Outer goes off only after the Home, and a Loco Pilot who sees it off with the Home on treats both as defective and stops at the Outer.",
-      nodraw: "A position, not an appearance: it shows the aspects drawn on the entries above."
+      draw: [
+        { kind: "head", lamps: ["G", "R"], lit: [1], cap: "At on, two-aspect" },
+        { kind: "strip", fig: "place-outer", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-home", name: "Home signal", scope: "GR",
@@ -274,9 +325,12 @@
       action: "Obey the aspect shown. A train must first be stopped outside it unless the line is clear for an adequate distance beyond the Starter (double line) or beyond the trailing points or stopping place (single line).",
       where: "Outside all connections on its line. That adequate distance is at least 180 m with two-aspect signals and 120 m with multiple-aspect ones, unless approved special instructions say otherwise.",
       rule: "GR 3.09(3), 3.40",
-      ledger: ["C3-58", "C3-142", "C3-143", "C3-144", "C3-199", "C3-225"], src: SR, conf: "primary",
+      ledger: ["C3-58", "C3-142", "C3-143", "C3-144", "C3-199", "C3-225", "C8-36", "C3-47"], src: SR, conf: "primary",
       note: "Passed at on or defective only on one of four authorities, and never above 15 km/h (C3-199, C3-225).",
-      nodraw: "A position, not an appearance: it shows the aspects drawn on the entries above."
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], cap: "At on" },
+        { kind: "strip", fig: "place-home", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-routing", name: "Routing signal", scope: "GR",
@@ -284,8 +338,12 @@
       action: "Obey the aspect shown; a Routing signal at on or defective is passed only on the authorities that apply to the Home.",
       where: "Beyond the Home on an approach with diverging routes.",
       rule: "GR 3.09(4), 3.80",
-      ledger: ["C3-59", "C3-225"], src: SR, conf: "primary",
-      nodraw: "A position, not an appearance: it shows the aspects drawn on the entries above."
+      ledger: ["C3-59", "C3-225", "C3-47"], src: SR, conf: "primary",
+      unconfirmed: "Its place between the Home and the diverging points is inferred from its purpose (C3-59); no row gives it.",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], cap: "At on" },
+        { kind: "strip", fig: "place-routing", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-starter", name: "Starter", scope: "GR",
@@ -293,8 +351,11 @@
       action: "Do not pass it at on or defective until the train has stopped at that station and been authorised.",
       where: "Beyond the platform. On Southern Railway departure signals go off from the outermost inward.",
       rule: "GR 3.10(1)(2)(5), 3.81(1)",
-      ledger: ["C3-60", "C3-61", "C3-63", "C3-64", "C3-227"], src: SR, conf: "primary",
-      nodraw: "A position, not an appearance: it shows the aspects drawn on the entries above."
+      ledger: ["C3-60", "C3-61", "C3-63", "C3-64", "C3-227", "C3-47"], src: SR, conf: "primary",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], cap: "At on" },
+        { kind: "strip", fig: "place-starter", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-intermediate-starter", name: "Intermediate Starter", scope: "CR",
@@ -302,9 +363,12 @@
       action: "Treat it as a departure Stop signal. On Central Railway it is grouped with the Starter and Advanced Starter, so one written authority may cover passing all of a defective group; on Western Railway a defective one is passed at on at no more than 15 km/h on that authority.",
       where: "On Central Railway, taken off for a run-through train after the Advanced Starter and before the Home. On Western and South Central Railway in fog, without track circuiting, no train is advanced beyond it up to the Advanced Starter.",
       rule: "GR 3.10(1)(3); CR SR 3.36-4(c), 3.68-3(b); WR SR 3.61(19); SCR SR 3.61.8",
-      ledger: ["C3-236", "C3-237", "C3-238", "C3-239", "C3-240"], src: CR, conf: "primary",
+      ledger: ["C3-236", "C3-237", "C3-238", "C3-239", "C3-240", "C3-47"], src: CR, conf: "primary",
       unconfirmed: "No rulebook read defines it or says where it stands (G-26); that it lies between the Starter and the Advanced Starter is read from the zonal rules that name it.",
-      nodraw: "A position, not an appearance: it shows the aspects drawn on the entries above."
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], cap: "At on" },
+        { kind: "strip", fig: "place-intermediate-starter", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-advanced-starter", name: "Advanced Starter", scope: "GR",
@@ -312,8 +376,11 @@
       action: "Do not pass it at on or defective until the train has stopped at the station and been authorised; a defective one is passed on a written authority alone, unless it protects points.",
       where: "Outermost of the departure signals. The Last Stop signal is not taken off without Line Clear from the block station in advance.",
       rule: "GR 3.10(2)(3)(4), 3.42, 3.70(2)",
-      ledger: ["C3-61", "C3-62", "C3-148", "C3-202"], src: SR, conf: "primary",
-      nodraw: "A position, not an appearance: it shows the aspects drawn on the entries above."
+      ledger: ["C3-61", "C3-62", "C3-148", "C3-202", "C8-36", "C3-47"], src: SR, conf: "primary",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], cap: "At on" },
+        { kind: "strip", fig: "place-advanced-starter", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-last-stop", name: "Last Stop signal", scope: "GR",
@@ -322,7 +389,9 @@
       where: "Outside all connections unless special instructions allow otherwise.",
       rule: "GR 3.10(2)(3)(4), 3.42",
       ledger: ["C3-61", "C3-62", "C3-148"], src: SR, conf: "primary",
-      nodraw: "A position, not an appearance: it shows the aspects drawn on the entries above."
+      draw: [
+        { kind: "strip", fig: "place-last-stop", cap: "Which signal it is" }
+      ]
     }),
     f({
       id: "fs-ib", name: "Intermediate Block Stop signal", scope: "GR",
@@ -330,8 +399,11 @@
       action: "At on: stop and call the block station in rear on the signal-post telephone. With no working telephone, wait 5 minutes, then pass at on, prepared to stop short of any obstruction, at no more than 15 km/h with a good view ahead and otherwise no more than 8 km/h.",
       where: "At an Intermediate Block Post. On Southern Railway the driver stays cautious up to the next station's First Stop signal even if it shows off.",
       rule: "GR 3.11, 3.17(1), 3.75",
-      ledger: ["C3-66", "C3-94", "C3-212", "C3-213", "C3-215"], src: SR, conf: "primary",
-      nodraw: "Its marker plate is drawn in the Markers category."
+      ledger: ["C3-66", "C3-94", "C3-212", "C3-213", "C3-215", "C3-148", "C3-47"], src: SR, conf: "primary",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], marker: "IB", cap: "At on, with its IB marker" },
+        { kind: "strip", fig: "place-ib", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-gate-stop", name: "Gate Stop signal", scope: "GR",
@@ -339,8 +411,11 @@
       action: "At on: sound the prescribed whistle and stop in rear. With a G marker, wait 1 minute by day or 2 by night, then draw up cautiously to the crossing and pass on the gateman's hand signal, or stop short and be hand-signalled across. Without a G marker, proceed only under special instructions.",
       where: "At an adequate distance from the crossing. It goes off only with the crossing clear and the gates closed and locked against road traffic. On Southern Railway the whistle is one long continuous blast and the stop is 30 m short of the crossing if no gateman is signalling.",
       rule: "GR 3.34, 3.44, 3.73",
-      ledger: ["C3-130", "C3-131", "C3-151", "C3-205", "C3-206", "C3-207"], src: SR, conf: "primary",
-      nodraw: "Its marker plates are drawn in the Markers category."
+      ledger: ["C3-130", "C3-131", "C3-151", "C3-205", "C3-206", "C3-207", "C3-97", "C3-259"], src: SR, conf: "primary",
+      draw: [
+        { kind: "head", lamps: ["G", "R"], lit: [1], marker: "G", cap: "At on, with its G marker" },
+        { kind: "strip", fig: "place-gate-stop", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-automatic", name: "Automatic Stop signal", scope: "GR",
@@ -348,8 +423,11 @@
       action: "At on: stop in rear, wait 1 minute by day or 2 by night; if still on, sound the code whistle, exchange signals with the Guard, then proceed with great caution as far as the line is clear towards the next Stop signal. Never above 10 km/h where anything hides the line ahead.",
       where: "Between block stations in an automatic section. On Southern Railway the speed after passing it at on is at most 15 km/h even in good visibility.",
       rule: "GR 3.12(1)(a), 3.37(2), 9.01(1)(c), 9.02",
-      ledger: ["C3-68", "C3-90", "C3-138", "C9-03", "C9-09", "C9-11", "C9-13"], src: SR, conf: "primary",
-      nodraw: "Its marker plate is drawn in the Markers category; its aspects are the colour-light entries above."
+      ledger: ["C3-68", "C3-90", "C3-138", "C9-03", "C9-09", "C9-11", "C9-13", "C9-02", "C3-47"], src: SR, conf: "primary",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [1], marker: "A", cap: "Normally at Proceed, with its A marker" },
+        { kind: "strip", fig: "place-automatic", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-semi-automatic", name: "Semi-Automatic Stop signal", scope: "GR",
@@ -357,8 +435,11 @@
       action: "Lit A: treat as Automatic and follow GR 9.02 or 9.07 at on. A extinguished and defective: only the rules of Chapter III part H apply.",
       where: "Automatic Block territory. On Southern Railway a king lever or knob switches it: reversed locks the points and runs the signal as automatic with the A lit; normal returns it to manual with the A out.",
       rule: "GR 3.12(1)(b), 9.14",
-      ledger: ["C3-69", "C3-91", "C9-31", "C9-32"], src: SR, conf: "primary",
-      nodraw: "Its marker plate is drawn in the Markers category."
+      ledger: ["C3-69", "C3-91", "C9-31", "C9-32", "C9-07", "C3-47"], src: SR, conf: "primary",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], marker: { text: "A", lit: true }, cap: "A lit: working as automatic" },
+        { kind: "strip", fig: "place-semi-automatic", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-mod-semi-automatic", name: "Modified Semi-Automatic Stop signal", scope: "GR",
@@ -366,8 +447,11 @@
       action: "At on with A extinguished: stop and contact the Station Master ahead. If he cannot be reached, wait 5 minutes, then pass at no more than 10 km/h to the next signal, prepared to stop short of any obstruction, and report it.",
       where: "One per direction between two stations. In fog or bad visibility it may be worked with A extinguished, which also extinguishes the A of the rear station's Advanced Starter and the next station's Home.",
       rule: "GR 3.12(1)(b), 9.01(3)(4)",
-      ledger: ["C3-70", "C9-06", "C9-07", "C9-08"], src: SR, conf: "primary",
-      nodraw: "Its marker plate is drawn in the Markers category."
+      ledger: ["C3-70", "C9-06", "C9-07", "C9-08", "C3-47"], src: SR, conf: "primary",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y", "R"], lit: [3], marker: { text: "A", lit: true }, cap: "A lit: working as automatic" },
+        { kind: "strip", fig: "place-mod-semi-automatic", cap: "Where it stands" }
+      ]
     }),
     f({
       id: "fs-calling-on", name: "Calling-on signal", scope: "GR",
@@ -413,8 +497,11 @@
       action: "Read it as the main signal it duplicates.",
       where: "Lower on the post of the signal it duplicates. A co-acting signal is an exception to the one-signal-per-post rule.",
       rule: "GR 3.15, 3.22",
-      ledger: ["C3-85", "C3-111"], src: SR, conf: "primary",
-      nodraw: "It repeats another signal's appearance and has none of its own."
+      ledger: ["C3-85", "C3-111", "C3-47"], src: SR, conf: "primary",
+      unconfirmed: "No row draws a co-acting signal. Drawn as two identical colour-light heads on one post, the arrangement C3-85 describes, at on.",
+      draw: [
+        { kind: "head", stack: [{ lamps: ["Y", "G", "Y", "R"], lit: [3] }, { lamps: ["Y", "G", "Y", "R"], lit: [3] }], cap: "Main signal above, co-acting below, showing the same" }
+      ]
     }),
     f({
       id: "fs-repeating", name: "Repeating signal", scope: "GR",
@@ -422,10 +509,25 @@
       action: "Read it as the state of the signal ahead; it has no Stop aspect of its own.",
       where: "Far enough back, for an unwarned signal, for the train to stop at the Stop signal.",
       rule: "GR 3.16, 3.17(1)",
-      ledger: ["C3-86", "C3-87", "C3-88", "C3-96"], src: SR, conf: "primary",
+      ledger: ["C3-86", "C3-87", "C3-88", "C3-96", "C3-243", "C3-244"], src: SR, conf: "primary",
       draw: [
-        { kind: "marker", text: "R", cap: "Semaphore territory" },
-        { kind: "marker", text: "R", lit: true, cap: "Colour-light territory" }
+        { kind: "semaphore", arm: "stop", colour: "Y", pos: "on", marker: "R", cap: "Arm, on: the signal ahead is on" },
+        { kind: "semaphore", arm: "stop", colour: "Y", pos: "off", marker: "R", cap: "Arm, off" },
+        { kind: "head", lamps: ["G", "Y"], lit: [1], marker: { text: "R", lit: true }, cap: "Colour light, on: yellow" },
+        { kind: "head", lamps: ["G", "Y"], lit: [0], marker: { text: "R", lit: true }, cap: "Colour light, off: green" }
+      ]
+    }),
+    f({
+      id: "fs-repeating-cr3", name: "Three-aspect colour-light Repeating signal (Central Railway)", scope: "CR",
+      meaning: "Central Railway's colour-light Repeating signal with three lamps, yellow, green, yellow, and the lit R marker. One yellow: the signal it repeats is on. Two yellows: that signal shows one yellow, one yellow with a route indicator, or double yellow. Green: it shows green.",
+      action: "Read it as the aspect of the signal ahead, as for any Repeating signal; it has no Stop aspect of its own.",
+      where: "In rear of the signal it repeats, on Central Railway sections whose aspect circuits have been changed; a caution order announces each section for 30 days.",
+      rule: "SR 3.16-1",
+      ledger: ["C3-86", "C3-245"], src: CR, conf: "primary",
+      draw: [
+        { kind: "head", lamps: ["Y", "G", "Y"], lit: [2], marker: { text: "R", lit: true }, cap: "Y: the signal ahead is on" },
+        { kind: "head", lamps: ["Y", "G", "Y"], lit: [0, 2], marker: { text: "R", lit: true }, cap: "YY: it shows a yellow or double yellow" },
+        { kind: "head", lamps: ["Y", "G", "Y"], lit: [1], marker: { text: "R", lit: true }, cap: "G: it shows green" }
       ]
     }),
     f({
@@ -446,7 +548,8 @@
       action: "Read the row's side as the route. Treat a route shown with the signal not off as a failed signal.",
       where: "With a junction signal; it shows a route only while the signal is off.",
       rule: "SR 3.19(i)(ii)",
-      ledger: ["C3-105", "C3-106"], src: SR, conf: "primary",
+      ledger: ["C3-105", "C3-106", "C3-247"], src: SR, conf: "primary",
+      note: "On Central Railway the junction-type indicator has five white lights in each arm, and a yellow with at least 3 of them lit counts as the signal correctly taken off (C3-247).",
       unconfirmed: "The ledger says a row of white lights, not how many or at what angle. Drawn as five lamps at 45°.",
       draw: [
         { kind: "indicator", type: "directional", dir: "left", cap: "Left" },
@@ -490,8 +593,11 @@
       action: "Read the signal over your line. Two Homes on one post: the top one is the main line; several Shunt signals: the top one is the extreme left line.",
       where: "At junctions. Up to 75 km/h with manually operated multiple-aspect signals, a single-arm Home with point indicators on the facing points may serve.",
       rule: "GR 3.19, 3.20, 3.21, 3.22",
-      ledger: ["C3-80", "C3-103", "C3-104", "C3-109", "C3-110", "C3-111"], src: SR, conf: "primary",
-      nodraw: "It is an arrangement of signals, not a sign with an appearance of its own."
+      ledger: ["C3-80", "C3-103", "C3-104", "C3-109", "C3-110", "C3-111", "C3-47"], src: SR, conf: "primary",
+      unconfirmed: "Doll heights are drawn to show only which is highest; the rule gives no measure (C3-110). Heads drawn at on as four-aspect heads.",
+      draw: [
+        { kind: "bracket", heads: [{ lamps: ["Y", "G", "Y", "R"], lit: [3] }, { lamps: ["Y", "G", "Y", "R"], lit: [3], main: true }, { lamps: ["Y", "G", "Y", "R"], lit: [3] }], cap: "Bracket post: main line in the middle, its signal highest" }
+      ]
     }),
     f({
       id: "fs-out-of-use", name: "Signal out of use", scope: "GR",
@@ -509,8 +615,12 @@
       action: "For the signaller: on Southern Railway no Line Clear may be given unless the back-light is clearly visible or defective-signal action has begun.",
       where: "On the back of the signal, facing the place it is worked from.",
       rule: "GR 3.24",
-      ledger: ["C3-113", "C3-114"], src: SR, conf: "primary",
-      nodraw: "No ledger row describes its housing or position."
+      ledger: ["C3-113", "C3-114", "C3-248"], src: SR, conf: "primary",
+      unconfirmed: "No row describes the back-light's housing or where on the signal it sits; drawn as a one-lamp housing.",
+      draw: [
+        { kind: "head", lamps: ["W"], lit: [0], hood: false, label: "Back-light showing a small white light", cap: "Signal on: a small white light" },
+        { kind: "head", lamps: ["W"], lit: [], hood: false, label: "Back-light dark", cap: "Any other position: no light" }
+      ]
     }),
     f({
       id: "fs-point-indicator", name: "Point indicator", scope: "SR",
@@ -632,6 +742,18 @@
       draw: [{ kind: "marker", text: "G", also: { text: "A", lit: true }, cap: "G over lit A" }]
     }),
     m({
+      id: "mk-a-ag", name: "A and AG markers (Semi-Automatic Gate Stop signal)", scope: "CR",
+      meaning: "A Gate Stop signal that is also a Semi-Automatic Stop signal and protects points carries a white illuminated A and a white illuminated AG, each on black. A lit: gates closed and locked, points set and locked. AG lit: gates open or failed, points set and locked. Neither lit: points not set and locked.",
+      action: "Read the lit marker before passing the signal at on: it tells you whether the gates or the points are what is not secured.",
+      where: "On Central Railway (SR 3.17-1) and Western Railway (SR 3.17), on a Semi-Automatic Gate Stop signal that protects points.",
+      rule: "SR 3.17-1 (CR), SR 3.17 (WR)",
+      ledger: ["C3-246", "C3-91"], src: CR, conf: "primary",
+      draw: [
+        { kind: "marker", text: "A", lit: true, cap: "A lit: gates and points secured" },
+        { kind: "marker", text: "AG", lit: true, cap: "AG lit: points secured, gates not" }
+      ]
+    }),
+    m({
       id: "mk-arm-ring", name: "Black ring on a semaphore arm", scope: "GR",
       meaning: "One black ring on a semaphore arm marks an approach Stop signal for goods running lines only.",
       action: "Read it as the signal for the goods running line.",
@@ -699,7 +821,7 @@
       where: "Short of flag and halt stations, on Southern Railway.",
       rule: "SR 3.31(ii)",
       ledger: ["C3-124"], src: SR, conf: "primary",
-      nodraw: "No ledger row describes its appearance."
+      nodraw: "No copy read describes its appearance: the Southern, Western, South Central and Central rulebooks were searched on 2026-12-04."
     }),
     b({
       id: "lb-passenger-warning", name: "Passenger Warning Board", scope: "SR",
@@ -708,7 +830,7 @@
       where: "In rear of the First Stop, IB or outlying Gate Stop signal, on Southern Railway.",
       rule: "SR 3.78(iii)(a)(c)",
       ledger: ["C3-219", "C3-221"], src: SR, conf: "primary",
-      nodraw: "No ledger row describes its appearance."
+      nodraw: "No copy read describes its appearance: the Southern, Western, South Central and Central rulebooks were searched on 2026-12-04."
     }),
     b({
       id: "lb-goods-warning", name: "Goods Warning Board", scope: "SR",
@@ -716,8 +838,39 @@
       action: "With no signal indication at the board, control speed as if the Stop signal ahead is on.",
       where: "In rear of the First Stop, IB or outlying Gate Stop signal, on Southern Railway.",
       rule: "SR 3.78(iii)(b)(c)",
-      ledger: ["C3-220", "C3-221"], src: SR, conf: "primary",
-      nodraw: "No ledger row describes its appearance beyond the reflective sheeting."
+      ledger: ["C3-220", "C3-221", "C3-253", "C3-254"], src: SR, conf: "primary",
+      unconfirmed: "Drawn from South Central Railway's Signal Warning Board (C3-253), which stands at the same 1400 m; Central Railway describes its board the same way (C3-254). Southern Railway's copy gives no drawing, so that its board looks the same is inferred. The board's size is not given.",
+      draw: [
+        { kind: "board", fill: "black", w: 60, h: 90, ring: true, post: true, postBands: ["yellow", "black"], label: "Warning board: a yellow ring between two yellow bands on black, on a yellow and black post", cap: "South Central Railway's drawing" }
+      ]
+    }),
+    b({
+      id: "lb-aaws", name: "High-speed approach warning board (Central Railway)", scope: "CR",
+      meaning: "On sections where trains run above 120 km/h, outside Automatic territory, a disc 0.6 m across with black diagonal bands on yellow stands 1800 m in rear of the first Stop or gate signal. A track magnet beside it warns the Loco Pilot in the cab; unacknowledged within 5 seconds, the brakes bring the train down to 100 km/h.",
+      action: "Acknowledge the cab warning and look out for the signal's aspect.",
+      where: "1800 m in rear of the first Stop or gate signal, the disc 2.1 m above rail level, on Central Railway.",
+      rule: "SR 3.26-6",
+      ledger: ["C3-255"], src: CR, conf: "primary",
+      unconfirmed: "The number, width and slope of the bands are not given; drawn as even bands at 45 degrees.",
+      draw: [{ kind: "board", shape: "disc", fill: "yellow", diag: true, post: true, label: "Yellow disc with black diagonal bands", cap: "0.6 m disc" }]
+    }),
+    b({
+      id: "lb-engine-stop-halt", name: "ENGINE STOP board at a halt (Central Railway)", scope: "CR",
+      meaning: "At class D halts and flag stations, a board 5 ft by 1 ft lettered ENGINE STOP in black on yellow, over a 7 ft pole, shows the Loco Pilot where the engine is to stop.",
+      action: "Bring the engine to a stand at the board.",
+      where: "15 m from each end of the platform on single line; on double line, 15 m from the end where the engine stops.",
+      rule: "SR 3.26-4",
+      ledger: ["C3-256"], src: CR, conf: "primary",
+      draw: [{ kind: "board", fill: "yellow", w: 152, h: 30, lines: ["ENGINE STOP"], post: true, cap: "5 ft by 1 ft" }]
+    }),
+    b({
+      id: "lb-s-marker", name: "S marker indicator (South Central Railway)", scope: "SCR",
+      meaning: "A yellow disc 0.904 m across with a black S 0.304 m high, on a post banded black and white, shows the Loco Pilot the position of the facing points at an outlying siding.",
+      action: "Read the position of the facing points at the siding from it before running over them.",
+      where: "At outlying sidings, on South Central Railway.",
+      rule: "SR 3.35.1(2)",
+      ledger: ["C3-257"], src: SCR, conf: "primary",
+      draw: [{ kind: "board", shape: "disc", fill: "yellow", lines: ["S"], post: true, postBands: ["black", "white"], label: "Yellow disc with a black S, on a black and white post", cap: "0.904 m disc" }]
     }),
     b({
       id: "lb-pull-up", name: "Pull-up board for a Calling-on signal", scope: "SR",
@@ -726,7 +879,7 @@
       where: "In rear of a signal with a Calling-on, on Southern Railway.",
       rule: "SR 3.79(i)",
       ledger: ["C3-224"], src: SR, conf: "primary",
-      nodraw: "The ledger gives the legend but no colour, size or layout."
+      nodraw: "The ledger gives the legend but no colour, size or layout, and no other copy read describes the board."
     }),
     b({
       id: "lb-whistle-sr-wl", name: "W/L whistle board (Southern Railway)", scope: "SR",
@@ -755,7 +908,7 @@
       where: "Before level crossings, on South Central Railway (AS No. 12, 22.07.2014).",
       rule: "SR 4.50.3",
       ledger: ["C4-47", "C4-48"], src: SCR, conf: "primary",
-      nodraw: "The text gives distances and whistling, not the board's appearance."
+      nodraw: "South Central's copy gives distances and whistling, not the board's appearance."
     }),
     b({
       id: "lb-whistle-wr", name: "Level-crossing whistle boards (Western Railway)", scope: "WR",
@@ -764,7 +917,7 @@
       where: "Before level crossings, on Western Railway (replaced by CS No. 42, 14.09.2016).",
       rule: "SR 16.03(1)(3)",
       ledger: ["C16-01", "C16-02", "C16-03"], src: WR, conf: "primary",
-      nodraw: "The text gives distances and whistling, not the board's appearance."
+      nodraw: "Western Railway's copy gives distances and whistling, not the board's appearance."
     }),
     b({
       id: "lb-whistle-cr-w", name: "Whistle Indicator W (Central Railway)", scope: "CR",
@@ -839,7 +992,10 @@
       where: "On the front of the engine.",
       rule: "GR 4.14(1)(3)(4)",
       ledger: ["C4-01", "C4-03", "C4-04"], src: SR, conf: "primary",
-      nodraw: "No ledger row draws the engine's lights."
+      unconfirmed: "No row places the lights on the engine's front: the headlight is drawn high in the middle and the markers low at the corners.",
+      draw: [
+        { kind: "engine", headlight: true, markers: "W", cap: "Headlight and two white marker lights" }
+      ]
     }),
     b({
       id: "lb-engine-red", name: "Shunting engine, two red marker lights", scope: "GR",
@@ -848,7 +1004,10 @@
       where: "Front and rear of the engine.",
       rule: "GR 4.14(2)",
       ledger: ["C4-02"], src: SR, conf: "primary",
-      nodraw: "No ledger row draws the engine's lights."
+      unconfirmed: "No row places the lights on the engine's front: the headlight is drawn high in the middle and the markers low at the corners.",
+      draw: [
+        { kind: "engine", headlight: false, markers: "R", cap: "Two red marker lights" }
+      ]
     }),
     b({
       id: "lb-eng-caution", name: "Caution indicator (Western Railway)", scope: "WR",
@@ -938,9 +1097,14 @@
       action: "Coast through it with power switched off, unless special instructions allow otherwise. On Southern Railway approach at no less than 30 km/h so the train does not stall, and the Assistant Loco Pilot calls out every display board.",
       where: "Between feeding areas. Boards tell the Loco Pilot where to switch off and on.",
       rule: "GR 17.02(3), 17.07",
-      ledger: ["C17-02", "C17-18", "C17-19", "C17-24", "C17-25"], src: SR, conf: "primary",
-      note: "The freight-corridor rulebook differs: the Loco Pilot coasts with power off and the pantograph lowered (C17-19, DFC only).",
-      nodraw: "It is a stretch of wire, not a board."
+      ledger: ["C17-02", "C17-18", "C17-19", "C17-24", "C17-25", "C17-20", "C17-21", "C17-22", "C17-23"], src: SR, conf: "primary",
+      note: "The wire itself cannot be drawn as a sign; the four boards that bracket it are drawn in the order a train meets them, from Southern Railway's figures 4 to 7.",
+      draw: [
+        { kind: "board", shape: "diamond", w: 45, h: 75, box: "500M", cap: "1. Warning, 500 m before" },
+        { kind: "board", shape: "diamond", w: 45, h: 75, box: "250M", cap: "2. Warning, 250 m before" },
+        { kind: "board", w: 40, h: 80, bars: "off", cap: "3. Power off" },
+        { kind: "board", w: 40, h: 80, bars: "on", cap: "4. Power on, past the dead wire" }
+      ]
     }),
     o({
       id: "oh-warning-500", name: "Neutral section warning board, 500 m", scope: "SR",
@@ -1052,7 +1216,10 @@
       where: "On the cess, set at right angles to the track. On electrified sections the kilometrage is also painted or plated on the OHE masts.",
       rule: "IRPWM 2024 paras 642, 643, 644",
       ledger: ["T-37", "T-38", "T-39"], src: "IRPWM-2024", conf: "primary",
-      nodraw: "The manual gives its colours, black on white, but no shape or size."
+      unconfirmed: "The manual gives the colours, black on white, but no shape or size: drawn as a plain plate on a post. The figures are an example.",
+      draw: [
+        { kind: "board", w: 60, h: 40, fill: "white", lines: ["123"], post: true, label: "Kilometre post, black figures on white", cap: "123 stands for the kilometre: an example" }
+      ]
     }),
     e({
       id: "em-gradient-post", name: "Gradient post", scope: "GR",
@@ -1061,7 +1228,7 @@
       where: "On the cess, set at right angles to the track.",
       rule: "IRPWM 2024 para 643",
       ledger: ["T-37"], src: "IRPWM-2024", conf: "primary",
-      nodraw: "The manual gives its colours, black on white, but no shape or size, and does not say what its figures and arrows show."
+      nodraw: "The manual gives its colours, black on white, but not what its figures and arrows show, so a drawing would have to invent them."
     }),
     e({
       id: "em-curve-board", name: "Curve board", scope: "GR",
@@ -1070,7 +1237,7 @@
       where: "At the tangent point, on the outside of each approach to the curve.",
       rule: "IRPWM 2024 para 407(1)",
       ledger: ["T-26"], src: "IRPWM-2024", conf: "primary",
-      nodraw: "The manual gives what it shows, not its shape, size or colours."
+      nodraw: "The manual gives what the board shows, not its shape, size or colours."
     }),
     e({
       id: "em-transition-posts", name: "Transition rail posts", scope: "GR",
@@ -1079,7 +1246,11 @@
       where: "On the inside of the curve.",
       rule: "IRPWM 2024 para 407(2)",
       ledger: ["T-27"], src: "IRPWM-2024", conf: "primary",
-      nodraw: "The manual gives the colours but no shape or height."
+      unconfirmed: "The manual gives the colours but no height or section, so each is drawn as a plain post.",
+      draw: [
+        { kind: "board", w: 10, h: 70, fill: "red", label: "Rail post painted red", cap: "Start of the transition: red" },
+        { kind: "board", w: 10, h: 70, fill: "white", label: "Rail post painted white", cap: "End of the transition: white" }
+      ]
     }),
     e({
       id: "em-height-gauge", name: "Height gauge", scope: "GR",
@@ -1097,7 +1268,7 @@
       where: "On every OHE mast, on Southern Railway.",
       rule: "SR 17.06(i)",
       ledger: ["C17-17"], src: SR, conf: "primary",
-      nodraw: "The ledger gives no drawing of the mast marking."
+      nodraw: "The row gives the marks, a black line at rail level and the distance to the track centre, but no drawing of how the distance is written."
     })
   ];
 
@@ -1269,7 +1440,9 @@
       action: "The Loco Pilot sounds it; the Guard and crew read it as the meaning given.",
       where: "Southern Railway's code; the General Rule leaves the code to special instructions, so other zones may differ." + (extraWhere || ""),
       rule: rule, ledger: ledger, src: SR, conf: "primary",
-      nodraw: "A sound, not a drawing."
+      // No row gives a blast's length, so the bars show order and long against short only.
+      unconfirmed: "Bars show the order of the sounds and long against short; no row gives their length in seconds.",
+      draw: [{ kind: "timing", pattern: pattern, label: name, cap: pattern }]
     });
   }
   var W = "SR 4.50(i)", WH = "Hand signals and audible";

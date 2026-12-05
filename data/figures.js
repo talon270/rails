@@ -242,6 +242,267 @@
           { from: "off", to: "drm", text: "answer to the DRM" }
         ]
       }
+    },
+
+    /* ---- Placement strips (PLAN-signals.md B3) ------------------------------
+       One per signal a train meets by position rather than by look. Each is a
+       catalogue entry's drawing too (data/signs.js), so section 3 and the
+       catalogue show the same strip. `focus` marks the signal the strip is about;
+       the station around it is the rules' class B double-line drawing (C8-36)
+       wherever a row puts the signal there. Not to scale, like every strip. */
+    "place-outer": {
+      rows: ["C3-57", "C3-121"],
+      params: {
+        label: "A class B double-line station with two-aspect signals, in the train's direction: Outer, Home, points, Starter. The Outer is marked.",
+        rows: [{ items: [
+          { t: "train", from: 0, to: 10 },
+          { t: "signal", at: 24, text: "Outer: the\nFirst Stop signal", focus: true },
+          { t: "signal", at: 50, text: "Home" },
+          { t: "points", at: 62, text: "points" },
+          { t: "signal", at: 86, text: "Starter" }
+        ] }]
+      }
+    },
+    "place-home": {
+      rows: ["C8-36", "C3-58"],
+      params: {
+        label: "A class B double-line station with multiple-aspect signals: Distant, Home, Block Section Limit Board, points, Starter, Advanced Starter. The Home is marked.",
+        rows: [{ items: [
+          { t: "signal", at: 8, text: "Distant" },
+          { t: "signal", at: 28, text: "Home: outside\nall connections", focus: true },
+          { t: "board", at: 44, text: "BSLB" },
+          { t: "points", at: 54, text: "points" },
+          { t: "signal", at: 70, text: "Starter" },
+          { t: "signal", at: 90, text: "Advanced\nStarter" }
+        ] }]
+      }
+    },
+    "place-routing": {
+      rows: ["C3-59"],
+      params: {
+        label: "An approach with diverging routes: Home, Routing signal, the diverging points, Starter. The Routing signal is marked; its place between the Home and the points is inferred from its purpose.",
+        rows: [{ items: [
+          { t: "train", from: 0, to: 10 },
+          { t: "signal", at: 22, text: "Home" },
+          { t: "signal", at: 46, text: "Routing\nsignal", focus: true },
+          { t: "points", at: 60, text: "diverging\npoints" },
+          { t: "signal", at: 86, text: "Starter" }
+        ] }]
+      }
+    },
+    "place-starter": {
+      rows: ["C3-61", "C3-63"],
+      params: {
+        label: "A station with a Starter and an Advanced Starter: Home, points, Starter, facing points, Advanced Starter. The Starter is marked.",
+        rows: [{ items: [
+          { t: "signal", at: 8, text: "Home" },
+          { t: "points", at: 22, text: "points" },
+          { t: "signal", at: 46, text: "Starter: protects\nthe facing points", focus: true },
+          { t: "points", at: 62, text: "facing\npoints" },
+          { t: "signal", at: 88, text: "Advanced\nStarter" }
+        ] }]
+      }
+    },
+    "place-intermediate-starter": {
+      rows: ["C3-236", "C3-238", "C3-239"],
+      params: {
+        label: "A station with three starting signals: Home, points, Starter, Intermediate Starter, Advanced Starter. The Intermediate Starter is marked.",
+        rows: [{ items: [
+          { t: "signal", at: 6, text: "Home" },
+          { t: "points", at: 18, text: "points" },
+          { t: "signal", at: 40, text: "Starter" },
+          { t: "signal", at: 64, text: "Intermediate\nStarter", focus: true },
+          { t: "signal", at: 90, text: "Advanced\nStarter" }
+        ] }]
+      }
+    },
+    "place-advanced-starter": {
+      rows: ["C8-36", "C3-61", "C3-62"],
+      params: {
+        label: "The class B double-line station again, with the Advanced Starter marked: the outermost starting signal and the Last Stop signal.",
+        rows: [{ items: [
+          { t: "signal", at: 8, text: "Distant" },
+          { t: "signal", at: 26, text: "Home" },
+          { t: "board", at: 40, text: "BSLB" },
+          { t: "points", at: 50, text: "points" },
+          { t: "signal", at: 66, text: "Starter" },
+          { t: "signal", at: 88, text: "Advanced Starter:\nthe Last Stop signal", focus: true }
+        ] }]
+      }
+    },
+    "place-last-stop": {
+      rows: ["C3-61", "C3-62"],
+      params: {
+        label: "Which signal is the Last Stop signal: the Starter where it is the only starting signal, the Advanced Starter where there are more.",
+        rows: [
+          { title: "One starting signal", items: [
+            { t: "signal", at: 14, text: "Home" },
+            { t: "points", at: 34, text: "points" },
+            { t: "signal", at: 72, text: "Starter: the\nLast Stop signal", focus: true }
+          ] },
+          { title: "More than one", items: [
+            { t: "signal", at: 10, text: "Home" },
+            { t: "points", at: 26, text: "points" },
+            { t: "signal", at: 50, text: "Starter" },
+            { t: "signal", at: 82, text: "Advanced Starter:\nthe Last Stop signal", focus: true }
+          ] }
+        ]
+      }
+    },
+    "place-ib": {
+      rows: ["C3-66", "C3-148"],
+      params: {
+        label: "A block section split by an Intermediate Block Post: the rear station's Last Stop signal, the IB signal, the Home of the station ahead. The IB signal is marked.",
+        rows: [{ items: [
+          { t: "station", from: 0, to: 18, text: "station\nin rear", short: "rear" },
+          { t: "signal", at: 16, text: "Last Stop" },
+          { t: "signal", at: 52, text: "IB signal: the\nIB post's Home", focus: true },
+          { t: "signal", at: 84, text: "Home" },
+          { t: "station", from: 82, to: 100, text: "station\nahead", short: "ahead" },
+          { t: "span", from: 16, to: 52, text: "first half", short: "first half" },
+          { t: "span", from: 52, to: 84, text: "second half", short: "second half" }
+        ] }]
+      }
+    },
+    "place-gate-stop": {
+      rows: ["C3-130", "C3-131"],
+      params: {
+        label: "A level crossing gate between stations, protected by a Gate Stop signal at an adequate distance. The Gate Stop signal is marked.",
+        rows: [{ items: [
+          { t: "train", from: 0, to: 12 },
+          { t: "signal", at: 40, text: "Gate Stop signal", focus: true },
+          { t: "mark", at: 74, text: "level crossing gate" }
+        ] }]
+      }
+    },
+    "place-automatic": {
+      rows: ["C9-02", "C9-03"],
+      params: {
+        label: "Automatic block between two stations: Automatic signals divide the line into sections, each from one Stop signal to the next. One Automatic signal is marked.",
+        rows: [{ items: [
+          { t: "station", from: 0, to: 14, text: "station", short: "station" },
+          { t: "signal", at: 28, text: "Automatic" },
+          { t: "signal", at: 50, text: "Automatic", focus: true },
+          { t: "signal", at: 72, text: "Automatic" },
+          { t: "station", from: 86, to: 100, text: "station", short: "station" },
+          { t: "span", from: 50, to: 72, text: "one section", short: "section" }
+        ] }]
+      }
+    },
+    "place-semi-automatic": {
+      rows: ["C9-07", "C3-69"],
+      params: {
+        label: "Automatic block between two stations, where the rear station's Advanced Starter and the next station's Home carry A markers: the Semi-Automatic signals, marked.",
+        rows: [{ items: [
+          { t: "station", from: 0, to: 16, text: "station\nin rear", short: "rear" },
+          { t: "signal", at: 14, text: "Advanced Starter:\nSemi-Automatic", focus: true },
+          { t: "signal", at: 40, text: "Automatic" },
+          { t: "signal", at: 60, text: "Automatic" },
+          { t: "signal", at: 86, text: "Home:\nSemi-Automatic", focus: true },
+          { t: "station", from: 84, to: 100, text: "station\nahead", short: "ahead" }
+        ] }]
+      }
+    },
+    "place-mod-semi-automatic": {
+      rows: ["C9-06", "C9-07"],
+      params: {
+        label: "Automatic block between two stations, with one mid-section signal converted to a Modified Semi-Automatic, controlled by the Station Master ahead. It is marked.",
+        rows: [{ items: [
+          { t: "station", from: 0, to: 14, text: "station\nin rear", short: "rear" },
+          { t: "signal", at: 12, text: "Advanced\nStarter" },
+          { t: "signal", at: 34, text: "Automatic" },
+          { t: "signal", at: 58, text: "Modified\nSemi-Automatic", focus: true },
+          { t: "signal", at: 86, text: "Home" },
+          { t: "station", from: 84, to: 100, text: "station\nahead", short: "ahead" }
+        ] }]
+      }
+    },
+
+    /* ---- Route sequences (PLAN-signals.md B5) --------------------------------
+       What each signal shows, route by route, from South Central's SR 3.07.1
+       tables. A dark housing is a signal the table leaves blank for that route.
+       `ri` is the Home's route indicator. Lamp colours are lit as the table
+       says; the lamp layout is the strip's usual stack, not the real head. */
+    "seq-scr-single": {
+      rows: ["C3-250"],
+      params: {
+        label: "South Central Railway, single-Distant territory: what the Distant, Home, Starter and Advanced Starter show for each of five routes.",
+        rows: [
+          { title: "Stop at the Home", items: [
+            { t: "signal", at: 8, lit: ["Y"], text: "Distant" },
+            { t: "signal", at: 32, lit: ["R"], text: "Home" },
+            { t: "signal", at: 60, text: "Starter" },
+            { t: "signal", at: 88, text: "Advanced\nStarter" }
+          ] },
+          { title: "Stop at the main-line Starter", items: [
+            { t: "signal", at: 8, lit: ["Y", "Y"], text: "Distant" },
+            { t: "signal", at: 32, lit: ["Y"], text: "Home" },
+            { t: "signal", at: 60, lit: ["R"], text: "main\nStarter" },
+            { t: "signal", at: 88, text: "Advanced\nStarter" }
+          ] },
+          { title: "Stop at the loop Starter", items: [
+            { t: "signal", at: 8, lit: ["Y", "Y"], text: "Distant" },
+            { t: "signal", at: 32, lit: ["Y"], ri: true, text: "Home, route\nindicator lit" },
+            { t: "signal", at: 60, lit: ["R"], text: "loop\nStarter" },
+            { t: "signal", at: 88, text: "Advanced\nStarter" }
+          ] },
+          { title: "Run through the loop", items: [
+            { t: "signal", at: 8, lit: ["Y", "Y"], text: "Distant" },
+            { t: "signal", at: 32, lit: ["Y"], ri: true, text: "Home, route\nindicator lit" },
+            { t: "signal", at: 60, lit: ["Y"], text: "loop\nStarter" },
+            { t: "signal", at: 88, lit: ["G"], text: "Advanced\nStarter" }
+          ] },
+          { title: "Run through on the main line", items: [
+            { t: "signal", at: 8, lit: ["G"], text: "Distant" },
+            { t: "signal", at: 32, lit: ["G"], text: "Home" },
+            { t: "signal", at: 60, lit: ["G"], text: "main\nStarter" },
+            { t: "signal", at: 88, lit: ["G"], text: "Advanced\nStarter" }
+          ] }
+        ]
+      }
+    },
+    "seq-scr-double": {
+      rows: ["C3-251", "C3-252"],
+      params: {
+        label: "South Central Railway, Double-Distant territory: what the Distant, Inner Distant, Home, Starter and Advanced Starter show for each of five routes.",
+        rows: [
+          { title: "Stop at the Home", items: [
+            { t: "signal", at: 6, lit: ["Y", "Y"], text: "Distant" },
+            { t: "signal", at: 26, lit: ["Y"], text: "Inner\nDistant" },
+            { t: "signal", at: 46, lit: ["R"], text: "Home" },
+            { t: "signal", at: 68, text: "Starter" },
+            { t: "signal", at: 90, text: "Advanced\nStarter" }
+          ] },
+          { title: "Stop at the main-line Starter", items: [
+            { t: "signal", at: 6, lit: ["G"], text: "Distant" },
+            { t: "signal", at: 26, lit: ["Y", "Y"], text: "Inner\nDistant" },
+            { t: "signal", at: 46, lit: ["Y"], text: "Home" },
+            { t: "signal", at: 68, lit: ["R"], text: "main\nStarter" },
+            { t: "signal", at: 90, text: "Advanced\nStarter" }
+          ] },
+          { title: "Run through on the main line", items: [
+            { t: "signal", at: 6, lit: ["G"], text: "Distant" },
+            { t: "signal", at: 26, lit: ["G"], text: "Inner\nDistant" },
+            { t: "signal", at: 46, lit: ["G"], text: "Home" },
+            { t: "signal", at: 68, lit: ["G"], text: "main\nStarter" },
+            { t: "signal", at: 90, lit: ["G"], text: "Advanced\nStarter" }
+          ] },
+          { title: "Stop at the loop Starter", items: [
+            { t: "signal", at: 6, lit: ["Y", "Y"], text: "Distant" },
+            { t: "signal", at: 26, lit: ["Y", "Y"], text: "Inner\nDistant" },
+            { t: "signal", at: 46, lit: ["Y"], ri: true, text: "Home, route\nindicator lit" },
+            { t: "signal", at: 68, lit: ["R"], text: "loop\nStarter" },
+            { t: "signal", at: 90, text: "Advanced\nStarter" }
+          ] },
+          { title: "Run through the loop", items: [
+            { t: "signal", at: 6, lit: ["Y", "Y"], text: "Distant" },
+            { t: "signal", at: 26, lit: ["Y", "Y"], text: "Inner\nDistant" },
+            { t: "signal", at: 46, lit: ["Y"], ri: true, text: "Home, route\nindicator lit" },
+            { t: "signal", at: 68, lit: ["Y"], text: "loop\nStarter" },
+            { t: "signal", at: 90, lit: ["G"], text: "Advanced\nStarter" }
+          ] }
+        ]
+      }
     }
   };
 

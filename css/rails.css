@@ -198,6 +198,8 @@ code { font-family: var(--f-mono); }
   cursor: pointer;
   transition: transform var(--spring-ms) var(--spring), box-shadow var(--spring-ms) var(--spring), background-color var(--spring-ms) var(--spring);
 }
+/* A link styled as a button: centre its text the way a <button> does. */
+a.btn { display: inline-flex; align-items: center; }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: var(--sh-lift); }
 .btn:active { transform: translate(5px, 5px); box-shadow: 0 0 0 var(--shadow); }
 .btn.small { min-height: 32px; padding: 2px 10px; box-shadow: var(--sh-sm); }
@@ -371,7 +373,7 @@ table.ref.roster-table.fixed th, table.ref.roster-table.fixed td { padding: 8px;
 
 /* A drawing placed in a reference section by <figure data-draw>: a framed plate
    with its caption in a strip under a rule. */
-section > .fig {
+section > .fig, .sig-block > .fig {
   align-items: stretch;
   gap: 0;
   margin: 20px 0 28px;
@@ -379,9 +381,24 @@ section > .fig {
   border: 3px solid var(--line);
   box-shadow: var(--sh);
 }
-section > .fig > svg.draw, section > .fig > .todo, section > .fig > .fig-error { margin: 16px; align-self: center; max-width: calc(100% - 32px); }
+section > .fig > svg.draw, .fig > .todo, .fig > .fig-error { margin: 16px; align-self: center; max-width: calc(100% - 32px); }
 /* The caption keeps the 76ch reading measure by padding out the rest of the plate's width. */
-section > .fig figcaption { max-width: none; margin: 0; padding: 10px max(16px, calc(100% - 76ch - 16px)) 12px 16px; text-align: left; color: var(--ink); border-top: 3px solid var(--line); background: var(--paper); }
+section > .fig figcaption, .sig-block > .fig figcaption { max-width: none; margin: 0; padding: 10px max(16px, calc(100% - 76ch - 16px)) 12px 16px; text-align: left; color: var(--ink); border-top: 3px solid var(--line); background: var(--paper); }
+
+/* ---- 5c. Signal walk-through (section 3, PLAN-signals.md B4) -------------
+   One block per signal type: its name across the top, its drawings in a
+   plate on the left (the heads, then where it stands), the four-part
+   explanation on the right. One column below the phone breakpoint. */
+.sig-block { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 0 28px; align-items: start; margin: 28px 0 40px; }
+.sig-block > h4 { grid-column: 1 / -1; margin: 0 0 12px; font-size: 1.15rem; text-wrap: balance; }
+.sig-block > .fig { margin: 0; }
+.sig-text > p { margin: 0 0 10px; text-wrap: pretty; }
+/* A sign figure holds several drawings, each with a short caption of its own;
+   the citations stay in the figure's one <figcaption>. */
+.fig .figs { justify-content: center; padding: 16px 16px 12px; }
+.sub { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.sub-cap { max-width: 9rem; font-size: .8rem; line-height: 1.3; text-align: center; color: var(--ink-soft); }
+.sub-strip { flex-basis: 100%; }
 
 /* ---- 6. Command menu ---------------------------------------------------- */
 .cmd { width: min(560px, calc(100vw - 32px)); padding: 12px; background: var(--panel); color: var(--ink); border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--shadow); }
@@ -438,6 +455,8 @@ section > .fig figcaption { max-width: none; margin: 0; padding: 10px max(16px, 
   .table-wrap table.ref [data-label]::before, .roster-table th::before, .roster-table td::before { content: attr(data-label); display: block; font: 700 .72rem/1.5 var(--f-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-soft); }
   .table-wrap table.ref caption, .roster-table caption { display: block; }
   table.ref td.n { white-space: normal; }
+  .sig-block { grid-template-columns: minmax(0, 1fr); }
+  .sig-text { margin-top: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

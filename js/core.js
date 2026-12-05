@@ -13,7 +13,9 @@
      · NAV       the section rail, built from each section's data-nav
      · SEARCH    Ctrl/Cmd K command menu over an index modules add to, plus
                  every element marked data-search
-     · ROUTING   #deep-links open the accordion that holds their target
+     · ROUTING   Rails.hashId(), the one reader of the #fragment; #deep-links open
+                 the accordion that holds their target; Rails.closeOnBackdrop()
+                 for every modal dialog
 
    Public namespace: window.Rails
    ========================================================================== */
@@ -171,6 +173,8 @@
      ====================================================================== */
   function buildRail() {
     var list = document.getElementById("rail-list");
+    // network.html has no section rail: the map is the whole page (PLAN-network.md A1).
+    if (!list) return;
     document.querySelectorAll("section[data-nav]").forEach(function (sec) {
       var li = document.createElement("li");
       var a = document.createElement("a");
@@ -222,8 +226,25 @@
   /* ======================================================================
      6. ROUTING
      ====================================================================== */
+  // Every module reads the #fragment through this. A malformed escape ("#%") makes
+  // decodeURIComponent throw, and the throw stopped both pages loading; the raw
+  // text comes back instead, and it matches no id.
+  // A click on a modal dialog's backdrop closes it. A click on the dialog's own
+  // padding also targets the dialog, so the test is the box, not the target.
+  Rails.closeOnBackdrop = function (dlg) {
+    dlg.addEventListener("click", function (e) {
+      var r = dlg.getBoundingClientRect();
+      if (e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
+    });
+  };
+
+  Rails.hashId = function () {
+    var raw = location.hash.slice(1);
+    try { return decodeURIComponent(raw); } catch (e) { return raw; }
+  };
+
   function goToHash() {
-    var id = decodeURIComponent(location.hash.slice(1));
+    var id = Rails.hashId();
     if (!id) return;
     var el = document.getElementById(id);
     if (!el) return;
@@ -241,7 +262,7 @@
   function query(q) {
     var words = q.toLowerCase().split(/\s+/).filter(Boolean);
     // Nothing typed: every section, so the menu doubles as the phone's section list.
-    if (!words.length) return index.filter(function (it) { return it.hint === "Section"; });
+    if (!words.length) return index.filter(function (it) { return it.hint === "Section" || it.href; });
     return index.map(function (it) {
       var hay = (it.label + " " + (it.hint || "")).toLowerCase();
       if (!words.every(function (w) { return hay.indexOf(w) >= 0; })) return null;
@@ -273,16 +294,24 @@
         li.setAttribute("role", "option");
         if (i === active) li.setAttribute("aria-selected", "true");
         var a = document.createElement("a");
-        a.href = "#" + r.hash;
+        a.href = r.href || "#" + r.hash;   // href: another page, as in "The network map"
         a.textContent = r.label;
         var h = document.createElement("span");
         h.className = "tag";
         h.textContent = r.hint || "";
         a.append(h);
-        a.addEventListener("click", function () { dlg.close(); });
+        a.addEventListener("click", function () { dlg.close(); same(r); });
         li.append(a);
         list.append(li);
       });
+    }
+
+    // Choosing the entry whose hash is current already changes no URL, so no
+    // hashchange fires and the choice did nothing; send one, so it acts again.
+    function same(r) {
+      if (r.href || Rails.hashId() !== r.hash) return false;
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+      return true;
     }
 
     function open() {
@@ -294,7 +323,8 @@
     }
 
     document.getElementById("btn-search").addEventListener("click", open);
-    document.getElementById("btn-sections").addEventListener("click", open);
+    var sections = document.getElementById("btn-sections");   // index.html only
+    if (sections) sections.addEventListener("click", open);
     document.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); open(); }
     });
@@ -308,10 +338,11 @@
       else if (e.key === "Enter" && results[active]) {
         e.preventDefault();
         dlg.close();
-        location.hash = results[active].hash;
+        if (results[active].href) location.href = results[active].href;
+        else if (!same(results[active])) location.hash = results[active].hash;
       }
     });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    Rails.closeOnBackdrop(dlg);
   }
 
   /* ======================================================================

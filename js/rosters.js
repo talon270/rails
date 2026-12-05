@@ -220,7 +220,7 @@
     // A #deep-link to a row the filters hide clears the filters first; core then
     // scrolls to it, and opens the list if the target sits inside it.
     function reveal() {
-      var id = decodeURIComponent(location.hash.slice(1));
+      var id = Rails.hashId();
       var target = id && document.getElementById(id);
       if (!target || !mount.contains(target) || !target.hidden) return;
       active = active.map(function () { return ANY; });

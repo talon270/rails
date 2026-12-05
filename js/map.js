@@ -315,5 +315,6 @@
     Rails.search.add(divs.map(function (d) {
       return { label: d.name + (d.kind === "region" ? " region" : " division") + " (" + d.zone + ")", hint: "Division", hash: "map" };
     }));
+    Rails.search.add([{ label: "The network map: every line and station", hint: "Page", href: "network.html" }]);
   });
 })();

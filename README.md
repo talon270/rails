@@ -2,22 +2,27 @@
 
 One offline page that teaches Indian Railways to enthusiast depth: track,
 signalling, stations, rolling stock, operations, the organisation from Railway
-Board down to the division, and a catalogue of 138 signs, boards, hand signals,
+Board down to the division, and a catalogue of 144 signs, boards, hand signals,
 whistle and bell codes. Six interactive pieces sit inside it: a signal simulator,
 a zone and division map, a loco class decoder, a self-check quiz, a table of
 every locomotive class (139 rows) and a table of every railway body (169 rows
-and 216 historic companies). Thirteen drawings show how the parts fit, from one
-train passing one station at the top of the page to the chart of a division.
+and 216 historic companies). Fifteen drawings show how the parts fit, from one
+train passing one station at the top of the page to the chart of a division,
+and section 3 draws and explains every fixed-signal type in a block of its own.
 Every figure on the page traces to one row of
-`research.md`, a 1,201-row fact ledger read from the General and Subsidiary
+`research.md`, a 1,221-row fact ledger read from the General and Subsidiary
 Rules of four zones, the 2024 Permanent Way Manual, the Signal Engineering
 Manual where it opened, PIB releases, CAG audit reports and RDSO publications.
 Where only Wikipedia or an enthusiast site gave it, the row says so and the page
 tags it.
 
+A second page, `network.html`, maps every mainline line and station in India
+from OpenStreetMap: 8,090 stations, 1,237 halts and 56,061 line ways, with the
+date OpenStreetMap's data was at and its age printed above the map.
+
 ## How to run it
 
-Open `index.html`. It runs from `file://` with the internet off. There is no
+Open `index.html`, or `network.html` for the map. Both run from `file://` with the internet off. There is no
 build step and no server, and it makes no network request. A copy is served at
 <https://talon270.github.io/rails/>.
 
@@ -34,7 +39,17 @@ Then, from `rails/`:
 ```sh
 .venv/bin/python -B build/verify_rails.py      /path/to/screenshots   # 447 checks, about 5 min
 .venv/bin/python -B build/verify_reference.py  /path/to/screenshots   # 45 checks, about 3 min
+.venv/bin/python -B build/verify_network.py    /path/to/screenshots   # 105 checks
 ```
+
+`verify_network.py` also times the page at 390 px with the CPU slowed 4x, a
+mid-range phone. Load: no layout shift (under 0.01) and the skeleton's bars only
+after 200 ms; the time to a drawn map is printed, not gated (569 to 1,124 ms
+across runs on 2026-12-04). Redraw: a click on "Show all of India" to the second
+frame, the median of 5, gated at 200 ms, web.dev's "good" line for Interaction
+to Next Paint. The first target, 100 ms, was a guess, and it is met about half
+the time: 15 runs gave a median of 100 ms and a range of 87 to 181. Every attempt
+to speed it up, kept or reverted, is in `PLAN-network.md`.
 
 **The browser build must match the Playwright version.** Playwright looks for
 one exact Chromium build, and `pip install` pulls the newest Playwright, so the
@@ -55,7 +70,9 @@ organisation section joined the citation check, which now reads 579 citations in
 789 sentences, up from 484 in 635. After the turnout and cant drawings they passed
 447 and 45 again, with 586 citations in 800 sentences. After the
 correction-slip recheck on 2026-12-04 they passed 447 and 45 again, with 595
-citations. Run them in the foreground: on this 6 GB
+citations. After the signal walk-through (`PLAN-signals.md`) the same day they
+passed 451 and 45, with 888 citations, and the 11 px label check covered 48
+drawings. Run them in the foreground: on this 6 GB
 machine a background run was once stopped for low memory. `verify_rails.py` keeps
 only the top 40,000 px of its full-page pictures, because a capture of the whole
 86,000 px page at 1920 px never finished.
@@ -70,8 +87,17 @@ type. Run it again only if a file in `fonts/` changes; each font's OFL licence s
 beside it.
 
 `build/make_outline.py` rebuilt `data/india-outline.js` once, from Natural Earth.
-It is the only script that touches the network, and it never needs running
-again unless the outline changes.
+It never needs running again unless the outline changes.
+
+`build/make_network.py` rebuilds `data/network.js` from OpenStreetMap through the
+Overpass API, in 64 tiles of 4° cached in `~/.cache/rail/network/`; `--refresh`
+fetches every tile again. With `make_outline.py`, it is one of the two scripts
+that touch the network. **A failed rebuild never replaces the file.** A tile that
+fails on both endpoints, a reply with a `remark` or no `timestamp_osm_base`,
+fewer than 8,500 stations or 50,000 line ways, or a file over 4 MB keeps the old
+`data/network.js` and exits 1. `--tile south,west,north,east` tests the build on
+one tile and never replaces an all-India file. `python3 -B build/check_make_network.py`
+attacks those guards with no network (16 checks).
 
 ## What is on the page
 
@@ -80,7 +106,7 @@ again unless the outline changes.
 | The whole system | One train approaching a block station, each part a link to the section that explains it |
 | 1 The network in numbers | Only the network figures some document actually gives, each with the year it describes |
 | 2 Track | Gauge, route groups, rails, sleepers, turnouts, curves and cant, km and gradient posts, fouling marks |
-| 3 Signalling | Block working, overlaps, every fixed-signal type, markers, level crossings, Kavach |
+| 3 Signalling | Block working, overlaps, the aspects; then 32 blocks, one per signal type in six families, each with its drawings, where it stands and a four-part explanation; route-by-route aspect sequences; markers, level crossings, Kavach |
 | Signal simulator | An absolute-block station and a 3- or 4-aspect automatic section; aspects derive from track occupancy at every step. Under 680 px the drawing turns so the track runs down the page |
 | 4 Stations | Classes A to D and Special, the NSG, SG and HG categories and the old A1 to F, what names say, the four standards of interlocking, PI, RRI and EI, a drawn relay panel, track circuits and axle counters, four Delhi stations from `games/cabin`, and New Delhi |
 | 5 Rolling stock | The class-code scheme, loco classes, 25 kV traction, coach and wagon codes, how long a coach is |
@@ -89,9 +115,10 @@ again unless the outline changes.
 | 6 Operations | Train numbering, timetables, crew, control, caution orders, SPAD |
 | 7 Organisation | Ministry, Railway Board, IRMS, zones and divisions, divisional officers, CRS, RPF |
 | Zone and division map | 72 dots on an India outline (70 divisions and Konkan Railway's 2 regions), with the same rows listed in full under the map |
+| The network map (`network.html`) | Every OpenStreetMap station, halt and mainline way in India, coloured by gauge; drag, wheel, pinch and keys; Ctrl K by code or name; a card per station, linked as `#NDLS`, or as `#osm-<node id>` for any station, which survives a code becoming shared; the snapshot date, its age and tag coverage |
 | Every railway body | 19 zonal railways (from `data/zones.js`), 100 bodies under the Ministry in six groups, 50 metro, regional, high-speed, monorail and tram systems, and 216 historic company names |
-| 8 Signs and lights catalogue | 138 entries in 6 categories, filterable, searchable, each a `#deep-link` |
-| Self-check quiz | 160 cards, weighted toward the ones you got wrong: 138 from the catalogue and 22 from the drawings, some lettered so you point at the answer; export, import, reset with undo |
+| 8 Signs and lights catalogue | 144 entries in 6 categories, filterable, searchable, each a `#deep-link`; a fixed signal's or marker's card links to the block that explains it in section 3 |
+| Self-check quiz | 166 cards, weighted toward the ones you got wrong: 144 from the catalogue and 22 from the drawings, some lettered so you point at the answer; export, import, reset with undo |
 | 9 Hand signals, whistles, detonators | Southern Railway's whistle and bell tables, detonators, the red flashing hand lamp |
 | 10 Glossary | Every abbreviation on the page resolves here |
 | 11 Sources | Every source id, how it was read, its tag; then what the page is and is not |
@@ -101,7 +128,7 @@ and categories, every loco class, divisions and every railway body.
 The theme button cycles auto, light, dark. On a phone the section list sits behind
 the Sections button, which opens the same menu with every section listed.
 
-**The drawings.** Besides the catalogue's, thirteen sit in the reference sections:
+**The drawings.** Besides the catalogue's, fifteen sit in the reference sections:
 
 | Drawing | Section | Shows |
 |---|---|---|
@@ -112,6 +139,7 @@ the Sections button, which opens the same menu with every section listed.
 | Line Clear and the overlap | 3 Signalling | Two block stations, Line Clear, the adequate distance past the first Stop signal |
 | The signals in order | 3 Signalling | A class B double-line station from Distant to Advanced Starter, block and station sections |
 | Aspects behind a train | 3 Signalling | Automatic block, three- and four-aspect, lit lamps only |
+| Route sequences, single and double Distant | 3 Signalling | What each signal shows for each of five routes, from South Central Railway's tables |
 | Station classes | 4 Stations | What a class A, B and C station needs before it gives Line Clear |
 | Relay panel | 4 Stations | Route white, occupied red, signals at on |
 | A class code | 5 Rolling stock | `WAG-12B` split into gauge, traction, duty, series and subtype |
@@ -123,7 +151,40 @@ A wide window draws a strip left to right; a frame under 872 px wide draws the
 same strip top to bottom with labels to its right, so no label lands under 11 px
 on a phone.
 
+Section 3's 33 signal figures are drawn from the catalogue entries themselves, so
+a block and its card always show the same heads. Each holds the entry's heads with
+their markers and, for a signal known by where it stands, a strip of the station
+or block section with that signal marked; in a block the strip always runs top to
+bottom.
+
 ## The things most explainers get wrong
+
+**The network map's date is OpenStreetMap's, not the build's.** Each Overpass
+reply carries `timestamp_osm_base`, the moment its data was current, and the
+page prints the oldest of the 64: a lagging mirror or a tile cached months ago
+makes the date older, never newer. The age stands beside it, and after 180 days
+the line turns into a warning band with an `old data` tag. A viewer clock set
+before the snapshot gets the date and no age, because a negative age proves
+nothing.
+
+**OpenStreetMap and Indian Railways disagree on the count, and the map shows
+both.** OpenStreetMap has 8,090 stations and 1,237 halts in India (4 Dec 2026);
+PIB's last official total is 8,613 stations (2017). The page does not explain
+the gap: halts PIB does not count, closed stations still mapped, or both, and
+nobody has checked which. So it prints both numbers in one line, tags the
+OpenStreetMap count `secondary`, and gives coverage under the key: a code on
+98.1% of stops, a name on 99.8%, a gauge on 93.1% of line ways. 43 codes sit on
+more than one node; each node keeps its own card, linked by node id, instead of
+being merged into a guess.
+
+**While the map loads, the page says nothing false.** It used to print "This
+map needs JavaScript" until the script replaced it, and at 390 px with the CPU
+slowed 4x that false line stood for about 400 ms on every load; the script then
+added the page's CSS, which moved the header and the map (a layout shift of
+0.238, where 0.25 is "poor"). Now `css/network.css` is a plain stylesheet, the
+page opens on a skeleton of the same grid and frame (its bars appear only after
+200 ms), and the no-JavaScript line sits in `<noscript>`. The shift is 0.000.
+If a data file fails to load, the skeleton goes and the page says which files.
 
 **A number nobody sourced is left out, not filled in.** Section 1 prints no
 network route-kilometres, station count or gauge split by length, because none
@@ -143,9 +204,9 @@ signal at on in red, and both mean do not enter (ST-201); its route white is
 plain white, not lunar white, which on this page means calling-on.
 
 **Most of what is called "the Indian Railways rule" is one zone's rule.** Of the
-138 catalogue entries, 68 rest on the General Rules or the Permanent Way Manual
-and apply everywhere; 57 are Southern Railway Subsidiary Rules, 6 Western, 4
-Central and 3 South Central. Even a signal name can be zonal: the Intermediate
+144 catalogue entries, 69 rest on the General Rules or the Permanent Way Manual
+and apply everywhere; 57 are Southern Railway Subsidiary Rules, 6 Western, 8
+Central and 4 South Central. Even a signal name can be zonal: the Intermediate
 Starter appears in Central, Western and South Central rules and forms, while
 GR 3.10 knows only the Starter and the Advanced Starter, and no rulebook read
 defines it.
@@ -250,19 +311,30 @@ ones. A lettered card swaps each label for A, B, C along the track and blanks th
 ranges, whose names would give the answer away; the reveal shows the drawing
 whole.
 
-**A drawing nobody sourced is worse than no drawing.** 78 of the 138 entries are
-drawn; the other 60 say why not, in the card. 40 have nothing of their own to
-draw: a whistle code is a sound, "Home signal" is a position that shows the
-aspects drawn above it, and an IB signal's look is its marker plate, drawn under
-Markers. 20 wait on a source: the Permanent Way Manual says kilometre and gradient
-posts are black on white, but gives no shape or size, so none is invented. Where
-only a figure carries the detail, the figure was read: the disc Shunt signal's
-bar drops for "off" in two-aspect territory and rises in multiple-aspect
-territory, and only GR 3.14's drawings show that (C3-231, C3-232). Drawings are
-built by eight parameterised renderers in `js/draw.js`, so a fix to one corrects
-every entry that uses it. A ninth draws the relay panel in the stations section.
-Six more draw the section drawings above, from parameters in `data/figures.js`,
-and each figure there lists the `research.md` rows it rests on.
+**A drawing nobody sourced is worse than no drawing, and a drawing that hides its
+guess is worse still.** 135 of the 144 entries are drawn; the other 9 say why not,
+in the card: five lineside boards no copy read describes, the gradient post and
+curve board, whose figures and layout no row gives, the height gauge, and the
+mast line, whose row gives the marks but not how the distance is written. Until
+4 Dec 2026 the count was 78 of 138, because a position such as "Home signal" was
+taken to have nothing of its own to draw. Now each is drawn as its head at "on"
+beside a strip of the station or block section with that signal marked, and the
+24 whistle and bell codes are drawn as bars that show the order of the sounds and
+long against short, never their length in seconds. Where a rulebook's figure
+carries the detail, the figure was read: the colour-light Warner's two heads, the
+Repeating signals, the Distant's banded post and the two- and three-aspect Stop
+heads come from the Central Railway copy's drawings (C3-241 to C3-259), and only
+GR 3.14's drawings show that the disc Shunt signal's bar drops for "off" in
+two-aspect territory and rises in multiple-aspect territory (C3-231, C3-232).
+Where no figure exists, the drawing follows the aspects and says so: no copy read
+draws the five combined heads (C3-249), so their lamps take the four- or
+three-aspect head's order, and every caption that infers a detail carries the
+hazard tag and names its gap row, C3-249 or G-27. Drawings are built by eleven
+parameterised renderers in `js/draw.js`, so a fix to one corrects every entry
+that uses it. A twelfth draws the relay panel in the stations section. Six more
+draw the section drawings above, from parameters in `data/figures.js`, and each
+figure there lists the `research.md` rows it rests on; one of them, the strip,
+also draws the catalogue's placement strips.
 `verify_reference.py` fails the run if a caption does not cite every one of them,
 or if any number drawn in a figure is missing from its caption, so a label cannot
 carry a figure no row gives. Three drawings waited for a row: a turnout, because
@@ -296,20 +368,24 @@ caption says so.
 | The interlocking standards, PI, RRI and EI and the relay-panel colours, from IRISET's S-1 and the parts of the Signal Engineering Manual that opened | 37 of the 50 metro and other operator rows, and every opening date and size in them (Wikipedia) |
 | Every railway company in CAG's 2026 annexure, and the owners of 13 metro and rail systems from their own sites | Platform and point counts of four Delhi stations (OpenStreetMap) and New Delhi's 2016 traffic (read for `games/cabin`) |
 | Coach length limits and coupler projections, from an RDSO specification | Anything a correction slip after ACS-16 (30 Sep 2026) may have changed (G-24) |
+| Signal heads, posts and boards drawn from the Central, Western and South Central rulebooks' own figures (C3-241 to C3-259) | The five combined heads' lamp layouts (C3-249), and the drawing details G-27 lists, each tagged on its caption |
+| The network map's date, read from each Overpass reply's own `timestamp_osm_base` | Every station, halt, code and line on the network map (OpenStreetMap, volunteer-mapped, never checked against an Indian Railways list) |
 
 Of the 694 ledger rows, 528 are primary, 125 secondary, 17 unsourced and 15
 unconfirmed; the other 9 qualify their tag, such as G-10, which is primary
 except for the post shapes. The 496 rows added on 23 Nov 2026 for stations,
 every loco class and every railway body are 188 primary, 259 secondary, 29
 unsourced, 17 unconfirmed and 3 derived, counted by the last cell of each row
-(`PLAN-coverage.md`).
+(`PLAN-coverage.md`). The 20 rows added on 4 Dec 2026 for the signal walk-through are 19 primary,
+read from the rulebooks' drawings and tables (C3-241 to C3-259), and one
+unconfirmed gap row, G-27 (`PLAN-signals.md`).
 East Central Railway's rulebook was not available, because its address served
 a placeholder page, so nothing cites it.
 
 ## Data and privacy
 
 **The only state is `localStorage` key `rails.v1`**, which holds the theme and
-quiz progress (`SCHEMA_VERSION = 1`). A corrupt or future-version value is kept
+quiz progress (`SCHEMA_VERSION = 1`). `network.html` adds nothing to it: it reads and sets only the theme. A corrupt or future-version value is kept
 under `rails.v1.corrupt`, an inline notice says so, and the page falls back to
 defaults. Quiz progress exports to `rails-quiz-progress.json`. Ids the catalogue
 no longer has are kept, never dropped.
@@ -320,13 +396,20 @@ beyond the SVG namespace string, `alert(` or `confirm(`. `launch.html` is left
 out of that grep. It is a desk tool for starting build sessions, and its prompt
 text quotes the plan's "no confirm()".
 
+**The network data is OpenStreetMap's, under the Open Database Licence 1.0.**
+`data/network.js` is a database derived from it. The map credits "©
+OpenStreetMap contributors" with `openstreetmap.org/copyright` under the key
+(written without a scheme, so the no-`http` grep still holds), and the public
+copy ships the file itself, so the derived data stays open under the same
+licence.
+
 **The three PDFs in this folder are the rulebooks the ledger was read from**
 (about 79 MB). The page never loads them, and the root `.gitignore` excludes
 them with `/rails/*.pdf`. `sources/` holds the Permanent Way Manual and its
 correction slips (86 MB), ignored the same way.
 
 **The public copy carries the page and nothing else.** `build/publish.sh`
-clones `talon270/rails`, mirrors `index.html`, `css/`, `data/`, `fonts/`, `js/`,
+clones `talon270/rails`, mirrors `index.html`, `network.html`, `css/`, `data/`, `fonts/`, `js/`,
 this README and `research.md` into it, and pushes; GitHub Pages serves `main`.
 Plans, launch notes, the proof scripts, PDFs and backups stay on this machine,
 and the commits carry GitHub's no-reply address. Run it after the proof scripts

@@ -133,32 +133,53 @@
     return on.length ? on.join(" and ") + " lit" : "all lamps dark";
   }
 
+  // `stack` puts two or more heads on one post, top first, each { lamps, lit }:
+  // the colour-light Warner below a Stop signal (C3-242) and the Warner's fixed
+  // green above its own head (C3-241). `bands` paints the post below the lowest
+  // head in alternate yellow and black, as CR marks a Double Distant's post (C3-258).
+  var STACK_GAP = 20;
   function head(p) {
     p = p || {};
-    var lamps = p.lamps || ["Y", "G", "Y", "R"];
-    var lit = p.lit || [];
-    var n = lamps.length;
-    var bodyH = n * LAMP_PITCH + 14;
-    var W = 90, H = bodyH + (p.marker ? 52 : 12) + 8;
-    var label = p.label || ("Signal head, " + n + " lamps, " + describeLamps(lamps, lit));
+    var heads = p.stack || [{ lamps: p.lamps || ["Y", "G", "Y", "R"], lit: p.lit || [] }];
+    var bodies = heads.map(function (h) { return (h.lamps || []).length * LAMP_PITCH + 14; });
+    var bodyH = bodies.reduce(function (a, b) { return a + b; }, 0) + STACK_GAP * (heads.length - 1);
+    var postH = p.bands ? 64 : 0;
+    var W = 90, H = bodyH + postH + (p.marker ? 52 : 12) + 8;
+    var label = p.label || heads.map(function (h, k) {
+      return (heads.length > 1 ? (k === 0 ? "Upper head, " : "lower head, ") : "Signal head, ") + h.lamps.length + " lamps, " + describeLamps(h.lamps, h.lit || []);
+    }).join("; ");
     var svg = root(W, H, label, p);
 
-    var cx = W / 2;
-    // Hood visors first, so the lamp sits under them.
-    svg.appendChild(s("rect", { x: cx - 25, y: 4, width: 50, height: bodyH, rx: 14, fill: HOUSING, style: stroke(3) }));
-    lamps.forEach(function (code, i) {
-      var cy = 4 + 7 + LAMP_PITCH / 2 + i * LAMP_PITCH;
-      svg.appendChild(lampNode(cx, cy, code, lit.indexOf(i) >= 0));
-      if (p.hood !== false) {
-        svg.appendChild(s("path", {
-          d: "M" + (cx - LAMP_R - 3) + " " + (cy - 7) + " Q" + cx + " " + (cy - LAMP_R - 9) + " " + (cx + LAMP_R + 3) + " " + (cy - 7),
-          fill: "none", stroke: LAMP_RIM, "stroke-width": 2, "stroke-linecap": "round"
-        }));
-      }
+    var cx = W / 2, top = 4;
+    if (heads.length > 1 || postH) {
+      svg.appendChild(s("rect", { x: cx - 4, y: 10, width: 8, height: bodyH + postH - 6, style: panel(stroke(2.5)) }));
+    }
+    heads.forEach(function (h, k) {
+      var lamps = h.lamps, lit = h.lit || [];
+      // Hood visors after the lamps, so they sit over them.
+      svg.appendChild(s("rect", { x: cx - 25, y: top, width: 50, height: bodies[k], rx: 14, fill: HOUSING, style: stroke(3) }));
+      lamps.forEach(function (code, i) {
+        var cy = top + 7 + LAMP_PITCH / 2 + i * LAMP_PITCH;
+        svg.appendChild(lampNode(cx, cy, code, lit.indexOf(i) >= 0));
+        if (p.hood !== false) {
+          svg.appendChild(s("path", {
+            d: "M" + (cx - LAMP_R - 3) + " " + (cy - 7) + " Q" + cx + " " + (cy - LAMP_R - 9) + " " + (cx + LAMP_R + 3) + " " + (cy - 7),
+            fill: "none", stroke: LAMP_RIM, "stroke-width": 2, "stroke-linecap": "round"
+          }));
+        }
+      });
+      top += bodies[k] + STACK_GAP;
     });
+    if (postH) {
+      var y0 = bodyH + 4;
+      for (var b = 0; b < 4; b++) {
+        svg.appendChild(s("rect", { x: cx - 4, y: y0 + b * postH / 4, width: 8, height: postH / 4,
+          fill: b % 2 ? SIGN.black : SIGN.yellow, style: stroke(1.5) }));
+      }
+    }
     if (p.marker) {
       var m = marker(Object.assign({ embed: true }, typeof p.marker === "string" ? { text: p.marker } : p.marker));
-      var mg = s("g", { transform: "translate(" + (cx - 20) + "," + (bodyH + 8) + ")" }, [m]);
+      var mg = s("g", { transform: "translate(" + (cx - 20) + "," + (bodyH + postH + 8) + ")" }, [m]);
       svg.appendChild(mg);
     }
     return svg;
@@ -280,7 +301,9 @@
     var disc = illum ? "black" : (p.disc || (t === "G" ? "yellow" : "white"));
     var fill = disc === "yellow" ? SIGN.yellow : (disc === "black" ? SIGN.black : SIGN.white);
     var fg = disc === "black" ? "#f4f7ff" : SIGN.black;
-    var size = t.length > 1 ? 21 : 27;
+    // A single letter at 25 keeps its text box inside the 36-unit disc, so the
+    // overlap check reads it as drawn in its disc, which it is.
+    var size = t.length > 1 ? 21 : 25;
     var g = s("g", null);
     g.appendChild(s("circle", { cx: 20, cy: 20, r: 18, fill: fill, style: stroke(3) }));
     g.appendChild(text(t, 20, 20 + size * 0.36, size, { fill: fg }));
@@ -315,13 +338,20 @@
                bars: "off" | "on" the power-off and power-on bars of SR figs 6
                                   and 7 (C17-23),
                lamp: "W"          lamp over the board, lit at night (C3-125),
-               post: true, label }
+               post: true, label,
+               ring: true         a yellow ring between two yellow bands across a
+                                  black board, the Signal Warning Board (C3-253),
+               diag: true         black diagonal bands on a yellow disc, CR's
+                                  high-speed approach warning board (C3-255),
+               postBands: ["yellow", "black"]   the post painted in alternate
+                                  bands, from the board down (C3-253, C3-257) }
      Lettering colour is chosen for contrast with the fill, never passed in.
      Where the ledger gives a board's colour (research.md: whistle and stop
      boards yellow, LV disc red, visibility post banded) the entry says so; where
      it does not (OHE boards, G-01) the entry leaves `fill` at its default, white,
      and carries the gold tag, so no colour is implied that nobody sourced.
      ====================================================================== */
+  var CLIP_N = 0;          // ids for clip paths, unique on the page
   function boardFill(name) {
     return name === "yellow" ? SIGN.yellow : name === "red" ? SIGN.red : name === "black" ? SIGN.black : SIGN.white;
   }
@@ -344,7 +374,13 @@
     var svg = root(W, H, label, p);
     var cx = W / 2, top = pad + lampH, cy = top + bh / 2;
 
-    if (postH) svg.appendChild(s("rect", { x: cx - 4, y: top + bh - 2, width: 8, height: postH + 2, style: panel(stroke(3)) }));
+    if (postH && p.postBands) {
+      var pb = 4;
+      for (var q = 0; q < pb; q++) {
+        svg.appendChild(s("rect", { x: cx - 4, y: top + bh - 2 + q * (postH + 2) / pb, width: 8, height: (postH + 2) / pb,
+          fill: boardFill(p.postBands[q % 2]), style: stroke(1.5) }));
+      }
+    } else if (postH) svg.appendChild(s("rect", { x: cx - 4, y: top + bh - 2, width: 8, height: postH + 2, style: panel(stroke(3)) }));
 
     if (p.lamp) {
       svg.appendChild(s("rect", { x: cx - 4, y: pad + 26, width: 8, height: 12, style: panel(stroke(2)) }));
@@ -374,6 +410,23 @@
     } else {
       svg.appendChild(s("rect", { x: cx - bw / 2, y: top, width: bw, height: bh, fill: fill, style: stroke(3) }));
       svg.appendChild(s("rect", { x: cx - bw / 2 + 5, y: top + 5, width: bw - 10, height: bh - 10, fill: "none", stroke: fg, "stroke-width": 1.5, opacity: 0.55 }));
+    }
+
+    if (p.ring) {
+      svg.appendChild(s("rect", { x: cx - bw / 2 + 4, y: top + 6, width: bw - 8, height: bh * 0.12, fill: SIGN.yellow }));
+      svg.appendChild(s("rect", { x: cx - bw / 2 + 4, y: top + bh - 6 - bh * 0.12, width: bw - 8, height: bh * 0.12, fill: SIGN.yellow }));
+      svg.appendChild(s("circle", { cx: cx, cy: cy, r: bh * 0.22, fill: "none", stroke: SIGN.yellow, "stroke-width": bh * 0.09 }));
+    }
+    if (p.diag && shape === "disc") {
+      var clip = "dg" + (++CLIP_N);
+      svg.appendChild(s("clipPath", { id: clip }, [s("circle", { cx: cx, cy: cy, r: bw / 2 - 1.5 })]));
+      var bands = s("g", { "clip-path": "url(#" + clip + ")" });
+      for (var d = -3; d <= 3; d++) {
+        bands.appendChild(s("rect", { x: cx - 6 + d * 18, y: cy - bw, width: 9, height: bw * 2, fill: SIGN.black,
+          transform: "rotate(45 " + cx + " " + cy + ")" }));
+      }
+      svg.appendChild(bands);
+      svg.appendChild(s("circle", { cx: cx, cy: cy, r: bw / 2, fill: "none", style: stroke(3) }));
     }
 
     if (p.cross) {
@@ -737,7 +790,9 @@
       band.appendChild(s("rect", { x: 14, y: 47, width: 82, height: 10, fill: SIGN.yellow }));
       svg.appendChild(band);
       svg.appendChild(s("circle", { cx: 55, cy: 52, r: 42, fill: "none", style: stroke(3) }));
-      svg.appendChild(s("g", { transform: "translate(35,128)" }, [marker({ embed: true, text: "R" })]));
+      // The R plate hangs beside the post, as the semaphore's marker does, so its
+      // letter never sits across the post's outline.
+      svg.appendChild(s("g", { transform: "translate(63,128)" }, [marker({ embed: true, text: "R" })]));
       return svg;
     }
     throw new Error("Rails.draw.subsidiary: unknown type '" + type + "'");
@@ -946,10 +1001,16 @@
 
   // A head: lit lamps stacked in a black housing, or an empty housing for a
   // signal whose aspect the drawing does not mean to show.
-  function stripHead(cx, bottom, lit) {
+  // `ri` adds a lit route indicator above the head: three white lights in a
+  // row slanting up to the left, the way the turnout leaves the main line.
+  // `focus` sets the head on a nameboard-yellow plate, so a placement strip
+  // can single out one signal among several (PLAN-signals.md B3).
+  function stripHead(cx, bottom, lit, ri, focus) {
     var kids = [];
+    var h = lit && lit.length ? lit.length * 16 + 8 : 28;
+    if (focus) kids.push(s("rect", { x: cx - 19, y: bottom - h - (ri ? 30 : 8), width: 38, height: h + (ri ? 38 : 16), rx: 8,
+                                     style: "fill:var(--board,#f2b705);" + stroke(2.5) }));
     if (lit && lit.length) {
-      var h = lit.length * 16 + 8;
       kids.push(s("rect", { x: cx - 11, y: bottom - h, width: 22, height: h, rx: 4, fill: HOUSING, style: stroke(2) }));
       lit.forEach(function (c, i) {
         kids.push(s("circle", { cx: cx, cy: bottom - 12 - i * 16, r: 6, fill: ASPECT[c].lit }));
@@ -957,7 +1018,20 @@
     } else {
       kids.push(s("rect", { x: cx - 9, y: bottom - 28, width: 18, height: 28, rx: 4, fill: HOUSING, style: stroke(2) }));
     }
+    if (ri) {
+      kids.push(s("rect", { x: cx - 15, y: bottom - h - 24, width: 30, height: 20, rx: 4, fill: HOUSING, style: stroke(2) }));
+      [0, 1, 2].forEach(function (k) {
+        kids.push(s("circle", { cx: cx + 8 - k * 8, cy: bottom - h - 9 - k * 4, r: 3.2, fill: ASPECT.W.lit }));
+      });
+    }
     return s("g", null, kids);
+  }
+
+  // How far a strip signal's head, with its route indicator and focus plate,
+  // reaches above its post; 0 for anything that is not a signal.
+  function headExtent(it) {
+    if (it.t !== "signal") return 0;
+    return (it.lit && it.lit.length ? it.lit.length * 16 + 8 : 28) + (it.ri ? 24 : 0) + (it.focus ? 8 : 0);
   }
 
   function arrowTip(x, y, dir, vertical) {
@@ -1012,7 +1086,9 @@
         });
         y += 36;
       }
-      var trackY = y + 62;
+      // A tall head (several lit lamps, a route indicator, a focus plate) needs
+      // more room above the track than the 62 units a plain one gets.
+      var trackY = y + Math.max(62, 34 + Math.max.apply(null, items.map(headExtent)));
       out.push(line(STRIP.X0 - 16, trackY, STRIP.X0 + STRIP.L + 16, trackY, 4));
       var lanePitch = 2 * STRIP.LINE + 8;
       var lanes = items.some(function (it) { return it.lane === 1; }) ? 2 : 1;
@@ -1023,7 +1099,7 @@
         var x = X(it.at);
         if (it.t === "signal") {
           out.push(line(x, trackY, x, trackY - 30, 3));
-          out.push(stripHead(x, trackY - 30, it.lit));
+          out.push(stripHead(x, trackY - 30, it.lit, it.ri, it.focus));
           lab(it, x);
         } else if (it.t === "board") {
           out.push(line(x, trackY, x, trackY - 30, 3));
@@ -1078,7 +1154,7 @@
       var y0 = y + 16, NL = narrowLength(items);
       var Y = function (u) { return y0 + u * NL / 100; };
       out.push(line(Xt, y0 - 12, Xt, Y(100) + 12, 4));
-      var tx = Xt + 54, lastBottom = Y(100) + 12;
+      var tx = Xt + 54 + (items.some(function (it) { return it.focus || it.ri; }) ? 8 : 0), lastBottom = Y(100) + 12;
       var lab = function (it, yy) {
         if (!it.text) return;
         out.push(itemLabel(it, tx, yy + 5, { anchor: "start" }));
@@ -1090,7 +1166,7 @@
         if (it.t === "signal") {
           out.push(line(Xt, yy, Xt + 24, yy, 3));
           var n = it.lit && it.lit.length ? it.lit.length * 16 + 8 : 28;
-          out.push(stripHead(Xt + 35, yy + n / 2, it.lit));
+          out.push(stripHead(Xt + 35, yy + n / 2, it.lit, it.ri, it.focus));
           lab(it, yy);
         } else if (it.t === "board") {
           out.push(line(Xt, yy, Xt + 22, yy, 3));
@@ -1150,7 +1226,9 @@
     var need = STRIP.NL_MIN;
     for (var i = 1; i < named.length; i++) {
       var gap = (at(named[i]) - at(named[i - 1])) / 100;
-      if (gap > 0) need = Math.max(need, (nLines(named[i - 1].text) * STRIP.LINE + 16) / gap);
+      // Two heads one after the other must not touch either: half of each, plus a gap.
+      var heads = named[i].t === "signal" && named[i - 1].t === "signal" ? (headExtent(named[i]) + headExtent(named[i - 1])) / 2 + 12 : 0;
+      if (gap > 0) need = Math.max(need, (nLines(named[i - 1].text) * STRIP.LINE + 16) / gap, heads / gap);
     }
     items.forEach(function (it) {
       if (["span", "arrow", "station"].indexOf(it.t) < 0) return;
@@ -1462,6 +1540,36 @@
   // A reference section can ask for a drawing in plain HTML:
   // <figure class="fig" data-draw='{"kind":"panel"}'>, whose fallback text says
   // it needs JavaScript; `"fig":"id"` pulls its parameters from data/figures.js.
+  // {"sign":"<id>"}: the drawings of one catalogue entry, side by side, each
+  // with its short caption from the entry. The figure's own <figcaption> carries
+  // the citations, so a sub-drawing's caption is a <span>, not a second
+  // figcaption. Section 3 and the catalogue then draw one head from one spec.
+  // A strip sits in a block's narrow column, so it always takes the narrow
+  // layout. `ids` may be one id or a list, for a block that explains two entries.
+  function signDrawings(ids) {
+    var draws = [].concat(ids).reduce(function (all, id) {
+      var e = (Rails.data.signs || []).filter(function (x) { return x.id === id; })[0];
+      if (!e) throw new Error("no sign '" + id + "' in data/signs.js");
+      if (!e.draw.length) throw new Error("sign '" + id + "' has no drawing");
+      return all.concat(e.draw);
+    }, []);
+    var wrap = document.createElement("div");
+    wrap.className = "figs";
+    draws.forEach(function (d) {
+      var sub = document.createElement("div");
+      sub.className = "sub" + (d.kind === "strip" ? " sub-strip" : "");
+      sub.append(render(d.kind === "strip" ? Object.assign({}, d, { narrow: true }) : d));
+      if (d.cap) {
+        var c = document.createElement("span");
+        c.className = "sub-cap";
+        c.textContent = d.cap;
+        sub.append(c);
+      }
+      wrap.append(sub);
+    });
+    return wrap;
+  }
+
   // Rendering failures stay on the figure, as in the catalogue. A figure narrower
   // than STRIP_MIN_WIDE px gets `narrow: true` and lays out for a phone, and it
   // draws again whenever its width crosses that line.
@@ -1469,14 +1577,15 @@
   function drawOne(fig) {
     var narrow = fig.clientWidth - 32 < STRIP_MIN_WIDE;
     fig.setAttribute("data-narrow", String(narrow));
-    var old = fig.querySelector(":scope > svg, :scope > .fig-error");
+    var old = fig.querySelector(":scope > svg, :scope > .fig-error, :scope > .figs");
     if (old) old.remove();
     try {
       var spec = JSON.parse(fig.getAttribute("data-draw"));
-      if (spec.fig) {
-        var f = Rails.data.figures && Rails.data.figures[spec.fig];
-        if (!f) throw new Error("no figure '" + spec.fig + "' in data/figures.js");
-        spec = Object.assign({}, f.params, spec);
+      if (spec.sign) {
+        fig.insertBefore(signDrawings(spec.sign), fig.firstChild);
+        var todo = fig.querySelector(".todo");
+        if (todo) todo.remove();
+        return;
       }
       spec.narrow = narrow;
       var svg = render(spec);
@@ -1504,14 +1613,120 @@
   });
 
   /* ======================================================================
+     ENGINE
+     params: { headlight: true, markers: "W" | "R", label }
+     An engine seen from the front, for its lights only: the electric headlight
+     and two marker lights (C4-01), or two red marker lights when shunting
+     (C4-02). No row places the lights on the front, so the headlight is drawn
+     high in the middle and the markers low at the corners, and every entry that
+     uses this drawing says so.
+     ====================================================================== */
+  function engine(p) {
+    var W = 170, H = 150, svg = root(W, H, p.label || "Engine front with its lights", p);
+    svg.appendChild(s("rect", { x: 20, y: 10, width: 130, height: 120, rx: 18, style: panel(stroke(3)) }));
+    svg.appendChild(s("rect", { x: 36, y: 26, width: 98, height: 34, rx: 6, style: "fill:var(--paper,#f3ecd6);" + stroke(2.5) }));
+    svg.appendChild(line(10, H - 8, W - 10, H - 8, 3, "stroke-linecap:round"));
+    if (p.headlight) svg.appendChild(lampNode(85, 76, "W", true, true));
+    [44, 126].forEach(function (x) { svg.appendChild(lampNode(x, 108, p.markers || "W", true, true)); });
+    return svg;
+  }
+
+  /* ======================================================================
+     BRACKET
+     params: { heads: [{ lamps, lit, main: true }, …], label }
+     Signals for diverging lines on a bracket post, left to right as the lines
+     run, each on a doll over its line, the main-line doll highest (GR 3.21,
+     C3-110). Doll heights carry no measure: the rule gives only "highest".
+     ====================================================================== */
+  function bracket(p) {
+    var heads = p.heads || [];
+    var pitch = 70, W = pitch * heads.length + 20, top = 10;
+    var bodyMax = Math.max.apply(null, heads.map(function (h) { return h.lamps.length * LAMP_PITCH + 14; }));
+    var lift = 36, armY = top + bodyMax + lift + 30, H = armY + 90;
+    var svg = root(W, H, p.label || ("Bracket post with " + heads.length + " signals, the main-line signal highest"), p);
+    var cx0 = 10 + pitch / 2;
+    svg.appendChild(s("rect", { x: W / 2 - 5, y: armY, width: 10, height: H - armY - 8, style: panel(stroke(3)) }));
+    svg.appendChild(s("rect", { x: cx0 - 6, y: armY - 6, width: (heads.length - 1) * pitch + 12, height: 10, style: panel(stroke(3)) }));
+    svg.appendChild(line(6, H - 8, W - 6, H - 8, 3, "stroke-linecap:round"));
+    heads.forEach(function (h, i) {
+      var cx = cx0 + i * pitch, bh = h.lamps.length * LAMP_PITCH + 14;
+      var y = h.main ? top : top + lift;
+      svg.appendChild(s("rect", { x: cx - 4, y: y + bh - 4, width: 8, height: armY - y - bh + 4, style: panel(stroke(2.5)) }));
+      svg.appendChild(s("rect", { x: cx - 25, y: y, width: 50, height: bh, rx: 14, fill: HOUSING, style: stroke(3) }));
+      h.lamps.forEach(function (code, k) {
+        svg.appendChild(lampNode(cx, y + 7 + LAMP_PITCH / 2 + k * LAMP_PITCH, code, (h.lit || []).indexOf(k) >= 0));
+      });
+    });
+    return svg;
+  }
+
+  /* ======================================================================
+     TIMING
+     params: { pattern: "— o", label }
+     A whistle or bell code as the catalogue types it: "o" a short blast, "—" a
+     long one, "O" one ring of the bell, one space between sounds, two spaces a
+     pause, "…" the code repeats, "(continuous)" a blast held on. No row gives a
+     blast's length in seconds (research.md IV-C reads the codes from a drawing
+     that shows only long against short), so a long bar is three short ones by
+     convention, and every caption says the bars show order, not time.
+     ====================================================================== */
+  var TICK = { SHORT: 18, LONG: 54, GAP: 12, PAUSE: 34, RING: 9, H: 18 };
+  function timing(p) {
+    var pat = String(p.pattern || "");
+    var held = /\(continuous\)/.test(pat);
+    pat = pat.replace(/\(continuous\)/, "").trim();
+    var marks = [], x = 10, i = 0;
+    while (i < pat.length) {
+      var c = pat[i];
+      if (c === " ") {
+        var two = pat[i + 1] === " ";
+        x += two ? TICK.PAUSE - TICK.GAP : 0;
+        i += two ? 2 : 1;
+        continue;
+      }
+      if (c === "o") { marks.push({ k: "bar", x: x, w: TICK.SHORT }); x += TICK.SHORT + TICK.GAP; }
+      else if (c === "—") {
+        var run = 0;
+        while (pat[i + run] === "—") run++;
+        var w = held ? TICK.LONG * 2.5 : TICK.LONG;
+        marks.push({ k: "bar", x: x, w: w, open: held }); x += w + TICK.GAP; i += run; continue;
+      }
+      else if (c === "O") { marks.push({ k: "ring", x: x + TICK.RING }); x += TICK.RING * 2 + 6; }
+      else if (c === "…") { marks.push({ k: "more", x: x }); x += 30 + TICK.GAP; }
+      else throw new Error("Rails.draw.timing: unknown mark '" + c + "' in '" + p.pattern + "'");
+      i++;
+    }
+    var W = Math.max(x + 6, 80), H = 44, cy = 22;
+    var svg = root(W, H, p.label || ("Sound code " + p.pattern), p);
+    svg.appendChild(line(4, cy, W - 4, cy, 1.5, "stroke-dasharray:2 5;opacity:.5"));
+    marks.forEach(function (m) {
+      if (m.k === "bar") {
+        svg.appendChild(s("rect", { x: m.x, y: cy - TICK.H / 2, width: m.w, height: TICK.H, rx: m.open ? 0 : TICK.H / 2, style: ink(stroke(2)) }));
+        if (m.open) svg.appendChild(arrowTip(m.x + m.w + 10, cy, 1));
+      } else if (m.k === "ring") {
+        svg.appendChild(s("circle", { cx: m.x, cy: cy, r: TICK.RING, style: ink(stroke(2)) }));
+      } else {
+        [0, 1, 2].forEach(function (d) { svg.appendChild(s("circle", { cx: m.x + 5 + d * 10, cy: cy, r: 3, style: ink() })); });
+      }
+    });
+    return svg;
+  }
+
+  /* ======================================================================
      DISPATCH
      ====================================================================== */
   var RENDERERS = { head: head, semaphore: semaphore, marker: marker, board: board, hand: hand, indicator: indicator,
-                    subsidiary: subsidiary, track: track, panel: stationPanel, strip: strip,
+                    subsidiary: subsidiary, track: track, panel: stationPanel, strip: strip, timing: timing, bracket: bracket, engine: engine,
                     xsec: xsec, turnout: turnout, code: codeAnatomy, lengths: lengths, tree: tree };
 
-  // render({ kind: "head", ...params }) -> <svg>
+  // render({ kind: "head", ...params }) -> <svg>. `fig: "id"` pulls the
+  // parameters from data/figures.js; the spec's own keys win.
   function render(spec) {
+    if (spec && spec.fig) {
+      var f = Rails.data.figures && Rails.data.figures[spec.fig];
+      if (!f) throw new Error("no figure '" + spec.fig + "' in data/figures.js");
+      spec = Object.assign({}, f.params, spec);
+    }
     var fn = spec && RENDERERS[spec.kind];
     if (!fn) throw new Error("Rails.draw: unknown drawing kind '" + (spec && spec.kind) + "'");
     return fn(spec);
