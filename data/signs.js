@@ -796,7 +796,7 @@
     }),
     b({
       id: "lb-block-section-limit", name: "Block Section Limit Board", scope: "GR",
-      meaning: "Lettered Block Section Limit on the side facing the station, with a white lamp both ways at night. It marks the limit of the block section on double-line class B stations with no facing points at the approach end.",
+      meaning: "Lettered Block Section Limit on the side facing the station, with a white lamp both ways at night. At a double-line class B station worked on the Absolute Block System with multiple-aspect or modified lower quadrant signalling, where there are no points or the outermost points at the approaching end are trailing, it marks the limit of the block section.",
       action: "On a double-line class B station with multiple-aspect signals, Line Clear needs the line clear up to it.",
       where: "At least 180 m in advance of the Home.",
       rule: "GR 3.32(2), 8.03(1)",
@@ -1432,13 +1432,15 @@
     })
   ];
 
-  // Whistle and bell codes are Southern Railway's. The GR leaves the code to
-  // special instructions, so every code carries the SR scope and says so.
+  // Whistle codes and the train's bell codes (Loco Pilot and Guard) are Southern
+  // Railway's: GR 4.50 and 4.51 leave them to special instructions, so every code
+  // carries the SR scope and says so. The block bell between stations is GR 14.05,
+  // a General Rule, and lives in section 3, not here.
   function code(category, id, name, pattern, meaning, ledger, rule, extraWhere) {
     return mk(category)({
       id: id, name: name, scope: "SR", pattern: pattern, meaning: meaning,
       action: "The Loco Pilot sounds it; the Guard and crew read it as the meaning given.",
-      where: "Southern Railway's code; the General Rule leaves the code to special instructions, so other zones may differ." + (extraWhere || ""),
+      where: "Southern Railway's code; GR 4.50 and 4.51 leave whistle codes and the train's bell codes to special instructions, so other zones may differ." + (extraWhere || ""),
       rule: rule, ledger: ledger, src: SR, conf: "primary",
       // No row gives a blast's length, so the bars show order and long against short only.
       unconfirmed: "Bars show the order of the sounds and long against short; no row gives their length in seconds.",

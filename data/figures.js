@@ -90,6 +90,71 @@
       }
     },
 
+    // Section 3, How Line Clear passes (PLAN-block-working.md B3). The order of the
+    // four rows is the page's reading of the codes' names (C14-44, derived): the
+    // Block Working Manual that sets it was not read (G-30).
+    "line-clear-steps": {
+      rows: ["C14-09", "C14-10", "C14-11", "C14-12", "C14-21", "C14-26", "C14-28", "C14-44"],
+      params: {
+        label: "One train between two block stations on double line, in four rows. Asking: the station in rear calls attention and asks whether the line is clear. Line Clear given: the station in advance gives it. In the block section: the train has left on the last Stop signal taken off, and the station in rear sends train entering block section. Arrived complete: the station in advance sends train out of block section, which closes the section.",
+        rows: [
+          { title: "Asking", items: [
+            { t: "station", from: 0, to: 26, text: "Block station in rear" },
+            { t: "station", from: 58, to: 100, text: "Block station in advance" },
+            { t: "train", from: 3, to: 15, text: "waits" },
+            { t: "arrow", from: 18, to: 62, text: "code 1, then code 2: is line clear?", short: "code 2" }
+          ] },
+          { title: "Line Clear given", items: [
+            { t: "station", from: 0, to: 26, text: "Block station in rear" },
+            { t: "station", from: 58, to: 100, text: "Block station in advance" },
+            { t: "train", from: 3, to: 15, text: "waits" },
+            { t: "arrow", from: 62, to: 18, text: "Line Clear, if the station in advance may give it", short: "Line Clear" }
+          ] },
+          { title: "In the block section", items: [
+            { t: "station", from: 0, to: 26, text: "Block station in rear" },
+            { t: "station", from: 58, to: 100, text: "Block station in advance" },
+            { t: "signal", at: 24, text: "Last Stop\nsignal, off" },
+            { t: "train", from: 34, to: 48, text: "the train" },
+            { t: "arrow", from: 18, to: 62, text: "code 3: train entering block section", short: "code 3" }
+          ] },
+          { title: "Arrived complete", items: [
+            { t: "station", from: 0, to: 26, text: "Block station in rear" },
+            { t: "station", from: 58, to: 100, text: "Block station in advance" },
+            { t: "train", from: 72, to: 88, text: "arrived\ncomplete" },
+            { t: "arrow", from: 62, to: 18, text: "code 4: train out of block section, which closes the section", short: "code 4" }
+          ] }
+        ]
+      }
+    },
+
+    // Section 3, Kavach: how it brakes (PLAN-kavach.md B4). Distances are not drawn:
+    // the specification gives none for the signal case (KV-32).
+    "kavach-brakes": {
+      rows: ["KV-08", "KV-15", "KV-22", "KV-32"],
+      params: {
+        label: "One train approaching a Stop signal at danger in a Kavach section, in two rows. Movement authority: Stationary Kavach at the station sends the train, by radio, the distance it may run, ending short of the signal, and RFID tags on the track fix the train's place. The Loco Pilot does not slow down: Kavach brakes the train to stop short of the signal.",
+        rows: [
+          { title: "Movement authority", items: [
+            { t: "station", from: 76, to: 100, text: "Stationary Kavach" },
+            { t: "signal", at: 72, lit: ["R"], text: "Stop signal\nat danger" },
+            { t: "mark", at: 24, text: "RFID tags" },
+            { t: "mark", at: 46 },
+            { t: "train", from: 4, to: 16, text: "the train" },
+            { t: "arrow", from: 88, to: 12, text: "radio: movement authority", short: "radio" },
+            { t: "span", from: 16, to: 66, text: "movement authority, ending short of the signal", short: "movement authority" }
+          ] },
+          { title: "The Loco Pilot does not slow down", items: [
+            { t: "station", from: 76, to: 100, text: "Stationary Kavach" },
+            { t: "signal", at: 72, lit: ["R"], text: "Stop signal\nat danger" },
+            { t: "mark", at: 24, text: "RFID tags" },
+            { t: "mark", at: 46 },
+            { t: "train", from: 36, to: 48, text: "does not\nslow down" },
+            { t: "span", from: 48, to: 66, text: "Kavach brakes: stops short", short: "Kavach brakes" }
+          ] }
+        ]
+      }
+    },
+
     // Section 3, What must be clear before Line Clear.
     "signal-order": {
       rows: ["C8-35", "C8-36", "C3-61"],
@@ -135,24 +200,47 @@
 
     // Section 4, Block stations, non-block stations and their classes.
     "station-classes": {
-      rows: ["ST-03", "ST-04", "ST-05"],
+      rows: ["ST-05", "ST-06", "C1-03", "C1-06", "C1-11", "C8-09", "C8-36", "C8-37", "C8-39", "C8-45"],
       params: {
-        label: "What each class of block station needs before it gives Line Clear. Class A: the line clear at least 400 metres beyond the Home or up to the Starter. Class B: Line Clear may be given before the line inside the station is cleared. Class C: the last train complete and at least 400 metres beyond the Home.",
+        label: "Where each class's block section ends, one row per class, the train running left to right. Class A, two-aspect: the block section runs up to the Starter. Class B, two-aspect: it ends at the Home and the station section runs on to the Advanced Starter. Class B, multiple-aspect: it ends at the Block Section Limit Board. Class C: Warner and Home only, and the last train must be at least 400 metres past the Home. Class D: it ends no block section, which runs on to the next block station.",
         rows: [
-          { title: "Class A", items: [
-            { t: "signal", at: 22, text: "Home" },
-            { t: "signal", at: 66, text: "Starter" },
-            { t: "span", from: 22, to: 66, text: "clear for at least 400 m beyond the Home,\nor up to the Starter", short: "400 m, or to the Starter" }
+          { title: "Class A, two-aspect, double line", items: [
+            { t: "signal", at: 10, text: "Warner" },
+            { t: "signal", at: 28, text: "Home" },
+            { t: "points", at: 40, text: "loop points" },
+            { t: "signal", at: 62, text: "Starter" },
+            { t: "signal", at: 84, text: "Advanced\nStarter" },
+            { t: "span", from: 0, to: 62, open: "start", text: "block section: runs up to the Starter", short: "block section" }
           ] },
-          { title: "Class B", items: [
-            { t: "signal", at: 22, text: "Home" },
-            { t: "train", from: 36, to: 52, text: "line not yet cleared:\nLine Clear may still be given" },
-            { t: "signal", at: 66, text: "Starter" }
+          { title: "Class B, two-aspect, double line", items: [
+            { t: "signal", at: 10, text: "OUTER\nWARNER" },
+            { t: "signal", at: 28, text: "Home" },
+            { t: "points", at: 40, text: "loop points" },
+            { t: "signal", at: 62, text: "Starter" },
+            { t: "signal", at: 84, text: "Advanced\nStarter" },
+            { t: "span", from: 0, to: 28, open: "start", text: "block section: ends at the Home", short: "block section" },
+            { t: "span", from: 28, to: 84, text: "station section: Home to Advanced Starter", short: "station section" }
           ] },
-          { title: "Class C, a block hut", items: [
-            { t: "signal", at: 22, text: "Home" },
-            { t: "train", from: 66, to: 86, text: "the last train, complete\nand still running" },
-            { t: "span", from: 22, to: 66, text: "the whole train at least 400 m beyond the Home", short: "at least 400 m" }
+          { title: "Class B, multiple-aspect, double line", items: [
+            { t: "signal", at: 14, text: "Distant" },
+            { t: "signal", at: 30, text: "Home" },
+            { t: "board", at: 42, text: "BSLB" },
+            { t: "points", at: 52, text: "points" },
+            { t: "signal", at: 68, text: "Starter" },
+            { t: "signal", at: 86, text: "Advanced\nStarter" },
+            { t: "span", from: 0, to: 42, open: "start", text: "block section: ends at the BSLB", short: "block section" },
+            { t: "span", from: 42, to: 86, text: "station section: to the Advanced Starter", short: "station section" }
+          ] },
+          { title: "Class C, a block hut, two-aspect", items: [
+            { t: "signal", at: 10, text: "Warner" },
+            { t: "signal", at: 30, text: "Home" },
+            { t: "train", from: 66, to: 88, text: "the last train, complete\nand still running" },
+            { t: "span", from: 30, to: 66, text: "the whole train at least 400 m beyond the Home", short: "at least 400 m" }
+          ] },
+          { title: "Class D, a non-block station", items: [
+            { t: "signal", at: 10, text: "Last Stop signal\nof the station in rear" },
+            { t: "station", from: 76, to: 92, text: "class D" },
+            { t: "span", from: 10, to: 100, open: "end", text: "block section: runs on to the next block station;\nthe class D station does not bound it", short: "block section" }
           ] }
         ]
       }
@@ -562,6 +650,31 @@
       answer: "180 m", others: ["400 m", "120 m", "2000 m"],
       why: "At least 400 m with two-aspect signalling and at least 180 m with multiple-aspect or modified lower-quadrant signalling, unless approved special instructions say otherwise.",
       rows: ["C8-04"] },
+    { id: "fig-lc-ask", fig: "line-clear-steps",
+      q: "Which bell code does the station in rear send to ask whether the line is clear?",
+      answer: "Code 2, two beats", others: ["Code 1, one beat", "Code 3, three beats", "Code 4, four beats"],
+      why: "Code 2, two beats, is \"is line clear, or line clear enquiry\". Code 1 calls attention, code 3 is train entering block section and code 4 is train out of block section.",
+      rows: ["C14-10", "C14-09", "C14-11", "C14-12"] },
+    { id: "fig-lc-ack", fig: "line-clear-steps",
+      q: "The station in advance hears three beats: train entering block section. How does it acknowledge them?",
+      answer: "Three beats, the same code sent back", others: ["One beat", "Four beats", "Six pause one"],
+      why: "Every code is acknowledged with the same code: the table's \"How acknowledged\" column repeats \"How signalled\" in every row. One beat is call attention, four beats train out of block section, and six pause one stop and examine train.",
+      rows: ["C14-21", "C14-11", "C14-09", "C14-12", "C14-15"] },
+    { id: "fig-lc-out", fig: "line-clear-steps",
+      q: "The train has arrived complete at the station in advance. Which code closes the block section?",
+      answer: "Code 4, train out of block section", others: ["Code 3, train entering block section", "Code 2, is line clear", "Code 5, cancel last signal"],
+      why: "GR 14.10 has the station in advance close the section by bell code once the train has arrived complete; the code named for it is train out of block section, four beats. The order of the exchange is this page's reading of the codes' names, because the Block Working Manual was not read.",
+      rows: ["C14-12", "C14-28", "C14-44", "C14-11", "C14-10", "C14-13"] },
+    { id: "fig-kv-sil", fig: "kavach-brakes",
+      q: "RDSO's Kavach specification rates one of these functions SIL-4. Which?",
+      answer: "Prevention of signal passing at danger", others: ["Prevention of head-on and rear-end collisions", "Protection of roll back", "Auto whistling at a level crossing gate"],
+      why: "Its heading for preventing signal passing at danger reads SIL-4. Head-on and rear-end collision prevention, roll-back protection and level crossing whistling are each non-SIL, though PIB's releases call Kavach as a whole certified to SIL-4.",
+      rows: ["KV-22", "KV-24", "KV-23", "KV-26", "OP-31"] },
+    { id: "fig-kv-stop", fig: "kavach-brakes",
+      q: "The Loco Pilot does not slow down for a Stop signal at danger. Where must Kavach stop the train?",
+      answer: "Short of the signal", others: ["300 m short of the signal", "At the signal", "5000 m short of the signal"],
+      why: "For a signal at danger the specification's target is short of the signal, with no distance given. 300 m is its target behind a train ahead, and 5000 m its limit when two trains approach head-on.",
+      rows: ["KV-32"] },
     { id: "fig-auto-yy", fig: "auto-aspects", show: "letters", letterSkip: ["train"], row: 1, unlit: true, target: "double yellow",
       q: "Four-aspect automatic block. The train has just passed signal D. Which signal shows double yellow?",
       why: "Behind a train in four-aspect territory the signals run red, single yellow, double yellow, then green: D red, C single yellow, B double yellow.",
@@ -571,15 +684,20 @@
       why: "Behind a train in three-aspect territory the signal just passed is red, the one before it yellow, and every one further back green.",
       rows: ["C9-37"] },
     { id: "fig-class-b", fig: "station-classes",
-      q: "Which class of station may give Line Clear before the line has been cleared for the train within the station section?",
-      answer: "Class B", others: ["Class A", "Class C", "Class D"],
-      why: "Class B may give Line Clear before the line is cleared within the station section; class A needs the line clear 400 m beyond the Home or up to the Starter; class D is a non-block station.",
-      rows: ["ST-04", "ST-03", "ST-06"] },
+      q: "On which layout does the block section in rear end at the Home, with the station section running on to the Advanced Starter?",
+      answer: "Class B, two-aspect", others: ["Class A, two-aspect", "Class C, a block hut", "Class D, a non-block station"],
+      why: "Class B in two-aspect territory: the block section runs up to the Home and the station section runs from the Home to the Advanced Starter. At class A the block section runs up to the Starter; class C has no station section drawn; class D bounds no block section.",
+      rows: ["C8-39", "C8-37", "C8-45", "ST-06"] },
+    { id: "fig-class-a", fig: "station-classes",
+      q: "At a class A two-aspect double-line station, where does the block section in rear end?",
+      answer: "The Starter", others: ["The Home", "The BSLB", "The Advanced Starter"],
+      why: "At class A the block section runs from the approach end past the Warner and the Home, up to the Starter. The Home ends it at class B two-aspect and the BSLB ends it at class B multiple-aspect.",
+      rows: ["C8-37", "C8-39", "C8-36"] },
     { id: "fig-class-c", fig: "station-classes",
-      q: "A block hut, class C, may give Line Clear only once the whole of the last train has passed complete how far beyond the Home?",
-      answer: "at least 400 m", others: ["at least 180 m", "at least 120 m", "at least 2000 m"],
-      why: "Class C: the whole of the last train has passed complete at least 400 m beyond the Home signal and is continuing its journey.",
-      rows: ["ST-05"] },
+      q: "What is the fewest signals a two-aspect class C station has, in the train's direction?",
+      answer: "Warner and Home", others: ["Distant and Home", "Warner, Home and Starter", "Warner, Home, Starter and Advanced Starter"],
+      why: "GR 3.29 sets the two-aspect minimum for class C at a Warner and a Home (C3-121), and the rulebook draws class C that way (C8-45). A Distant and Home is class C's minimum with multiple-aspect signals (C3-119), not two-aspect. A Warner, Home and Starter is class A's two-aspect minimum (C3-121), and with an Advanced Starter it is the class A layout drawn above.",
+      rows: ["C3-121", "C3-119", "C8-45", "ST-05"] },
     { id: "fig-track-cushion", fig: "track-section",
       q: "What is the least ballast cushion under the sleeper at the rail seat for a track renewal?",
       answer: "300 mm", others: ["350 mm", "250 mm", "150 mm"],

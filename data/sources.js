@@ -110,6 +110,41 @@
       conf: "primary",
       year: "2026"
     },
+    "RDSO-KAVACH-SRS": {
+      title: "RDSO, System Requirement Specification of KAVACH (The Indian Railway ATP), RDSO/SPN/196/2020 Version 4.0, Amendment 3, effective 07.06.2024. A specification: what Kavach must do, not what fitted units do",
+      conf: "primary",
+      year: "2024"
+    },
+    "SCR-KAVACH-TM": {
+      title: "Training Module on Kavach System for Traffic Staff, CoE/Kavach/2024/008 Issue 2.0, signed 26.12.2024, header \"O/o ADRM/O/SC/SCR\". One division's training material",
+      conf: "primary",
+      year: "2024"
+    },
+    "PIB-KAVACH-2026": {
+      title: "PIB, \"On Safer Tracks: How Kavach and AI Are Strengthening Railway Safety in India\", 06.02.2026",
+      conf: "primary",
+      year: "2026"
+    },
+    "PIB-2221011": {
+      title: "PIB, Ministry of Railways, \"Indian Railways Speeds Up Kavach 4.0 Safety Rollout with 472 km Commissioned Across Three Sections\", 30.01.2026",
+      conf: "primary",
+      year: "2026"
+    },
+    "PIB-2245720": {
+      title: "PIB, Ministry of Railways, \"Railway Minister Reviews Progress of Kavach Implementation\", 26.03.2026",
+      conf: "primary",
+      year: "2026"
+    },
+    "PIB-2287638": {
+      title: "PIB, Ministry of Railways, \"Kavach 4.0 Successfully Commissioned on 2,490 Route Kilometres\", 22.07.2026, relaying a Lok Sabha reply",
+      conf: "primary",
+      year: "2026"
+    },
+    "PIB-2298526": {
+      title: "PIB, \"India's Infrastructure Transformation: From Connectivity to Capacity\", 12.08.2026",
+      conf: "primary",
+      year: "2026"
+    },
     "RBE-07-2022": {
       title: "Railway Board, RBE No. 07/2022, 13.01.2022, \"Revision of designations of Guard as Train Manager\". Seen only through a summary of a reproduction, not an official copy",
       conf: "secondary",
@@ -379,6 +414,11 @@
       title: "Rohini College of Engineering and Technology, lecture notes \"2.6 Railway Station\" for a railway engineering course, read 2026-11-23",
       conf: "secondary",
       year: "read 2026"
+    },
+    "ST-SWR-ECOR": {
+      title: "East Coast Railway, Station Working Rules of Kirandul, Silakjhori, Ambagaon, Borra Guhalu and Jharmunda, one PDF each; every cover leaves the date of issue blank. Read 2026-12-12",
+      conf: "primary",
+      year: "undated, read 2026"
     },
     "ST-IRISET-S1": {
       title: "IRISET Secunderabad, \"S-1 Basics of Signal Engineering\", November 2009, quoting GR 1.02 and the Signal Engineering Manual's 2004 correction slip No. 6",

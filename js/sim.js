@@ -69,7 +69,7 @@
   var HEADS = {
     // C3-47 / C9-41: yellow, green, yellow, red; Attention lights the top and third, Caution the third only.
     four: { lamps: ["y", "g", "y", "r"], lit: { R: [3], Y: [2], YY: [0, 2], G: [1] } },
-    // Not in the ledger: no three-aspect head is drawn in it (an unconfirmed row in RULES).
+    // C3-259: GR 3.08(4)'s figure, green, yellow, red from the top.
     three: { lamps: ["g", "y", "r"], lit: { R: [2], Y: [1], G: [0] } },
     // C3-32: yellow, green, yellow and no red. Which yellow is Caution is not stated (an unconfirmed row in RULES).
     distant: { lamps: ["y", "g", "y"], lit: { Y: [2], YY: [0, 2], G: [1] } }
@@ -141,14 +141,14 @@
     { layout: "station", src: "C3-134", conf: "primary",
       text: "A signal taken off is not put back until the whole train has passed it, except to avert an accident. The simulator refuses route and departure changes that would do that." },
 
-    { layout: "both", src: "not in research.md", conf: "unconfirmed",
-      text: "The three-lamp head is drawn green, yellow, red from the top. The ledger has no drawing of a three-aspect head, so the order is a guess." },
+    { layout: "both", src: "C3-259", conf: "primary",
+      text: "The three-lamp head is drawn green, yellow, red from the top, as GR 3.08(4)’s figure shows it." },
     { layout: "station", src: "C3-45", conf: "unconfirmed",
       text: "Starters and Advanced Starter show green when off. The ledger gives a three-aspect Stop signal’s aspects (C3-45) but not which one a departure signal shows when off." },
     { layout: "station", src: "C3-54", conf: "unconfirmed",
       text: "The Home never shows single yellow here. SR has a Caution aspect for the main (C3-54), but the ledger does not say when it is used instead of double yellow." },
-    { layout: "station", src: "not in research.md", conf: "unconfirmed",
-      text: "Line Clear is granted whenever the block section ahead is empty, and a second train is admitted only while the section in rear is empty. Chapter VIII, Absolute Block, is not in the ledger." },
+    { layout: "station", src: "C8-01, C8-02, C8-06, C14-28", conf: "unconfirmed",
+      text: "Line Clear is granted whenever the block section ahead is empty, and a second train is admitted only while the section in rear is empty. Chapter VIII also requires the last train complete and the necessary signals back at \u201con\u201d, and for this layout the line clear up to the outermost facing points, or the Block Section Limit Board if there is one (C8-06). GR 14.10 also lets the station in advance close the section only once it is satisfied that the train has arrived complete (C14-28). The model checks only that the sections in rear are empty; it tests neither the last train complete nor its signals back at \u201con\u201d." },
     { layout: "station", src: "C3-76, C3-77, G-08", conf: "unconfirmed",
       text: "The calling-on lamp is drawn yellow. The open-line rule names no colour (C3-76); “miniature yellow” is the DFC rulebook’s wording (C3-77)." },
     { layout: "station", src: "C3-32", conf: "unconfirmed",
@@ -907,7 +907,7 @@
       if (NARROW) turnUpright(V.root, cur === "auto" ? [AUTO_Y] : [MAIN_Y, LOOP_Y]);
       cap.textContent = cur === "auto"
         ? "Schematic, not to scale. Signals are numbered 1 to 5 as in the GR 9.16 diagrams, which are “not drawn to scale” and show no overlap, so they fix the order of aspects and nothing about distance or timing. Each signal’s overlap is drawn as one cell (at least 120 m on double line, C9-04). The line goes on past signal 5: the model tracks three more signals, not drawn, so signal 5 can run its whole sequence."
-        : "Schematic, not to scale: on SR the Distant stands 2000 m in rear of the Home (C3-36); here it is three cells. One running line of a double line, with a loop on the left. Aspects follow GR 3.07–3.10 and Southern Railway’s Subsidiary Rules, the only zone in the ledger; other zones write their own (G-12).";
+        : "Schematic, not to scale: a class B double-line station with multiple-aspect signals, which has at least a Distant, Home and Starter each way (C3-119). On SR the Distant stands 2000 m in rear of the Home (C3-36); here it is three cells. One running line of a double line, with a loop on the left. Aspects follow GR 3.07–3.10 and Southern Railway’s Subsidiary Rules, the only zone in the ledger; other zones write their own (G-12).";
 
       rulesBody.textContent = "";
       var shown = RULES.filter(function (r) { return r.layout === cur || r.layout === "both"; });
